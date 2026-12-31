@@ -1,105 +1,583 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7-2 安裝 Google 代碼並用預覽模式驗證｜M7 GTM｜數位行銷人才培訓</title>
 <meta name="description" content="把自己的 GTM 容器接上 GA4，再用練習頁留下網站、GTM、GA4 三層驗證紀錄。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="7-2 安裝 Google 代碼並用預覽模式驗證｜M7 GTM｜數位行銷人才培訓">
-<meta property="og:description" content="把自己的 GTM 容器接上 GA4，再用練習頁留下網站、GTM、GA4 三層驗證紀錄。">
-<meta property="og:url" content="https://skypai0326.github.io/course-digital-marketing-70h/m7-2-ga4-setup.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="7-2 安裝 Google 代碼並用預覽模式驗證｜M7 GTM｜數位行銷人才培訓">
-<meta name="twitter:description" content="把自己的 GTM 容器接上 GA4，再用練習頁留下網站、GTM、GA4 三層驗證紀錄。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-digital-marketing-70h/m7-2-ga4-setup.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a2:#147685;--radius:4px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8;word-break:break-word;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.75rem;color:var(--c-a2);border:1px solid rgba(20,118,133,.3);background:rgba(20,118,133,.08);padding:3px 12px;border-radius:99px;font-weight:500}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);width:0%;transition:width .1s;opacity:.75}
-.lesson-hero{max-width:var(--content-w);margin:0 auto;padding:72px 48px 56px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--c-muted);text-decoration:none;margin-bottom:32px}
-.back-link:hover{color:var(--c-a2)}
-.hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.hero-part{font-size:.73rem;color:var(--c-muted);letter-spacing:.08em;font-weight:500;font-variant-numeric:tabular-nums}
-.hero-divider-v{width:1px;height:14px;background:var(--c-border)}
-.hero-num{font-family:'Shippori Mincho',serif;font-size:.78rem;color:var(--c-a1);letter-spacing:.1em;font-weight:500;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em}
-.lesson-tagline{font-size:1rem;color:var(--c-muted);line-height:1.9;max-width:38em;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text)}
-.outcomes-label{font-size:.73rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--c-text)}
-.outcome-dot{width:5px;height:5px;border-radius:50%;background:var(--c-a1);margin-top:8px;flex-shrink:0}
-.lesson-body{max-width:var(--content-w);margin:0 auto;padding:0 48px 80px}
-.lesson-section{margin-bottom:64px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.8rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:18px;line-height:1.4}
-.section-heading em{font-family:'Shippori Mincho',serif;font-style:italic;font-weight:500;color:inherit}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.95;margin-bottom:16px}
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:20px 0}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
 
-.callout.key{background:var(--c-card);border:1px solid var(--c-border);border-left:3px solid var(--c-a2)}
-.callout-icon{font-size:1rem;flex-shrink:0;margin-top:2px}
-.callout-body{font-size:.85rem;line-height:1.8;color:var(--c-text)}
-.callout-body strong{color:var(--c-a2)}
-.setup-list{display:flex;flex-direction:column;gap:8px;margin:20px 0}
-.setup-step{display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:14px 18px}
-.step-num{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-a2);text-align:center;padding-top:2px}
-.step-body{flex:1}
-.step-title{font-size:.9rem;font-weight:600;color:var(--c-text);margin-bottom:4px}
-.step-desc{font-size:.8rem;color:var(--c-muted);line-height:1.65}
-.step-path{font-size:.75rem;color:var(--c-a2);font-family:'Courier New',monospace;margin-top:4px;background:rgba(20,118,133,.06);padding:3px 8px;border-radius:4px;display:inline-block}
-.events-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.8rem}
-.events-table th{background:rgba(20,118,133,.08);color:var(--c-a2);font-size:.7rem;letter-spacing:1px;font-weight:600;text-transform:uppercase;padding:10px 14px;border:1px solid var(--c-border);text-align:left}
-.events-table td{padding:10px 14px;border:1px solid var(--c-border);color:var(--c-text);line-height:1.7;vertical-align:top}
-.events-table tr:nth-child(even) td{background:rgba(247,250,252,.5)}
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:0 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-a2);text-decoration:none;padding:10px 20px;border:1px solid rgba(20,118,133,.3);border-radius:var(--radius);transition:background .2s}
-.nav-btn:hover{background:rgba(20,118,133,.07)}
-.nav-btn.primary{background:var(--c-a2);color:#fff;border-color:var(--c-a2)}
-.nav-btn.primary:hover{background:#0f5f6c}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:1024px){.topbar{padding:0 32px}.lesson-hero,.lesson-body,.nav-footer{padding-left:32px;padding-right:32px}}
-@media(max-width:600px){.topbar{padding:0 16px}.topbar-sub,.topbar-divider{display:none}.lesson-hero{padding:40px 20px 32px}.lesson-title{font-size:1.45rem}.lesson-body{padding:0 20px 64px}.nav-footer{flex-direction:column;padding:0 20px 48px}.nav-btn{width:100%;justify-content:center}}
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
 
-/* a11y: focus-visible ring */
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 6px 0;font-size:.85rem;text-decoration:none}.skip-link:focus{left:0}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}.table-scroll>table{min-width:100%}
-/* === 對話示範元件家族（操作型講義 SSOT，2026-05-21）=== */
-.dialog-box{background:var(--c-surface);border:1px solid var(--c-border);border-left:2px solid var(--c-text);border-radius:3px;padding:14px 16px;margin:12px 0 8px;font-family:'Courier New',monospace;font-size:.8rem;color:var(--c-text);line-height:1.7;white-space:pre-wrap}
-.dialog-label{font-family:'Noto Sans TC',sans-serif;font-size:.7rem;color:var(--c-muted);font-weight:500;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
-.expected-output{background:var(--c-card);border:1px solid var(--c-border-soft);border-left:2px solid var(--c-a2);border-radius:3px;margin:12px 0 8px;padding:16px 18px}
-.expected-label{font-size:.7rem;color:var(--c-a2);font-weight:500;letter-spacing:.5px;margin-bottom:10px;text-transform:uppercase}
-.expected-body{font-size:.85rem;line-height:1.85;color:var(--c-text)}
-.expected-body p{margin-bottom:8px}
-.expected-body p:last-child{margin-bottom:0}
-.expected-body strong{font-weight:700}
-.expected-note{font-size:.72rem;color:var(--c-muted);margin-top:12px;line-height:1.6;border-top:1px dashed var(--c-border-soft);padding-top:10px}
-.demo-takeaway{background:var(--c-surface);border-left:2px solid var(--c-text);padding:12px 16px;margin-top:14px;font-size:.85rem;line-height:1.8;color:var(--c-text);border-radius:3px}
-a:not([class]){color:var(--c-a2);font-weight:600;text-decoration-color:rgba(20,118,133,.45);text-decoration-thickness:1px;text-underline-offset:.18em}
-a:not([class]):visited{color:#2d5669;text-decoration-color:rgba(45,86,105,.45)}
-a:not([class]):hover{color:#0f5f6c;text-decoration-color:currentColor}
-a:not([class]):focus-visible{color:#0f5f6c}
-</style>
-<link rel="stylesheet" href="assets/prompt-copy.css">
-<link rel="stylesheet" href="assets/lesson-rewrite.css">
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"] h3,figure[data-kind="互動"] h3{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;color:var(--c-text);margin:24px 0 10px}
+figure[data-kind="示意"] li,figure[data-kind="互動"] li,figure[data-kind="示意"] li,figure[data-kind="互動"] li{margin:0 0 6px}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th,figure[data-kind="示意"] td,figure[data-kind="互動"] td{border:1px solid var(--c-border);padding:8px 12px;text-align:left;vertical-align:top}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{background:var(--c-surface);font-weight:700}
+figure[data-kind="示意"] img,figure[data-kind="互動"] img{display:block;max-width:100%;height:auto;margin:12px 0 18px;border:1px solid var(--c-border);border-radius:var(--radius)}
+figure[data-kind="示意"] h4,figure[data-kind="互動"] h4{font-size:.95rem;font-weight:700;color:var(--c-text);margin:18px 0 8px}
+figure[data-kind="示意"] .prompt-copy-toolbar,figure[data-kind="互動"] .prompt-copy-toolbar{display:flex; align-items:center; justify-content:flex-end; gap:8px; margin:0 0 8px;}
+figure[data-kind="示意"] .prompt-copy-button,figure[data-kind="互動"] .prompt-copy-button{min-height:40px; padding:8px 13px; border:1px solid rgba(20,118,133,.36); border-radius:4px; background:var(--c-card,#fcfdfe); color:var(--c-a2,#147685); font:600 .78rem/1.2 'Noto Sans TC',sans-serif; letter-spacing:.02em; cursor:pointer; transition:background-color .18s ease,color .18s ease,border-color .18s ease;}
+figure[data-kind="示意"] .prompt-copy-button:hover,figure[data-kind="互動"] .prompt-copy-button:hover{background:rgba(20,118,133,.08); border-color:var(--c-a2,#147685);}
+figure[data-kind="示意"] .prompt-copy-button:focus-visible,figure[data-kind="互動"] .prompt-copy-button:focus-visible{outline:2px solid var(--c-text,#344552); outline-offset:2px;}
+figure[data-kind="示意"] .prompt-copy-button.is-copied,figure[data-kind="互動"] .prompt-copy-button.is-copied{background:var(--c-a2,#147685); border-color:var(--c-a2,#147685); color:#fcfdfe;}
+figure[data-kind="示意"] .prompt-copy-button.is-error,figure[data-kind="互動"] .prompt-copy-button.is-error{border-color:#9a463d; color:#9a463d;}
+figure[data-kind="示意"] .prompt-copy-status,figure[data-kind="互動"] .prompt-copy-status{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+@media(max-width:600px){figure[data-kind="示意"] .prompt-copy-button,figure[data-kind="互動"] .prompt-copy-button{min-height:44px;padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .prompt-copy-button,figure[data-kind="互動"] .prompt-copy-button{transition:none}}
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a2:#147685;--radius:4px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text)}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.73rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--c-text)}
+figure[data-kind="示意"] .outcome-dot,figure[data-kind="互動"] .outcome-dot{width:5px;height:5px;border-radius:50%;background:var(--c-a1);margin-top:8px;flex-shrink:0}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-family:'Shippori Mincho',serif;font-style:italic;font-weight:500;color:inherit}
+figure[data-kind="示意"] strong,figure[data-kind="互動"] strong{color:var(--c-a2)}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .dialog-label,figure[data-kind="互動"] .dialog-label{font-family:'Noto Sans TC',sans-serif;font-size:.7rem;color:var(--c-muted);font-weight:500;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+figure[data-kind="示意"] a:not([class]),figure[data-kind="互動"] a:not([class]){color:var(--c-a2);font-weight:600;text-decoration-color:rgba(20,118,133,.45);text-decoration-thickness:1px;text-underline-offset:.18em}
+figure[data-kind="示意"] a:not([class]):visited,figure[data-kind="互動"] a:not([class]):visited{color:#2d5669;text-decoration-color:rgba(45,86,105,.45)}
+figure[data-kind="示意"] a:not([class]):hover,figure[data-kind="互動"] a:not([class]):hover{color:#0f5f6c;text-decoration-color:currentColor}
+figure[data-kind="示意"] a:not([class]):focus-visible,figure[data-kind="互動"] a:not([class]):focus-visible{color:#0f5f6c}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('digital-marketing-70h_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -124,56 +602,25 @@ a:not([class]):focus-visible{color:#0f5f6c}
 </div>
 <script>
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
-<!-- PASSWORD GATE: inject via inject_gate.py -->
 <a href="#main" class="skip-link">跳至主要內容</a>
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">數位行銷人才培訓</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">7-2 · 安裝 Google 代碼並用預覽模式驗證</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第七章 · 7-2</span></header>
+<main data-正文="" id="main"><p data-kind="導言">M7 · GTM
+</p><p data-kind="導言">單元 7-2
 
-<div class="lesson-hero" id="main">
-  <a href="module7.html" class="back-link"><span aria-hidden="true">←</span> 返回 Module 7</a>
-  <div class="hero-meta">
-    <span class="hero-part">M7 · GTM</span>
-    <div class="hero-divider-v"></div>
-    <span class="hero-num">單元 7-2</span>
-  </div>
-  <h1 class="lesson-title">安裝 Google 代碼並用預覽模式驗證</h1>
-  <p class="lesson-tagline">把自己的 GTM 容器接上 GA4，再用練習頁留下網站、GTM、GA4 三層驗證紀錄。</p>
-  <div class="outcomes">
-    <div class="outcomes-label">學習目標</div>
-    <div class="outcome-item"><div class="outcome-dot"></div><span>能在 GTM 建立網頁容器與 Google 代碼，連到自己的 GA4 評估 ID</span></div>
-    <div class="outcome-item"><div class="outcome-dot"></div><span>能用 Tag Assistant 預覽練習頁，核對容器、資料層事件與參數，並做應出現與不應出現的測試</span></div>
-    <div class="outcome-item"><div class="outcome-dot"></div><span>能依「網站推送、GTM 看到、GA4 收到」三層證據排查看不到事件的原因</span></div>
-    <div class="outcomes-label">本節完成物</div>
-    <div class="outcome-item"><div class="outcome-dot"></div><span>預覽模式驗證紀錄</span></div>
-  </div>
-</div>
-
-<div class="lesson-body">
-<div class="lesson-section"><div class="section-eyebrow">01</div><h2 class="section-heading">開始之前</h2>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">第七模組「GTM：數據追蹤工程」第 2 單元
-本節完成物：<strong>預覽模式驗證紀錄</strong>（個人，用自己的 GA4 資源與自己的 GTM 容器實測）</div></div>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">02</div><h2 class="section-heading">這一節做完，你手上會有什麼</h2>
-<p class="body-text">上一節（7-1）你用練習頁的監看區，寫完了四列追蹤規格：<code>comparison_open</code>、<code>booking_start</code>、<code>booking_complete</code>、<code>line_join</code>。那時你只看到「網站有沒有推送事件」，還沒有任何工具真正接住這些事件。</p>
-<p class="body-text">這一節要把線接起來：</p>
-<ol class="body-list">
+</p><h1>安裝 Google 代碼並用預覽模式驗證</h1><p data-kind="導言">把自己的 GTM 容器接上 GA4，再用練習頁留下網站、GTM、GA4 三層驗證紀錄。</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">學習目標</div>
+<div class="outcome-item"><div class="outcome-dot"></div><span>能在 GTM 建立網頁容器與 Google 代碼，連到自己的 GA4 評估 ID</span></div>
+<div class="outcome-item"><div class="outcome-dot"></div><span>能用 Tag Assistant 預覽練習頁，核對容器、資料層事件與參數，並做應出現與不應出現的測試</span></div>
+<div class="outcome-item"><div class="outcome-dot"></div><span>能依「網站推送、GTM 看到、GA4 收到」三層證據排查看不到事件的原因</span></div>
+<div class="outcomes-label">本節完成物</div>
+<div class="outcome-item"><div class="outcome-dot"></div><span>預覽模式驗證紀錄</span></div>
+</div></figure><p data-kind="眉標">01</p><h2>開始之前</h2><section data-kind="重點"><p>→第七模組「GTM：數據追蹤工程」第 2 單元
+本節完成物：<strong>預覽模式驗證紀錄</strong>（個人，用自己的 GA4 資源與自己的 GTM 容器實測）</p></section><p data-kind="眉標">02</p><h2>這一節做完，你手上會有什麼</h2><p>上一節（7-1）你用練習頁的監看區，寫完了四列追蹤規格：<code>comparison_open</code>、<code>booking_start</code>、<code>booking_complete</code>、<code>line_join</code>。那時你只看到「網站有沒有推送事件」，還沒有任何工具真正接住這些事件。</p><p>這一節要把線接起來：</p><ol>
 <li>在 GA4 建立<strong>你自己的</strong>資源，拿到一組 <code>G-</code> 開頭的評估 ID。</li>
 <li>在 GTM 建立<strong>你自己的</strong>網頁容器（<code>GTM-</code> 開頭），在裡面放一個 Google 代碼，連到你的 <code>G-</code> ID。</li>
 <li>把你的容器載入山徑咖啡預約練習頁，用預覽模式（Tag Assistant）逐一核對事件，再到 GA4 確認 <code>page_view</code> 真的收到了。</li>
 <li>把結果寫進一張「預覽模式驗證紀錄」。其中 <code>line_join</code> 這一列由你自己完成。</li>
-</ol>
-<p class="body-text">做完之後，你能說出一句有證據支撐的話：「我自己建了 GA4 和 GTM，接上之後在預覽模式核對過事件與參數，也做了不該出現的反例測試，三層各有截圖。」這句話在模組作業上台、以及之後面試時都用得到（本講義最後一段會教你怎麼講）。</p>
-<p class="body-text">本節<strong>不需要</strong>自己的網站，也不需要廣告預算。巷口晨光沒有網站沒關係，整節都在山徑咖啡練習頁上完成。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">03</div><h2 class="section-heading">開始前準備</h2>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ol><p>做完之後，你能說出一句有證據支撐的話：「我自己建了 GA4 和 GTM，接上之後在預覽模式核對過事件與參數，也做了不該出現的反例測試，三層各有截圖。」這句話在模組作業上台、以及之後面試時都用得到（本講義最後一段會教你怎麼講）。</p><p>本節<strong>不需要</strong>自己的網站，也不需要廣告預算。巷口晨光沒有網站沒關係，整節都在山徑咖啡練習頁上完成。</p><p data-kind="眉標">03</p><h2>開始前準備</h2><table>
 <thead>
 <tr>
 <th>項目</th>
@@ -214,13 +661,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>Mac 用 <code>Shift + Command + 4</code>；Windows 用 <code>Win + Shift + S</code>。每張截圖照順序編號（例如 S01、S02…）。</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text"><strong>介面語言提醒：</strong> GA4 和 GTM 都可以是中文或英文介面，選單名稱會不同。本講義在每個按鈕旁同時標出中文與英文，例如「管理（Admin）」。如果你看到的畫面和講義不一樣，先找括號裡的英文字，Google 偶爾會調整選單位置，以你實際看到的畫面為準。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">04</div><h2 class="section-heading">先搞懂一件事：三層證據</h2>
-<p class="body-text">這一節最容易混淆的，是「網站推送」「GTM 看到」「GA4 收到」三件事。它們聽起來很像，其實是<strong>三個不同的地方</strong>，各自要有各自的證據。</p>
-<p class="body-text">想像一份包裹寄送：</p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><p><strong>介面語言提醒：</strong> GA4 和 GTM 都可以是中文或英文介面，選單名稱會不同。本講義在每個按鈕旁同時標出中文與英文，例如「管理（Admin）」。如果你看到的畫面和講義不一樣，先找括號裡的英文字，Google 偶爾會調整選單位置，以你實際看到的畫面為準。</p><p data-kind="眉標">04</p><h2>先搞懂一件事：三層證據</h2><p>這一節最容易混淆的，是「網站推送」「GTM 看到」「GA4 收到」三件事。它們聽起來很像，其實是<strong>三個不同的地方</strong>，各自要有各自的證據。</p><p>想像一份包裹寄送：</p><table>
 <thead>
 <tr>
 <th>層</th>
@@ -253,14 +694,9 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>（這是最後一關）</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text"><strong>關鍵原則：一層通過，不代表另外兩層通過。</strong>
-監看區有一筆 <code>line_join</code>，只代表網站推送成功；Tag Assistant 看到 <code>line_join</code>，只代表 GTM 看見了。這一節你只建了 Google 代碼，<strong>還沒有建任何 GA4 事件代碼</strong>，所以 <code>line_join</code> 這類資料層事件<strong>不會</strong>送到 GA4。這是正常的，下一節（7-3）才會補上。</p>
-<p class="body-text">所以本節的紀錄有一條硬規定：</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">三個示範事件與 <code>line_join</code> 的 GA4 欄，一律寫「<strong>待下一節建立事件代碼</strong>」。
-只有「頁面載入」那一列的 GA4 欄，要記你在 GA4 實際看到的 <code>page_view</code> 結果。</div></div>
-<h3>名詞速查</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><p><strong>關鍵原則：一層通過，不代表另外兩層通過。</strong>
+監看區有一筆 <code>line_join</code>，只代表網站推送成功；Tag Assistant 看到 <code>line_join</code>，只代表 GTM 看見了。這一節你只建了 Google 代碼，<strong>還沒有建任何 GA4 事件代碼</strong>，所以 <code>line_join</code> 這類資料層事件<strong>不會</strong>送到 GA4。這是正常的，下一節（7-3）才會補上。</p><p>所以本節的紀錄有一條硬規定：</p><section data-kind="重點"><p>→三個示範事件與 <code>line_join</code> 的 GA4 欄，一律寫「<strong>待下一節建立事件代碼</strong>」。
+只有「頁面載入」那一列的 GA4 欄，要記你在 GA4 實際看到的 <code>page_view</code> 結果。</p></section><h3>名詞速查</h3><table>
 <thead>
 <tr>
 <th>名詞</th>
@@ -297,11 +733,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>查看最近一段時間的網站活動。</td>
 </tr>
 </tbody>
-</table></div>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">05</div><h2 class="section-heading">整體流程地圖</h2>
-<p class="body-text">回家複習時，先看這張圖，知道自己做到哪一步：</p>
-<pre class="rw-code"><code class="language-text">[GA4] 1. 建立資源與網頁資料串流 → 複製 G- ID
+</table><p data-kind="眉標">05</p><h2>整體流程地圖</h2><p>回家複習時，先看這張圖，知道自己做到哪一步：</p><pre data-kind="複製">[GA4] 1. 建立資源與網頁資料串流 → 複製 G- ID
       2. 資料保留改成 14 個月
           ↓
 [GTM] 3. 建立帳戶與網頁容器 → 記下 GTM- ID
@@ -313,23 +745,10 @@ a:not([class]):focus-visible{color:#0f5f6c}
        8. 自己完成 line_join 一列
           ↓
 [紀錄] 預覽模式驗證紀錄（7-3 會繼續用）
-</code></pre>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">06</div><h2 class="section-heading">步驟 1　在 GA4 建立自己的資源與網頁資料串流</h2>
-<h3>為什麼不能用第六模組的示範帳戶？</h3>
-<p class="body-text">第六模組你用的是 GA4 官方示範帳戶，那個帳戶只能<strong>看</strong>既有的示範資料，你也沒有改設定的權限。所以這一節要建一個屬於你的資源。</p>
-<h3>1-1 先確認有沒有帳戶</h3>
-<p class="body-text">打開 <code>https://analytics.google.com/</code>：</p>
-<ul class="body-list">
+</pre><p data-kind="眉標">06</p><h2>步驟 1　在 GA4 建立自己的資源與網頁資料串流</h2><h3>為什麼不能用第六模組的示範帳戶？</h3><p>第六模組你用的是 GA4 官方示範帳戶，那個帳戶只能<strong>看</strong>既有的示範資料，你也沒有改設定的權限。所以這一節要建一個屬於你的資源。</p><h3>1-1 先確認有沒有帳戶</h3><p>打開 <code>https://analytics.google.com/</code>：</p><ul>
 <li>如果畫面直接出現「開始評估（Start measuring）」之類的歡迎頁，代表你還沒有任何 GA4 帳戶。照畫面先建立帳戶：帳戶名稱可填「周小姐練習帳戶」，資料共用選項依自己意願勾選，再往下就會進到建立資源的畫面（接 1-2 的欄位）。</li>
 <li>如果已經能進到 GA4 首頁，就用下面的路徑建立資源。</li>
-</ul>
-<h3>1-2 建立資源</h3>
-<p class="body-text">路徑：<strong>左下角齒輪「管理（Admin）」→ 左上「建立（Create）」→「資源（Property）」</strong></p>
-<p class="body-text"><img alt="GA4「管理」頁：左上「建立」、資料收集和修改底下的資料串流與資料保留" src="assets/handouts/m7-2/ga4-%E7%AE%A1%E7%90%86-%E5%BB%BA%E7%AB%8B%E8%88%87%E4%B8%B2%E6%B5%81.png"/></p>
-<p class="body-text"><em>GA4 官方示範帳戶的管理頁，2026-11-12 截圖。你自己的帳戶版面相同；示範帳戶你只有檢視權限。</em></p>
-<p class="body-text">依序填寫：</p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ul><h3>1-2 建立資源</h3><p>路徑：<strong>左下角齒輪「管理（Admin）」→ 左上「建立（Create）」→「資源（Property）」</strong></p><p><img alt="GA4「管理」頁：左上「建立」、資料收集和修改底下的資料串流與資料保留" src="assets/handouts/m7-2/ga4-%E7%AE%A1%E7%90%86-%E5%BB%BA%E7%AB%8B%E8%88%87%E4%B8%B2%E6%B5%81.png"/></p><p><em>GA4 官方示範帳戶的管理頁，2026-11-12 截圖。你自己的帳戶版面相同；示範帳戶你只有檢視權限。</em></p><p>依序填寫：</p><table>
 <thead>
 <tr>
 <th>欄位</th>
@@ -362,12 +781,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>依畫面選一項即可，它只影響預設報表的排列</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">按「建立（Create）」。如果這是新帳戶，畫面會要你同意服務條款與資料處理條款，<strong>請自己閱讀後決定是否同意</strong>。</p>
-<h3>1-3 建立網頁資料串流</h3>
-<p class="body-text">建立資源後，GA4 通常會直接問你要從哪個平台收集資料。如果沒有，走這個路徑：</p>
-<p class="body-text"><strong>管理（Admin）→ 資料收集和修改（Data collection and modification）→ 資料串流（Data streams）→ 新增串流（Add stream）→ 網站（Web）</strong></p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><p>按「建立（Create）」。如果這是新帳戶，畫面會要你同意服務條款與資料處理條款，<strong>請自己閱讀後決定是否同意</strong>。</p><h3>1-3 建立網頁資料串流</h3><p>建立資源後，GA4 通常會直接問你要從哪個平台收集資料。如果沒有，走這個路徑：</p><p><strong>管理（Admin）→ 資料收集和修改（Data collection and modification）→ 資料串流（Data streams）→ 新增串流（Add stream）→ 網站（Web）</strong></p><table>
 <thead>
 <tr>
 <th>欄位</th>
@@ -388,16 +802,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td><strong>保持開啟</strong>（預設就是開的，不要關）</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">按「建立串流（Create stream）」。</p>
-<h3>1-4 複製 <code>G-</code> 評估 ID</h3>
-<p class="body-text">建立完成後會跳出「網頁串流詳細資料（Web stream details）」，右上方有一串 <strong>評估 ID（Measurement ID）</strong>，格式像 <code>G-AB12CD34EF</code>。按旁邊的複製圖示，貼到你的紀錄檔最上方。</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">之後如果找不到：管理 → 資料收集和修改 → 資料串流 → 點你的串流 → 串流詳細資料裡的「評估 ID」。</div></div>
-<p class="body-text">畫面可能還會顯示一大段「安裝操作說明」，這一節<strong>不用照它安裝</strong>，我們用 GTM 安裝，直接關掉即可。</p>
-<p class="body-text"><strong>檢查點：</strong> 紀錄檔裡有一個 <code>G-</code> 開頭的 ID。</p>
-<h3>補充：加強型評估會自動收集哪些事件</h3>
-<p class="body-text">加強型評估開著時，Google 代碼一裝好，GA4 就會自動收集這些事件，不用你另外設定：</p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><p>按「建立串流（Create stream）」。</p><h3>1-4 複製 <code>G-</code> 評估 ID</h3><p>建立完成後會跳出「網頁串流詳細資料（Web stream details）」，右上方有一串 <strong>評估 ID（Measurement ID）</strong>，格式像 <code>G-AB12CD34EF</code>。按旁邊的複製圖示，貼到你的紀錄檔最上方。</p><section data-kind="重點"><p>→之後如果找不到：管理 → 資料收集和修改 → 資料串流 → 點你的串流 → 串流詳細資料裡的「評估 ID」。</p></section><p>畫面可能還會顯示一大段「安裝操作說明」，這一節<strong>不用照它安裝</strong>，我們用 GTM 安裝，直接關掉即可。</p><p><strong>檢查點：</strong> 紀錄檔裡有一個 <code>G-</code> 開頭的 ID。</p><h3>補充：加強型評估會自動收集哪些事件</h3><p>加強型評估開著時，Google 代碼一裝好，GA4 就會自動收集這些事件，不用你另外設定：</p><table>
 <thead>
 <tr>
 <th>自動事件</th>
@@ -434,22 +839,10 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>開始填表單、送出表單</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">這些是 <strong>GA4 自己認得的通用事件</strong>，和練習頁推送的<strong>自訂事件</strong>（如 <code>comparison_open</code>、<code>booking_start</code>）是兩回事。例如你在練習頁的預約表單打字時，GA4 可能收到 <code>form_start</code>，但這<strong>不等於</strong>收到 <code>booking_start</code>，因為 <code>booking_start</code> 是資料層事件，要等 7-3 建了事件代碼才會送到 GA4。</p>
-<p class="body-text">另外，<code>form_submit</code> 不一定適用所有表單（有些表單的送出方式它偵測不到）。真正重要的表單（例如「完成預約」）要自己驗證，不能假設加強型評估一定會抓到。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">07</div><h2 class="section-heading">步驟 2　把資料保留改成 14 個月</h2>
-<p class="body-text">路徑：<strong>管理（Admin）→ 資料收集和修改（Data collection and modification）→ 資料保留（Data retention）</strong></p>
-<ol class="body-list">
+</table><p>這些是 <strong>GA4 自己認得的通用事件</strong>，和練習頁推送的<strong>自訂事件</strong>（如 <code>comparison_open</code>、<code>booking_start</code>）是兩回事。例如你在練習頁的預約表單打字時，GA4 可能收到 <code>form_start</code>，但這<strong>不等於</strong>收到 <code>booking_start</code>，因為 <code>booking_start</code> 是資料層事件，要等 7-3 建了事件代碼才會送到 GA4。</p><p>另外，<code>form_submit</code> 不一定適用所有表單（有些表單的送出方式它偵測不到）。真正重要的表單（例如「完成預約」）要自己驗證，不能假設加強型評估一定會抓到。</p><p data-kind="眉標">07</p><h2>步驟 2　把資料保留改成 14 個月</h2><p>路徑：<strong>管理（Admin）→ 資料收集和修改（Data collection and modification）→ 資料保留（Data retention）</strong></p><ol>
 <li>「事件資料保留」選 <strong>14 個月</strong>。</li>
 <li>按「儲存（Save）」。</li>
-</ol>
-<p class="body-text"><strong>為什麼要改？</strong> 一般（免費）資源只能選 2 個月或 14 個月，預設是 2 個月。這個設定會影響「探索」報表與漏斗報表能查多久以前的資料；選短的，之後做探索報表就看不到較早的資料。一般的標準報表不受影響。</p>
-<p class="body-text"><strong>檢查點：</strong> 資料保留畫面顯示 14 個月，且已儲存。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">08</div><h2 class="section-heading">步驟 3　建立 GTM 帳戶與網頁容器</h2>
-<p class="body-text">打開 <code>https://tagmanager.google.com/</code>。</p>
-<ol class="body-list">
+</ol><p><strong>為什麼要改？</strong> 一般（免費）資源只能選 2 個月或 14 個月，預設是 2 個月。這個設定會影響「探索」報表與漏斗報表能查多久以前的資料；選短的，之後做探索報表就看不到較早的資料。一般的標準報表不受影響。</p><p><strong>檢查點：</strong> 資料保留畫面顯示 14 個月，且已儲存。</p><p data-kind="眉標">08</p><h2>步驟 3　建立 GTM 帳戶與網頁容器</h2><p>打開 <code>https://tagmanager.google.com/</code>。</p><ol>
 <li>按「建立帳戶（Create Account）」。</li>
 <li><strong>帳戶設定（Account Setup）</strong>
 <ul>
@@ -464,16 +857,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 </ul>
 </li>
 <li>按「建立（Create）」，畫面會顯示 GTM 服務條款，<strong>自己閱讀後決定是否同意</strong>。</li>
-</ol>
-<p class="body-text">建立完成後，畫面可能會跳出一個「安裝 Google 代碼管理工具」的視窗。<strong>練習頁不需要你貼程式碼</strong>（下一步用網址參數載入），直接關掉即可。</p>
-<h3>記下容器 ID</h3>
-<p class="body-text">GTM 工作區畫面上方（容器名稱附近）會看到一串 <code>GTM-</code> 開頭的 ID，例如 <code>GTM-AB12CDE</code>。記到紀錄檔，和 <code>G-</code> ID 放在一起。</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">兩個 ID 很容易搞混，記法：</div></div>
-<p class="body-text"><strong>檢查點：</strong> 紀錄檔裡同時有 <code>GTM-</code> 與 <code>G-</code> 兩個 ID。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">09</div><h2 class="section-heading">步驟 4　在 GTM 建立 Google 代碼</h2>
-<p class="body-text">在 GTM 工作區：</p>
-<ol class="body-list">
+</ol><p>建立完成後，畫面可能會跳出一個「安裝 Google 代碼管理工具」的視窗。<strong>練習頁不需要你貼程式碼</strong>（下一步用網址參數載入），直接關掉即可。</p><h3>記下容器 ID</h3><p>GTM 工作區畫面上方（容器名稱附近）會看到一串 <code>GTM-</code> 開頭的 ID，例如 <code>GTM-AB12CDE</code>。記到紀錄檔，和 <code>G-</code> ID 放在一起。</p><section data-kind="重點"><p>→兩個 ID 很容易搞混，記法：</p></section><p><strong>檢查點：</strong> 紀錄檔裡同時有 <code>GTM-</code> 與 <code>G-</code> 兩個 ID。</p><p data-kind="眉標">09</p><h2>步驟 4　在 GTM 建立 Google 代碼</h2><p>在 GTM 工作區：</p><ol>
 <li>左側選單點 <strong>代碼（Tags）</strong> → 右上 <strong>新增（New）</strong>。</li>
 <li>左上角把代碼名稱從「未命名代碼」改成 <code>Google 代碼 - GA4</code>（好認就好）。</li>
 <li>點上方 <strong>代碼設定（Tag Configuration）</strong> 區塊 → 在清單的「其他 Google 代碼」分類裡選 <strong>Google 代碼（Google Tag）</strong>。</li>
@@ -484,30 +868,11 @@ a:not([class]):focus-visible{color:#0f5f6c}
 </ul>
 </li>
 <li>右上按 <strong>儲存（Save）</strong>。</li>
-</ol>
-<p class="body-text"><img alt="GTM 工作區：左側代碼、觸發條件、變數，右上預覽與提交" src="assets/handouts/m7-2/gtm-%E5%B7%A5%E4%BD%9C%E5%8D%80.png"/></p>
-<p class="body-text"><img alt="GTM 新增代碼：左上代碼名稱、代碼設定區塊、觸發條件區塊、右上儲存" src="assets/handouts/m7-2/gtm-%E6%96%B0%E5%A2%9E%E4%BB%A3%E7%A2%BC.png"/></p>
-<p class="body-text"><img alt="代碼類型清單的「其他 Google 代碼」分類：第一個就是 Google 代碼" src="assets/handouts/m7-2/gtm-%E9%81%B8Google%E4%BB%A3%E7%A2%BC.png"/></p>
-<p class="body-text"><em>GTM 網頁版，2026-11-12 截圖；容器 ID 與名稱已遮蔽。截圖時只打開新增畫面，沒有儲存。</em></p>
-<h3>你可能在網路教學看到「GA4 設定代碼」</h3>
-<p class="body-text">舊教學會說建立「Google Analytics：GA4 設定（GA4 Configuration）」代碼。這個代碼已經由 <strong>Google 代碼</strong> 取代，舊的會被自動升級。現在照上面的做法即可，看到舊截圖不用慌。</p>
-<h3>關於「同意」，先知道這兩件事</h3>
-<ul class="body-list">
+</ol><p><img alt="GTM 工作區：左側代碼、觸發條件、變數，右上預覽與提交" src="assets/handouts/m7-2/gtm-%E5%B7%A5%E4%BD%9C%E5%8D%80.png"/></p><p><img alt="GTM 新增代碼：左上代碼名稱、代碼設定區塊、觸發條件區塊、右上儲存" src="assets/handouts/m7-2/gtm-%E6%96%B0%E5%A2%9E%E4%BB%A3%E7%A2%BC.png"/></p><p><img alt="代碼類型清單的「其他 Google 代碼」分類：第一個就是 Google 代碼" src="assets/handouts/m7-2/gtm-%E9%81%B8Google%E4%BB%A3%E7%A2%BC.png"/></p><p><em>GTM 網頁版，2026-11-12 截圖；容器 ID 與名稱已遮蔽。截圖時只打開新增畫面，沒有儲存。</em></p><h3>你可能在網路教學看到「GA4 設定代碼」</h3><p>舊教學會說建立「Google Analytics：GA4 設定（GA4 Configuration）」代碼。這個代碼已經由 <strong>Google 代碼</strong> 取代，舊的會被自動升級。現在照上面的做法即可，看到舊截圖不用慌。</p><h3>關於「同意」，先知道這兩件事</h3><ul>
 <li><strong>正式網站</strong>：同意的預設值要比 Google 代碼<strong>更早</strong>載入，所以設定同意預設的代碼要用 <strong>Consent Initialization - All Pages</strong> 觸發條件（它一定比 Initialization 更早觸發）。</li>
 <li><strong>練習頁</strong>：已經內建同意預設（四項都是「拒絕」），你<strong>不用</strong>在 GTM 設定同意代碼。這一節你只要記得在練習頁按「<strong>接受全部</strong>」。完整的同意設定在本模組最後一節（7-4）。</li>
-</ul>
-<p class="body-text">為什麼要按「接受全部」？分析儲存（<code>analytics_storage</code>）被拒絕時，GA4 的資料可能看不到或不完整；Google 官方說明也寫到，在同意模式下使用者沒有同意分析 Cookie 時，DebugView 看不到那些事件。</p>
-<h3>這一節不用按「提交（Submit）」</h3>
-<p class="body-text">預覽模式測的是你工作區裡還沒發布的草稿，所以<strong>不需要提交或發布</strong>就能預覽。本節也不要求發布。</p>
-<p class="body-text"><strong>檢查點：</strong> 代碼清單裡有一個 Google 代碼，代碼 ID 是你的 <code>G-</code>，觸發條件是 初始化 - 所有網頁（Initialization - All Pages）。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">10</div><h2 class="section-heading">步驟 5　把容器載入練習頁，並連上預覽</h2>
-<h3>5-1 組出你的練習頁網址</h3>
-<p class="body-text">在練習頁網址後面加上 <code>?gtm=你的GTM-ID</code>：</p>
-<pre class="rw-code"><code class="language-text">https://skypai0326.github.io/course-digital-marketing-70h/assets/practice/booking-practice.html?gtm=GTM-你的ID
-</code></pre>
-<p class="body-text">先在一般分頁打開這個網址，看頁首提示：</p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ul><p>為什麼要按「接受全部」？分析儲存（<code>analytics_storage</code>）被拒絕時，GA4 的資料可能看不到或不完整；Google 官方說明也寫到，在同意模式下使用者沒有同意分析 Cookie 時，DebugView 看不到那些事件。</p><h3>這一節不用按「提交（Submit）」</h3><p>預覽模式測的是你工作區裡還沒發布的草稿，所以<strong>不需要提交或發布</strong>就能預覽。本節也不要求發布。</p><p><strong>檢查點：</strong> 代碼清單裡有一個 Google 代碼，代碼 ID 是你的 <code>G-</code>，觸發條件是 初始化 - 所有網頁（Initialization - All Pages）。</p><p data-kind="眉標">10</p><h2>步驟 5　把容器載入練習頁，並連上預覽</h2><h3>5-1 組出你的練習頁網址</h3><p>在練習頁網址後面加上 <code>?gtm=你的GTM-ID</code>：</p><pre data-kind="複製">https://skypai0326.github.io/course-digital-marketing-70h/assets/practice/booking-practice.html?gtm=GTM-你的ID
+</pre><p>先在一般分頁打開這個網址，看頁首提示：</p><table>
 <thead>
 <tr>
 <th>頁首顯示</th>
@@ -527,20 +892,13 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>檢查：是否用了範例 <code>GTM-XXXXXXX</code>（會被擋）、是否漏了 <code>?gtm=</code>、ID 是否大寫、前面是否是 <code>GTM-</code></td>
 </tr>
 </tbody>
-</table></div>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">在一般分頁裡，頁首雖然顯示了你的 ID，但因為容器還沒發布，裡面的代碼不會運作，這是正常的。要在預覽模式下才會看到你的草稿生效。</div></div>
-<p class="body-text">把整串網址複製起來，下一步要用。</p>
-<h3>5-2 啟動預覽</h3>
-<ol class="body-list">
+</table><section data-kind="重點"><p>→在一般分頁裡，頁首雖然顯示了你的 ID，但因為容器還沒發布，裡面的代碼不會運作，這是正常的。要在預覽模式下才會看到你的草稿生效。</p></section><p>把整串網址複製起來，下一步要用。</p><h3>5-2 啟動預覽</h3><ol>
 <li>回到 GTM 工作區，按右上角 <strong>預覽（Preview）</strong>。</li>
 <li>瀏覽器會開一個新分頁，是 <strong>Tag Assistant</strong>（網址是 <code>tagassistant.google.com</code>）。</li>
 <li>在網址欄位貼上<strong>含 <code>?gtm=</code> 的完整練習頁網址</strong>。</li>
 <li>「在網址中加入偵錯信號（Include debug signal in the URL）」保持勾選。</li>
 <li>按 <strong>Connect（連線）</strong>。</li>
-</ol>
-<h3>5-3 兩個視窗，各管各的</h3>
-<p class="body-text">按下 Connect 後，系統會<strong>另開一個新視窗（或新分頁）載入練習頁</strong>。這時你會有兩個畫面：</p>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ol><h3>5-3 兩個視窗，各管各的</h3><p>按下 Connect 後，系統會<strong>另開一個新視窗（或新分頁）載入練習頁</strong>。這時你會有兩個畫面：</p><table>
 <thead>
 <tr>
 <th>畫面</th>
@@ -557,43 +915,21 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td><strong>看結果</strong>：左側事件清單、代碼有沒有觸發、資料層內容</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">連線成功時，練習頁右下角會顯示 <strong>Connected（已連結）</strong>。回到 Tag Assistant 分頁按 <strong>Continue（繼續）</strong>，進入偵錯畫面。</p>
-<p class="body-text"><strong>建議擺法：</strong> 把兩個視窗左右並排（Mac 可用視窗拖曳到螢幕邊緣；Windows 用 <code>Win + ←</code>／<code>Win + →</code>）。這樣操作完一個按鈕，眼睛轉過去就能看結果，不容易漏。</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body"><strong>重要：</strong> 一定要在<strong>預覽開出來的那個練習頁</strong>上操作。如果你在自己原本開的另一個練習頁分頁按按鈕，Tag Assistant 不會有任何反應。</div></div>
-<p class="body-text"><strong>檢查點：</strong> 練習頁右下角顯示 Connected（已連結），頁首顯示你的容器 ID。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">11</div><h2 class="section-heading">步驟 6　按「接受全部」，核對 Google 代碼與 <code>page_view</code>（頁面載入列）</h2>
-<h3>6-1 在練習頁按「接受全部」</h3>
-<p class="body-text">練習頁左下角有「同意模式練習」橫幅，一開始是預設「全部拒絕」。按 <strong>接受全部</strong>，標題會變成「已選擇：接受全部」。</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">同意預設與更新<strong>不會</strong>出現在練習頁的事件監看區，這是正常的。
-重新整理練習頁會回到預設「全部拒絕」，所以<strong>每次重新整理後都要重按一次「接受全部」</strong>。</div></div>
-<h3>6-2 在 Tag Assistant 確認 Google 代碼</h3>
-<p class="body-text">回到 Tag Assistant：</p>
-<ol class="body-list">
+</table><p>連線成功時，練習頁右下角會顯示 <strong>Connected（已連結）</strong>。回到 Tag Assistant 分頁按 <strong>Continue（繼續）</strong>，進入偵錯畫面。</p><p><strong>建議擺法：</strong> 把兩個視窗左右並排（Mac 可用視窗拖曳到螢幕邊緣；Windows 用 <code>Win + ←</code>／<code>Win + →</code>）。這樣操作完一個按鈕，眼睛轉過去就能看結果，不容易漏。</p><section data-kind="重點"><p>→<strong>重要：</strong> 一定要在<strong>預覽開出來的那個練習頁</strong>上操作。如果你在自己原本開的另一個練習頁分頁按按鈕，Tag Assistant 不會有任何反應。</p></section><p><strong>檢查點：</strong> 練習頁右下角顯示 Connected（已連結），頁首顯示你的容器 ID。</p><p data-kind="眉標">11</p><h2>步驟 6　按「接受全部」，核對 Google 代碼與 <code>page_view</code>（頁面載入列）</h2><h3>6-1 在練習頁按「接受全部」</h3><p>練習頁左下角有「同意模式練習」橫幅，一開始是預設「全部拒絕」。按 <strong>接受全部</strong>，標題會變成「已選擇：接受全部」。</p><section data-kind="重點"><p>→同意預設與更新<strong>不會</strong>出現在練習頁的事件監看區，這是正常的。
+重新整理練習頁會回到預設「全部拒絕」，所以<strong>每次重新整理後都要重按一次「接受全部」</strong>。</p></section><h3>6-2 在 Tag Assistant 確認 Google 代碼</h3><p>回到 Tag Assistant：</p><ol>
 <li>畫面上方應該看到你的容器 ID（<code>GTM-…</code>），可能還有一個 <code>G-…</code> 標籤。確認<strong>容器 ID 是你自己的</strong>。</li>
 <li>左側事件清單點選較前面的 <strong>Initialization</strong>（初始化）事件。</li>
 <li>右側「已觸發的代碼（Tags Fired）」應該出現你的 <strong>Google 代碼 - GA4</strong>。</li>
 <li>點開它，確認代碼 ID 等於<strong>你自己的 <code>G-</code> ID</strong>。</li>
 <li>往下點其他事件看看，確認這個 Google 代碼<strong>只觸發一次</strong>（只在 Initialization 出現，沒有在每個事件都重複觸發）。</li>
-</ol>
-<h3>6-3 到 GA4 確認 <code>page_view</code> 有收到</h3>
-<p class="body-text">切到 GA4（<code>analytics.google.com</code>），確認左上角選的是<strong>你剛建立的資源</strong>，然後擇一查看：</p>
-<p class="body-text"><strong>方法 A：DebugView</strong>
-路徑：<strong>管理（Admin）→ 資料顯示（Data display）→ DebugView</strong></p>
-<p class="body-text"><img alt="GA4 管理頁「資料顯示」區塊最下面的 DebugView" src="assets/handouts/m7-2/ga4-%E7%AE%A1%E7%90%86-DebugView.png"/></p>
-<ul class="body-list">
+</ol><h3>6-3 到 GA4 確認 <code>page_view</code> 有收到</h3><p>切到 GA4（<code>analytics.google.com</code>），確認左上角選的是<strong>你剛建立的資源</strong>，然後擇一查看：</p><p><strong>方法 A：DebugView</strong>
+路徑：<strong>管理（Admin）→ 資料顯示（Data display）→ DebugView</strong></p><p><img alt="GA4 管理頁「資料顯示」區塊最下面的 DebugView" src="assets/handouts/m7-2/ga4-%E7%AE%A1%E7%90%86-DebugView.png"/></p><ul>
 <li>左上「偵錯裝置（Debug device）」下拉選單如果有多個裝置，選最新出現的那一個。</li>
 <li>時間軸上應出現 <code>page_view</code>。點它可以看到參數。</li>
-</ul>
-<p class="body-text"><strong>方法 B：即時報表</strong>
-路徑：<strong>報表（Reports）→ 即時（Realtime）</strong>（介面可能顯示為「即時總覽」）</p>
-<ul class="body-list">
+</ul><p><strong>方法 B：即時報表</strong>
+路徑：<strong>報表（Reports）→ 即時（Realtime）</strong>（介面可能顯示為「即時總覽」）</p><ul>
 <li>找「按事件名稱劃分事件計數」卡片，看有沒有 <code>page_view</code>。</li>
-</ul>
-<p class="body-text"><strong>關於同意與 <code>page_view</code> 的順序：</strong> 練習頁是先以「拒絕」載入、再由你按「接受全部」。依外部實務測試（Google 官方說明沒有明寫這一點），同一頁內把分析儲存從拒絕改為接受後，GA4 會在標準報表補處理同一頁稍早的資料；這項測試沒有測 DebugView 或即時報表。不管有沒有看到，<strong>都照實記錄</strong>；看不到時用本講義的「三層排查」找原因。</p>
-<h3>6-4 寫下「頁面載入」列</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ul><p><strong>關於同意與 <code>page_view</code> 的順序：</strong> 練習頁是先以「拒絕」載入、再由你按「接受全部」。依外部實務測試（Google 官方說明沒有明寫這一點），同一頁內把分析儲存從拒絕改為接受後，GA4 會在標準報表補處理同一頁稍早的資料；這項測試沒有測 DebugView 或即時報表。不管有沒有看到，<strong>都照實記錄</strong>；看不到時用本講義的「三層排查」找原因。</p><h3>6-4 寫下「頁面載入」列</h3><table>
 <thead>
 <tr>
 <th>欄位</th>
@@ -630,26 +966,15 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>測試時間、容器 ID 後四碼、截圖編號</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text"><strong>截圖建議：</strong> Tag Assistant 的 Google 代碼詳細資料一張、DebugView 或即時報表一張。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">12</div><h2 class="section-heading">步驟 7　跟著示範測三個資料層事件</h2>
-<p class="body-text">課堂會示範 <code>comparison_open</code>、<code>booking_start</code>、<code>booking_complete</code> 三列。你跟著做，把<strong>你自己畫面上</strong>看到的結果填進紀錄。</p>
-<h3>每一個事件都用同一套動作</h3>
-<p class="body-text"><strong>正例（應該出現）</strong></p>
-<ol class="body-list">
+</table><p><strong>截圖建議：</strong> Tag Assistant 的 Google 代碼詳細資料一張、DebugView 或即時報表一張。</p><p data-kind="眉標">12</p><h2>步驟 7　跟著示範測三個資料層事件</h2><p>課堂會示範 <code>comparison_open</code>、<code>booking_start</code>、<code>booking_complete</code> 三列。你跟著做，把<strong>你自己畫面上</strong>看到的結果填進紀錄。</p><h3>每一個事件都用同一套動作</h3><p><strong>正例（應該出現）</strong></p><ol>
 <li>在練習頁做一次操作。</li>
 <li>看監看區：有沒有<strong>多一筆</strong>？事件名稱對嗎？參數和值對嗎？記下序號。</li>
 <li>切到 Tag Assistant：左側事件清單有沒有多出同名事件？點它 →「資料層（Data Layer）」分頁核對參數。</li>
-</ol>
-<p class="body-text"><strong>反例（不該出現）</strong></p>
-<ol class="body-list">
+</ol><p><strong>反例（不該出現）</strong></p><ol>
 <li><strong>先記下監看區最後一筆的序號</strong>（例如「第 4 筆」）。</li>
 <li>做一個「很像、但不該觸發」的操作。</li>
 <li>監看區序號<strong>沒有增加</strong>、Tag Assistant 左側也沒有新增同名事件，就是<strong>通過</strong>。</li>
-</ol>
-<h3>三個示範事件的預期</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ol><h3>三個示範事件的預期</h3><table>
 <thead>
 <tr>
 <th>事件</th>
@@ -678,25 +1003,16 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>故意留一個必填欄位空白再按送出（瀏覽器會擋下）</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">小提醒：</p>
-<ul class="body-list">
+</table><p>小提醒：</p><ul>
 <li><code>booking_complete</code> 送出後，頁面會清空表單，並重設 <code>booking_start</code> 的「已推送」狀態，所以再點一次姓名欄又會推送 <code>booking_start</code>，這是設計好的，不是錯誤。</li>
 <li>練習頁不會送出你的姓名或 Email，姓名可以隨便填，例如「測試」。</li>
 <li>這三列的 <strong>GA4 欄一律寫「待下一節建立事件代碼」</strong>。</li>
-</ul>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">13</div><h2 class="section-heading">步驟 8　自己完成 <code>line_join</code> 這一列</h2>
-<p class="body-text">這一列是你的作業。照順序做，每一步做完再往下。</p>
-<h3>8-1 開始前</h3>
-<ul class="body-list">
+</ul><p data-kind="眉標">13</p><h2>步驟 8　自己完成 <code>line_join</code> 這一列</h2><p>這一列是你的作業。照順序做，每一步做完再往下。</p><h3>8-1 開始前</h3><ul>
 <li>[ ] 在<strong>預覽開出來的練習頁</strong>按重新整理。</li>
 <li>[ ] 確認頁首顯示「GTM 練習容器：GTM-（你的 ID）」。</li>
 <li>[ ] 確認練習頁右下角仍顯示 Connected（已連結）（若斷線，回 GTM 再按一次「預覽」重新連線）。</li>
 <li>[ ] 按同意橫幅的「<strong>接受全部</strong>」，標題變成「已選擇：接受全部」。</li>
-</ul>
-<h3>8-2 正例</h3>
-<ol class="body-list">
+</ul><h3>8-2 正例</h3><ol>
 <li>捲到頁面最下方的「加入 LINE」區，按 <strong>推送加入 LINE 事件</strong>。</li>
 <li>監看區應出現新的一筆：
 <code>第 N 筆：line_join　placement=booking_practice_bottom、page_type=booking_practice</code></li>
@@ -707,24 +1023,16 @@ a:not([class]):focus-visible{color:#0f5f6c}
 </ul>
 </li>
 <li>截圖：監看區一張、Tag Assistant 資料層一張。</li>
-</ol>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">這個按鈕不會開啟 LINE，也不會真的加入任何帳號，只是把事件推送到 <code>window.dataLayer</code>。</div></div>
-<h3>8-3 反例</h3>
-<ol class="body-list">
+</ol><section data-kind="重點"><p>→這個按鈕不會開啟 LINE，也不會真的加入任何帳號，只是把事件推送到 <code>window.dataLayer</code>。</p></section><h3>8-3 反例</h3><ol>
 <li><strong>先記下監看區最後一筆的序號。</strong></li>
 <li>捲到頁面上方，再慢慢捲回 LINE 區塊，<strong>只捲動、不按按鈕</strong>。</li>
 <li>看監看區序號有沒有增加；看 Tag Assistant 左側有沒有新的 <code>line_join</code>。</li>
 <li>序號不變、沒有新的 <code>line_join</code> → 通過。</li>
-</ol>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">捲動時，GA4 可能因加強型評估收到 <code>scroll</code> 事件，Tag Assistant 也可能顯示其他非 <code>line_join</code> 的項目。這些不影響反例判斷，反例只看「<code>line_join</code> 有沒有多出來」。</div></div>
-<h3>8-4 重新整理後再做一次正例</h3>
-<ol class="body-list">
+</ol><section data-kind="重點"><p>→捲動時，GA4 可能因加強型評估收到 <code>scroll</code> 事件，Tag Assistant 也可能顯示其他非 <code>line_join</code> 的項目。這些不影響反例判斷，反例只看「<code>line_join</code> 有沒有多出來」。</p></section><h3>8-4 重新整理後再做一次正例</h3><ol>
 <li>重新整理練習頁 → 重按「接受全部」。</li>
 <li>再按一次「推送加入 LINE 事件」。</li>
 <li>確認事件名稱與兩個參數和第一次<strong>完全一致</strong>。</li>
-</ol>
-<h3>8-5 填寫這一列</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ol><h3>8-5 填寫這一列</h3><table>
 <thead>
 <tr>
 <th>欄位</th>
@@ -761,17 +1069,11 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>測試時間、容器 ID 後四碼、截圖編號</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text"><strong>注意：</strong> 即使 DebugView 這時出現了 <code>scroll</code> 或其他事件，<code>line_join</code> 的 GA4 欄也<strong>不能</strong>寫成已收到。Tag Assistant 看到 <code>line_join</code>，只證明 GTM 看見了。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">14</div><h2 class="section-heading">預覽模式驗證紀錄範本</h2>
-<p class="body-text">把這張表複製到你的試算表或文件。表頭上方先寫：</p>
-<ul class="body-list">
+</table><p><strong>注意：</strong> 即使 DebugView 這時出現了 <code>scroll</code> 或其他事件，<code>line_join</code> 的 GA4 欄也<strong>不能</strong>寫成已收到。Tag Assistant 看到 <code>line_join</code>，只證明 GTM 看見了。</p><p data-kind="眉標">14</p><h2>預覽模式驗證紀錄範本</h2><p>把這張表複製到你的試算表或文件。表頭上方先寫：</p><ul>
 <li>我的 GA4 資源名稱：＿＿＿＿　評估 ID：<code>G-＿＿＿＿</code></li>
 <li>我的 GTM 容器 ID：<code>GTM-＿＿＿＿</code></li>
 <li>測試日期：＿＿＿＿　瀏覽器：＿＿＿＿</li>
-</ul>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ul><table>
 <thead>
 <tr>
 <th>操作</th>
@@ -830,22 +1132,14 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td></td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text"><strong>證據備註寫法範例：</strong> <code>2026-11-12 14:35｜容器 …2CDE｜S07、S08</code></p>
-<p class="body-text"><strong>交件前自我檢查</strong></p>
-<ul class="body-list">
+</table><p><strong>證據備註寫法範例：</strong> <code>2026-11-12 14:35｜容器 …2CDE｜S07、S08</code></p><p><strong>交件前自我檢查</strong></p><ul>
 <li>[ ] 用的是我自己的 <code>G-</code> 與 <code>GTM-</code>，不是範例 ID、不是示範帳戶。</li>
 <li>[ ] 「頁面載入」列的 GA4 欄，寫的是我實際看到的結果。</li>
 <li>[ ] 四個資料層事件的 GA4 欄都寫「待下一節建立事件代碼」。</li>
 <li>[ ] 每一列都有反例，且寫出「前序號 → 後序號」。</li>
 <li>[ ] <code>line_join</code> 列有重新整理後再測一次的結果。</li>
 <li>[ ] 每列都有測試時間、容器 ID 後四碼、截圖編號，截圖檔名和編號對得起來。</li>
-</ul>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">15</div><h2 class="section-heading">看不到事件時：三層排查</h2>
-<p class="body-text">遇到「怎麼沒有？」時，<strong>從第一層往後查</strong>，不要一開始就懷疑 GA4。先確定前一層通過，再查下一層。</p>
-<h3>第一層：網站有沒有推送？（看監看區）</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</ul><p data-kind="眉標">15</p><h2>看不到事件時：三層排查</h2><p>遇到「怎麼沒有？」時，<strong>從第一層往後查</strong>，不要一開始就懷疑 GA4。先確定前一層通過，再查下一層。</p><h3>第一層：網站有沒有推送？（看監看區）</h3><table>
 <thead>
 <tr>
 <th>檢查</th>
@@ -866,10 +1160,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td><code>booking_complete</code> 需要三欄都填，缺一欄瀏覽器會擋下，不會推送</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">監看區沒有新的一筆 → 問題在操作或頁面，<strong>不用往後查</strong>。</p>
-<h3>第二層：GTM 有沒有看到？（看 Tag Assistant）</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><p>監看區沒有新的一筆 → 問題在操作或頁面，<strong>不用往後查</strong>。</p><h3>第二層：GTM 有沒有看到？（看 Tag Assistant）</h3><table>
 <thead>
 <tr>
 <th>檢查</th>
@@ -894,9 +1185,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>Google 代碼沒觸發：檢查觸發條件是否為 初始化 - 所有網頁（Initialization - All Pages）、代碼是否已儲存；改完設定後要重新按「預覽」才會載入新草稿</td>
 </tr>
 </tbody>
-</table></div>
-<h3>第三層：GA4 有沒有收到？（看 DebugView／即時報表）</h3>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><h3>第三層：GA4 有沒有收到？（看 DebugView／即時報表）</h3><table>
 <thead>
 <tr>
 <th>檢查</th>
@@ -933,12 +1222,7 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>資料層事件（如 <code>line_join</code>）這一節本來就不會到 GA4，不是錯誤</td>
 </tr>
 </tbody>
-</table></div>
-<h3>特別情況：出現兩個 <code>page_view</code></h3>
-<p class="body-text">同一次載入在 GA4 看到兩個 <code>page_view</code>，常見原因是網站上<strong>同時裝了兩次 Google 代碼</strong>：一次透過 GTM，一次是網站原生程式碼直接放的。練習頁不會有這個問題，但之後幫自有網站安裝時要特別注意，只留一種安裝方式。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">16</div><h2 class="section-heading">資料多久看得到</h2>
-<div aria-label="資料表，可水平捲動" class="table-scroll" role="region" tabindex="0"><table class="rw-table">
+</table><h3>特別情況：出現兩個 <code>page_view</code></h3><p>同一次載入在 GA4 看到兩個 <code>page_view</code>，常見原因是網站上<strong>同時裝了兩次 Google 代碼</strong>：一次透過 GTM，一次是網站原生程式碼直接放的。練習頁不會有這個問題，但之後幫自有網站安裝時要特別注意，只留一種安裝方式。</p><p data-kind="眉標">16</p><h2>資料多久看得到</h2><table>
 <thead>
 <tr>
 <th>地方</th>
@@ -963,39 +1247,17 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <td>約 12 小時</td>
 </tr>
 </tbody>
-</table></div>
-<p class="body-text">所以<strong>測試時看 DebugView 或即時報表</strong>。今天測完，一般報表當下看不到資料是正常的，不代表沒裝好。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">17</div><h2 class="section-heading">補充：如果之後要裝到自己的網站</h2>
-<p class="body-text">這一節的實作以練習頁為主。若你之後有自己的網站（或幫公司網站安裝），GTM 容器的安裝方式是：</p>
-<ol class="body-list">
+</table><p>所以<strong>測試時看 DebugView 或即時報表</strong>。今天測完，一般報表當下看不到資料是正常的，不代表沒裝好。</p><p data-kind="眉標">17</p><h2>補充：如果之後要裝到自己的網站</h2><p>這一節的實作以練習頁為主。若你之後有自己的網站（或幫公司網站安裝），GTM 容器的安裝方式是：</p><ol>
 <li>到 GTM 工作區，點上方的 <code>GTM-</code> 容器 ID，會跳出安裝程式碼。</li>
 <li><strong>第一段</strong>（<code>&lt;script&gt;</code>）：貼在網站每一頁的 <code>&lt;head&gt;</code> 裡，<strong>越前面越好</strong>。</li>
 <li><strong>第二段</strong>（<code>&lt;noscript&gt;</code>，若安裝視窗有提供）：貼在 <code>&lt;body&gt;</code> 開頭。</li>
 <li>如果網站是用網站架設平台或 CMS 建的（有 GTM 外掛或「追蹤代碼」設定欄位），依該平台的說明操作，不一定要自己貼程式碼。</li>
 <li>裝好後一樣用預覽模式驗證，並注意不要和網站原本的 GA4 程式碼重複安裝。</li>
-</ol>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">18</div><h2 class="section-heading">下一節怎麼接</h2>
-<p class="body-text">7-3 會沿用你這一節的<strong>容器、預覽連線與驗證紀錄</strong>：建立資料層變數、自訂事件觸發條件與 GA4 事件代碼之後，再回到這張紀錄，把四列「待下一節建立事件代碼」的 GA4 格子，補上預覽與 DebugView 的實際結果。</p>
-<p class="body-text">所以請把紀錄檔與截圖存好，<strong>不要刪掉 GTM 容器與 GA4 資源</strong>。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">19</div><h2 class="section-heading">練習頁是模擬的，面試怎麼講？</h2>
-<p class="body-text">練習頁和品牌是模擬的，但你做的事是真的：GA4 資源是真的、GTM 容器是真的、Google 代碼送出的 <code>page_view</code> 也是送往你自己的 GA4。面試官想知道的通常不是「你幫哪個品牌裝過」，而是「你知不知道怎麼確認追蹤是對的」。</p>
-<p class="body-text">可以這樣說：</p>
-<div class="callout"><span aria-hidden="true" class="callout-icon">→</span><div class="callout-body">「我自己建立了 GA4 資源和 GTM 網頁容器，用 Google 代碼把兩者接起來。驗證時我分三層看：網站有沒有推送事件、GTM 預覽模式有沒有看到、GA4 有沒有收到。每個事件除了測『該出現』，也測『不該出現』，例如只捲動不點按鈕時，加入 LINE 事件不應該觸發。我也會分清楚 GTM 看見不等於 GA4 收到，紀錄上不會把還沒送到 GA4 的事件寫成已收到。」</div></div>
-<p class="body-text">接到你們組的巷口晨光：它的主要轉換是「完成隔日早餐預訂」。如果之後巷口晨光有預訂頁，同一套方法可以直接搬過去：先寫規格（事件名稱、觸發時機、參數），再用預覽模式做正例與反例，最後到 GA4 確認收件。模組作業上台時，你要展示的「點擊 → 預覽模式 → GA4 即時報表」路徑，會用到這一節練過的預覽與 GA4 即時報表操作（步驟 5 到步驟 8）。</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">20</div><h2 class="section-heading">課後複習：做完這三題，代表你學會了</h2>
-<ol class="body-list">
+</ol><p data-kind="眉標">18</p><h2>下一節怎麼接</h2><p>7-3 會沿用你這一節的<strong>容器、預覽連線與驗證紀錄</strong>：建立資料層變數、自訂事件觸發條件與 GA4 事件代碼之後，再回到這張紀錄，把四列「待下一節建立事件代碼」的 GA4 格子，補上預覽與 DebugView 的實際結果。</p><p>所以請把紀錄檔與截圖存好，<strong>不要刪掉 GTM 容器與 GA4 資源</strong>。</p><p data-kind="眉標">19</p><h2>練習頁是模擬的，面試怎麼講？</h2><p>練習頁和品牌是模擬的，但你做的事是真的：GA4 資源是真的、GTM 容器是真的、Google 代碼送出的 <code>page_view</code> 也是送往你自己的 GA4。面試官想知道的通常不是「你幫哪個品牌裝過」，而是「你知不知道怎麼確認追蹤是對的」。</p><p>可以這樣說：</p><section data-kind="重點"><p>→「我自己建立了 GA4 資源和 GTM 網頁容器，用 Google 代碼把兩者接起來。驗證時我分三層看：網站有沒有推送事件、GTM 預覽模式有沒有看到、GA4 有沒有收到。每個事件除了測『該出現』，也測『不該出現』，例如只捲動不點按鈕時，加入 LINE 事件不應該觸發。我也會分清楚 GTM 看見不等於 GA4 收到，紀錄上不會把還沒送到 GA4 的事件寫成已收到。」</p></section><p>接到你們組的巷口晨光：它的主要轉換是「完成隔日早餐預訂」。如果之後巷口晨光有預訂頁，同一套方法可以直接搬過去：先寫規格（事件名稱、觸發時機、參數），再用預覽模式做正例與反例，最後到 GA4 確認收件。模組作業上台時，你要展示的「點擊 → 預覽模式 → GA4 即時報表」路徑，會用到這一節練過的預覽與 GA4 即時報表操作（步驟 5 到步驟 8）。</p><p data-kind="眉標">20</p><h2>課後複習：做完這三題，代表你學會了</h2><ol>
 <li><strong>不看講義</strong>，說出 <code>GTM-</code> 和 <code>G-</code> 分別貼在哪裡。</li>
 <li>同學說：「Tag Assistant 有看到 <code>line_join</code>，所以 GA4 已經收到了。」你會怎麼回？</li>
 <li>監看區有新增 <code>booking_complete</code>，但 Tag Assistant 左側沒有，你第一個要檢查什麼？</li>
-</ol>
-<p class="body-text">（參考答案：1. <code>GTM-</code> 貼在練習頁網址 <code>?gtm=</code> 後面；<code>G-</code> 貼在 GTM Google 代碼的代碼 ID。2. 那只證明 GTM 看見，這一節還沒建 GA4 事件代碼，GA4 欄要寫「待下一節建立事件代碼」。3. 第二層：是不是在預覽開出來的分頁操作、練習頁右下角是否顯示 Connected（已連結）、容器 ID 是否是自己的。）</p>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">21</div><h2 class="section-heading">參考資料（Google 官方說明，2026-11 查證）</h2>
-<ul class="body-list">
+</ol><p>（參考答案：1. <code>GTM-</code> 貼在練習頁網址 <code>?gtm=</code> 後面；<code>G-</code> 貼在 GTM Google 代碼的代碼 ID。2. 那只證明 GTM 看見，這一節還沒建 GA4 事件代碼，GA4 欄要寫「待下一節建立事件代碼」。3. 第二層：是不是在預覽開出來的分頁操作、練習頁右下角是否顯示 Connected（已連結）、容器 ID 是否是自己的。）</p><p data-kind="眉標">21</p><h2>參考資料（Google 官方說明，2026-11 查證）</h2><ul>
 <li>Monitor events in DebugView：https://support.google.com/analytics/answer/7201382</li>
 <li>Set up Analytics for a website and/or app：https://support.google.com/analytics/answer/9304153</li>
 <li>Data retention：https://support.google.com/analytics/answer/7667196</li>
@@ -1007,30 +1269,16 @@ a:not([class]):focus-visible{color:#0f5f6c}
 <li>Consent settings in Tag Manager：https://support.google.com/tagmanager/answer/10718549</li>
 <li>Data freshness：https://support.google.com/analytics/answer/11198161</li>
 <li>外部實務測試（非官方）：Simo Ahava，〈Consent Granted Reprocesses Previously Denied Hits〉：https://www.simoahava.com/gtmtips/consent-granted-reprocesses-previously-denied-hits/</li>
-</ul>
-</div>
-<div class="lesson-section"><div class="section-eyebrow">22</div><h2 class="section-heading">卡住時</h2>
-<ul class="body-list">
+</ul><p data-kind="眉標">22</p><h2>卡住時</h2><ul>
 <li>Mac 把視窗拖到螢幕邊緣沒有自動並排：這是 macOS 15 Sequoia 起才有的功能，也可能在「系統設定 &gt; 桌面與 Dock」被關掉。手動調整兩個視窗的大小，左右擺好即可。</li>
-</ul>
-</div>
-</div>
-
-<nav class="nav-footer">
-  <a href="m7-1-concept.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> 7-1 GTM 四元素</a>
-  <a href="m7-3-events.html" class="nav-btn primary nav-next" aria-label="下一單元" data-nav-role="next">7-3 自訂事件 <span aria-hidden="true">→</span></a>
-</nav>
-
-<footer class="footer" data-platform-version="2026-10-v2" data-built-at="2026-10-24">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">數位行銷人才培訓 · Module 7</span>
-</footer>
+</ul></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="m7-1-concept.html">← 上一節：GTM 四元素：容器、代碼、觸發條件、變數</a><a class="primary" href="m7-3-events.html">下一節：自訂事件：按鈕、表單與捲動 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · 數位行銷 人才培訓</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div></div>
 <script>
 const p=document.getElementById('prog');
 window.addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
 </script>
-
 <script>
 // 閱讀進度持久化（localStorage）— 2026-04-16 UI refresh
 (function(){
@@ -1045,5 +1293,8 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;p.style.w
 })();
 </script>
 <script src="assets/prompt-copy.js"></script>
+<script src="assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "digital-marketing-70h", "storeKey": "digital-marketing-70h_progress_v1", "prefKey": "digital-marketing-70h_prefs_v1", "page": {"type": "lesson", "key": "m7-2-ga4-setup.html", "rel": "", "ch": 7, "les": 2, "label": "第七章 7-2：安裝 Google 代碼並用預覽模式驗證"}},{map:window.__COURSE_MAP});</script>
+<script src="assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
