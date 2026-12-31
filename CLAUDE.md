@@ -18,6 +18,14 @@
 4. **密碼關卡相容性**：若本課頁面採用頁內 inline SHA-256 + `sessionStorage` 關卡，因與 `skypai0326.github.io` 同源，維持既有實作即可正常運作。
 5. **大綱、教案與設計規範**：本課之課程大綱（`_outlines/`）與教案（`_lessons/digital-marketing-70h/`）已隨拆倉一併遷入本倉庫，請以本倉為準；共用設計規範（`_規範/design-tokens.md`）與全站檢查工具（`docs/lint-page.py`）仍可從本機舊 `courses` 倉庫唯讀參考。
 
+## 統一課程外殼（2026-12-31）
+
+本倉頁面已換成統一課程外殼：每頁的設定在 `window.__COURSE_SHELL`，課程地圖在 `assets/course-shell/map.js`，外殼程式在 `assets/course-shell/course-shell.js`。正文逐字沒改，密碼門照舊。
+
+- `_tools/render-lessons.py` 找的是舊頁的 `lesson-body`，新頁跑不動：**不要再跑**。
+- 共學制度建的講義，網頁用共學課程資料夾裡的統一外殼模板（`網頁/模板-統一外殼.html`）建置，不用舊的 `網頁/模板.html`。
+- 新篇上架要一起更新 `map.js`、章目錄與首頁的清單；要改頁面或加新頁，先問使用者。
+
 ## 內部教案與規劃文件位址（2026-12-14 公私分離）
 - 本課程講師教案（`_lessons/`）與內部品質關卡／規劃文件已於 `2026-12-14` 依公私分離原則遷入私有倉庫：
   - https://github.com/SKYPAI0326/private-course-lessons/tree/main/course-digital-marketing-70h
