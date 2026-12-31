@@ -573,19 +573,51 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第五章 · 5-8</span></header>
-<main data-正文="" id="main"><p>數位行銷人才培訓｜模組 5 SEO｜5-4 內容 SEO（二）</p><h1>他點進來了，這一頁要怎麼兌現那一行？</h1><p>回頭看，上一篇替溪線 700 的商品頁，改了結果頁上的那一行：「和另外兩把壺並排比壺嘴、重量、不鏽鋼與銅」；描述也寫了附出水影片、比完可以預約試握。還在挑的人看到，就點進來了。接下來，他會往下滑，找他要的答案；要是找不到，他就回到結果頁，點下一筆。</p><p>而這一篇要處理的，就是點進來之後。<strong>讀完這一篇，你會學會：照搜尋的人點進來會問的問題，排出這一頁的小標題，每一段只用手上有的資料回答，讓他讀完不用再搜一次；再判斷這一頁要不要加結構化資料。</strong>先講小標題、有用的內容、結構化資料各是怎麼回事，再用山徑的溪線 700，一段一段排；接著看學英文的 App；最後，換你們組改寫上一篇那一頁的內容。你現在讀的是 5-4 的第二篇，有練習，大約 45 分鐘。</p><p>先想一個經驗</p><h2>搜「護照到期 怎麼換」，點進去之後</h2><p>先來想一下：你的護照快到期了，你搜「護照到期 怎麼換」，點了一篇標題寫「護照換發一次看懂」的文章。點進去之後，先是三段在講出國前要注意什麼，接著是一大段沒有分段的文字。你要找的，是要帶什麼、多久拿得到、可不可以請家人代辦，結果只好一行一行往下找。要帶的東西，在第七段找到了；至於多久拿得到，整篇沒寫。你就按了返回，再搜一次。</p><p>再看另一篇，往下滑，就看到幾個小標題：要帶什麼、在哪裡辦、要多少錢、多久拿得到、可以請人代辦嗎。你直接跳到「多久拿得到」，讀完那一段，就知道了，不用再搜。</p><p>仔細想想，兩篇的標題都沒騙人，差別在點進來之後。小標題，讓他一眼看到這一頁回答了哪些問題；而每一段真的回答了，他讀完，就不用再搜一次。</p><p>撐起這一篇的觀念</p><h2>小標題，是給往下滑的人看的路標</h2><p>在主標題底下，把內容分成幾段，每一段的標題，就叫<strong>小標題</strong>。在網頁裡，主標題是 H1；底下大段的小標題是 H2；H2 底下再分，就是 H3。</p><p><strong>小標題是寫給讀的人看的</strong>。Google 的入門指南說：內容長的時候，分段、加上小標題，幫使用者瀏覽這一頁。它也說，小標題照 H1、H2、H3 的順序排，對螢幕閱讀器很好，就是幫看不見的人把網頁念出來的工具；可是從 Google 搜尋的角度，順序亂了也沒關係。小標題也沒有理想的數量；Google 的說法是：你覺得太多，大概就是太多。所以，排小標題不是為了排名，而是為了讓往下滑的人找得到答案。</p><p>不過，有兩件事，還是要注意。第一，<strong>主標題要清楚，只有一個最醒目</strong>。5-4-1 的 WordStream，Google 就拿了頁面下面另一個 H1，當成結果頁上的標題；Google 也說，要是頁上好幾個標題一樣醒目，它判斷哪一個是主標題，就會混亂。至於「一頁一般只放一個 H1、不要跳過層級」，是瀏覽器技術文件 MDN 給的寫法建議，不是 Google 的規則；可是照著做，讀的人和 Google 都比較清楚。第二，<strong>每個小標題，要看得出這一段給什麼</strong>。「產品特色」「更多資訊」這種哪一頁都能用的小標題，滑過去的人，看不出底下有沒有他要的。說穿了，最好的小標題，就是他心裡的那個問題，或那個問題的答案。</p><h2>有用的內容：讀完，不用再搜一次</h2><p>先回頭看看，5-2-2 問過一句：他看到這個，還需要再搜一次嗎？Google 寫給網站經營者的〈建立實用、可靠且以使用者為優先的內容〉，列了一串可以拿來自己檢查的問題；照英文的意思，其中有四個，這一篇最用得上：</p><ul>
+<main data-正文="" id="main">
+<p data-kind="位置">數位行銷人才培訓｜模組 5 SEO｜5-4 內容 SEO（二）</p>
+<h1>他點進來了，這一頁要怎麼兌現那一行？</h1>
+<p>回頭看，上一篇替溪線 700 的商品頁，改了結果頁上的那一行：「和另外兩把壺並排比壺嘴、重量、不鏽鋼與銅」；描述也寫了附出水影片、比完可以預約試握。還在挑的人看到，就點進來了。接下來，他會往下滑，找他要的答案；要是找不到，他就回到結果頁，點下一筆。</p>
+<p>而這一篇要處理的，就是點進來之後。<strong>讀完這一篇，你會學會：照搜尋的人點進來會問的問題，排出這一頁的小標題，每一段只用手上有的資料回答，讓他讀完不用再搜一次；再判斷這一頁要不要加結構化資料。</strong>先講小標題、有用的內容、結構化資料各是怎麼回事，再用山徑的溪線 700，一段一段排；接著看學英文的 App；最後，換你們組改寫上一篇那一頁的內容。你現在讀的是 5-4 的第二篇，有練習，大約 45 分鐘。</p>
+<p data-kind="眉標">先想一個經驗</p>
+<h2>搜「護照到期 怎麼換」，點進去之後</h2>
+<p>先來想一下：你的護照快到期了，你搜「護照到期 怎麼換」，點了一篇標題寫「護照換發一次看懂」的文章。點進去之後，先是三段在講出國前要注意什麼，接著是一大段沒有分段的文字。你要找的，是要帶什麼、多久拿得到、可不可以請家人代辦，結果只好一行一行往下找。要帶的東西，在第七段找到了；至於多久拿得到，整篇沒寫。你就按了返回，再搜一次。</p>
+<p>再看另一篇，往下滑，就看到幾個小標題：要帶什麼、在哪裡辦、要多少錢、多久拿得到、可以請人代辦嗎。你直接跳到「多久拿得到」，讀完那一段，就知道了，不用再搜。</p>
+<p>仔細想想，兩篇的標題都沒騙人，差別在點進來之後。小標題，讓他一眼看到這一頁回答了哪些問題；而每一段真的回答了，他讀完，就不用再搜一次。</p>
+<p data-kind="眉標">撐起這一篇的觀念</p>
+<h2>小標題，是給往下滑的人看的路標</h2>
+<p>在主標題底下，把內容分成幾段，每一段的標題，就叫<strong>小標題</strong>。在網頁裡，主標題是 H1；底下大段的小標題是 H2；H2 底下再分，就是 H3。</p>
+<p><strong>小標題是寫給讀的人看的</strong>。Google 的入門指南說：內容長的時候，分段、加上小標題，幫使用者瀏覽這一頁。它也說，小標題照 H1、H2、H3 的順序排，對螢幕閱讀器很好，就是幫看不見的人把網頁念出來的工具；可是從 Google 搜尋的角度，順序亂了也沒關係。小標題也沒有理想的數量；Google 的說法是：你覺得太多，大概就是太多。所以，排小標題不是為了排名，而是為了讓往下滑的人找得到答案。</p>
+<p>不過，有兩件事，還是要注意。第一，<strong>主標題要清楚，只有一個最醒目</strong>。5-4-1 的 WordStream，Google 就拿了頁面下面另一個 H1，當成結果頁上的標題；Google 也說，要是頁上好幾個標題一樣醒目，它判斷哪一個是主標題，就會混亂。至於「一頁一般只放一個 H1、不要跳過層級」，是瀏覽器技術文件 MDN 給的寫法建議，不是 Google 的規則；可是照著做，讀的人和 Google 都比較清楚。第二，<strong>每個小標題，要看得出這一段給什麼</strong>。「產品特色」「更多資訊」這種哪一頁都能用的小標題，滑過去的人，看不出底下有沒有他要的。說穿了，最好的小標題，就是他心裡的那個問題，或那個問題的答案。</p>
+<h2>有用的內容：讀完，不用再搜一次</h2>
+<p>先回頭看看，5-2-2 問過一句：他看到這個，還需要再搜一次嗎？Google 寫給網站經營者的〈建立實用、可靠且以使用者為優先的內容〉，列了一串可以拿來自己檢查的問題；照英文的意思，其中有四個，這一篇最用得上：</p>
+<ul>
 <li>這一頁對這個主題，說得夠完整嗎？</li>
 <li>有沒有超出大家都知道的資訊，例如自己量過、比過的結果？</li>
 <li>讀完，他是不是覺得知道得夠多，能完成他要做的事？</li>
 <li>有沒有看得出是真的用過，例如真的拿起來倒過？</li>
-</ul><p>Google 也說，它沒有偏好的字數。寫得長，不會因為長就比較好；該回答的都回答了，就夠了。</p><p><strong>有用，也要對得上資料</strong>。每一句說的事，都要在手上的資料裡找得到。沒有資料的事，就算搜尋的人想知道，也不替它寫；山徑一開始就定下了：不替沒有資料的「控流效果」排名。另外，也不要為了排名，把一串字塞成一段，例如「台北手沖壺、新北手沖壺、桃園手沖壺……」。Google 的垃圾內容政策，就把「列出想排名的城市和地區的文字區塊」，舉成濫填關鍵字的例子。</p><p>其實，頁面上的文字，也會影響搜尋的人來不來。5-3-2 提過的 Pinterest，是讓人收藏、分享圖片的網站；它把很多張圖收在一起的頁面，叫做看板。Pinterest 在 2015 年公布了自己的實驗：在看板頁的網頁標題加上圖片的數量，讓每一頁的標題不一樣，結果流量沒有明顯的變化；有用的，是改善頁面上那些圖片的文字說明：從同一張圖的其他說明裡，挑寫得比較好的；一系列實驗下來，流量多了將近三成。這是 Pinterest 自己網站的結果，不代表每個網站都一樣；5-4-1 的 Etsy 也看過，改網頁標題，有時也有大變化。要注意的是，變好的是頁面上的文字，不是寫給結果頁的描述。</p><h2>結構化資料：先判斷要不要加</h2><p>在網頁裡，除了讀者看得到的內容，還可以放一塊用固定格式寫的資料，直接告訴搜尋引擎：「這是一個商品，價格多少、有沒有貨」。這叫做<strong>結構化資料</strong>；Google 說，它是關於這一頁意思的明確線索。加了之後，結果頁上那一筆，可能多出價格、有沒有貨、評分、運送這些資訊；這種樣子，Google 叫做<strong>複合式結果</strong>。至於怎麼寫，是做網站的人的事，Google 建議的格式叫 JSON-LD；這門課只教判斷要不要加。</p><p>判斷之前，有三件事要先知道。第一，<strong>加了只是有資格，不保證出現</strong>。Google 說，就算標記都正確，它也不保證會顯示；它可能判斷，一般的結果最好。第二，<strong>要標記的東西，要是頁上看得到的主要內容</strong>；讀者看不到的，不能標。第三，<strong>能顯示的種類一直在變</strong>。這兩年，Google 收掉了好幾種，其中一種是常見問答，也就是在結果頁上多出幾題問答的那一種，從 2026 年 5 月 7 日起，已經不再出現；至於商品相關的，反而在加功能。</p><p>Google 介紹結構化資料的文件，引用過業者的成果：影評網站 Rotten Tomatoes，替十萬頁加上標記，加了的頁，點閱率高 25%；食品公司 Nestlé（雀巢），顯示成複合式結果的頁，點閱率比沒有的高 82%。不過，這是 Google 引用的業者成果，文件沒寫年份；而且，條件是真的顯示成複合式結果，不是加了就會多。</p><p>商品頁最常用的，是 Product 這一類；Google 把它分成兩種：</p><table>
+</ul>
+<p>Google 也說，它沒有偏好的字數。寫得長，不會因為長就比較好；該回答的都回答了，就夠了。</p>
+<p><strong>有用，也要對得上資料</strong>。每一句說的事，都要在手上的資料裡找得到。沒有資料的事，就算搜尋的人想知道，也不替它寫；山徑一開始就定下了：不替沒有資料的「控流效果」排名。另外，也不要為了排名，把一串字塞成一段，例如「台北手沖壺、新北手沖壺、桃園手沖壺……」。Google 的垃圾內容政策，就把「列出想排名的城市和地區的文字區塊」，舉成濫填關鍵字的例子。</p>
+<p>其實，頁面上的文字，也會影響搜尋的人來不來。5-3-2 提過的 Pinterest，是讓人收藏、分享圖片的網站；它把很多張圖收在一起的頁面，叫做看板。Pinterest 在 2015 年公布了自己的實驗：在看板頁的網頁標題加上圖片的數量，讓每一頁的標題不一樣，結果流量沒有明顯的變化；有用的，是改善頁面上那些圖片的文字說明：從同一張圖的其他說明裡，挑寫得比較好的；一系列實驗下來，流量多了將近三成。這是 Pinterest 自己網站的結果，不代表每個網站都一樣；5-4-1 的 Etsy 也看過，改網頁標題，有時也有大變化。要注意的是，變好的是頁面上的文字，不是寫給結果頁的描述。</p>
+<h2>結構化資料：先判斷要不要加</h2>
+<p>在網頁裡，除了讀者看得到的內容，還可以放一塊用固定格式寫的資料，直接告訴搜尋引擎：「這是一個商品，價格多少、有沒有貨」。這叫做<strong>結構化資料</strong>；Google 說，它是關於這一頁意思的明確線索。加了之後，結果頁上那一筆，可能多出價格、有沒有貨、評分、運送這些資訊；這種樣子，Google 叫做<strong>複合式結果</strong>。至於怎麼寫，是做網站的人的事，Google 建議的格式叫 JSON-LD；這門課只教判斷要不要加。</p>
+<p>判斷之前，有三件事要先知道。第一，<strong>加了只是有資格，不保證出現</strong>。Google 說，就算標記都正確，它也不保證會顯示；它可能判斷，一般的結果最好。第二，<strong>要標記的東西，要是頁上看得到的主要內容</strong>；讀者看不到的，不能標。第三，<strong>能顯示的種類一直在變</strong>。這兩年，Google 收掉了好幾種，其中一種是常見問答，也就是在結果頁上多出幾題問答的那一種，從 2026 年 5 月 7 日起，已經不再出現；至於商品相關的，反而在加功能。</p>
+<p>Google 介紹結構化資料的文件，引用過業者的成果：影評網站 Rotten Tomatoes，替十萬頁加上標記，加了的頁，點閱率高 25%；食品公司 Nestlé（雀巢），顯示成複合式結果的頁，點閱率比沒有的高 82%。不過，這是 Google 引用的業者成果，文件沒寫年份；而且，條件是真的顯示成複合式結果，不是加了就會多。</p>
+<p>商品頁最常用的，是 Product 這一類；Google 把它分成兩種：</p>
+<table>
 <thead><tr><th>這一頁是</th><th>用哪一種</th></tr></thead>
 <tbody>
 <tr><td>介紹商品的頁，能直接向你買</td><td>商家資訊</td></tr>
 <tr><td>介紹商品的頁，不能直接買，例如評測、比較文章</td><td>產品摘要</td></tr>
 <tr><td>不是在介紹商品，例如教學文章</td><td>這兩種都不用</td></tr>
 </tbody>
-</table><p>所以，判斷只要問四件事：這一頁是不是在介紹商品、能不能直接買？要標記的東西，頁上看得到嗎？是不是為了已經不顯示的種類，例如常見問答，才想加？網站系統現在有沒有自動產生，要問誰、誰來加？</p><p>山徑示範</p><h2>溪線 700 這一頁，點進來之後</h2><p>照六步來做。</p><p><strong>第一步，把查詢改寫成他點進來會問的問題</strong>。5-3-2 交給這一頁的，是「還在挑」那一群，十個查詢；把它們改寫成問題，合併意思一樣的，整理成五組；再加上結果頁那一行寫了的試握，一共六組：</p><table>
+</table>
+<p>所以，判斷只要問四件事：這一頁是不是在介紹商品、能不能直接買？要標記的東西，頁上看得到嗎？是不是為了已經不顯示的種類，例如常見問答，才想加？網站系統現在有沒有自動產生，要問誰、誰來加？</p>
+<p data-kind="眉標">山徑示範</p>
+<h2>溪線 700 這一頁，點進來之後</h2>
+<p>照六步來做。</p>
+<p><strong>第一步，把查詢改寫成他點進來會問的問題</strong>。5-3-2 交給這一頁的，是「還在挑」那一群，十個查詢；把它們改寫成問題，合併意思一樣的，整理成五組；再加上結果頁那一行寫了的試握，一共六組：</p>
+<table>
 <thead><tr><th>查詢</th><th>他點進來會問</th></tr></thead>
 <tbody>
 <tr><td>手沖壺 比較、手沖壺 實測</td><td>三把差在哪？倒起來是什麼樣子？</td></tr>
@@ -595,13 +627,19 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>手沖壺推薦</td><td>我該選哪一把？</td></tr>
 <tr><td>（結果頁那一行寫了試握）</td><td>能不能先試？要錢嗎？</td></tr>
 </tbody>
-</table><p><strong>第二步，對照頁上現在有的</strong>。照 3-3-2 的第一個修補動作，第一個畫面已經是三款並排的比較表：容量、材質、價格、壺嘴口徑、裝 500 ml 水後的重量，加上保養說明；旁邊，是用過的顧客照同樣幾個問題留下的心得；正下方，則是試握說明和預約按鈕。往下，有溪線 700 的出水影片和基本規格，也可以直接線上購買。</p><p>現在，拿六組問題一題一題對：差在哪、容量、價格，比較表上有，可是只有數字，沒有說出差別在哪裡；倒起來的樣子，只有溪線有影片，另外兩把沒有；不鏽鋼和銅，只在保養說明裡一行；該選哪一把，頁上沒有；至於能不能先試、要不要錢，試握說明寫了：門市試握 20 分鐘，不收費，要先預約。</p><p><strong>第三步，排小標題</strong>。第一個畫面不動：它回答的，就是還在挑的人最想要的「三把放在一起比」。往下，每個沒回答完的問題，給一個小標題：</p><ol>
+</table>
+<p><strong>第二步，對照頁上現在有的</strong>。照 3-3-2 的第一個修補動作，第一個畫面已經是三款並排的比較表：容量、材質、價格、壺嘴口徑、裝 500 ml 水後的重量，加上保養說明；旁邊，是用過的顧客照同樣幾個問題留下的心得；正下方，則是試握說明和預約按鈕。往下，有溪線 700 的出水影片和基本規格，也可以直接線上購買。</p>
+<p>現在，拿六組問題一題一題對：差在哪、容量、價格，比較表上有，可是只有數字，沒有說出差別在哪裡；倒起來的樣子，只有溪線有影片，另外兩把沒有；不鏽鋼和銅，只在保養說明裡一行；該選哪一把，頁上沒有；至於能不能先試、要不要錢，試握說明寫了：門市試握 20 分鐘，不收費，要先預約。</p>
+<p><strong>第三步，排小標題</strong>。第一個畫面不動：它回答的，就是還在挑的人最想要的「三把放在一起比」。往下，每個沒回答完的問題，給一個小標題：</p>
+<ol>
 <li>三把壺差在哪：壺嘴、重量、容量、價格</li>
 <li>倒起來的樣子：溪線 700 出水影片</li>
 <li>不鏽鋼和銅：重量、價格、保養差在哪</li>
 <li>還不知道選哪一把？先問自己四件事</li>
 <li>溪線 700 的規格與購買</li>
-</ol><p>小標題直接寫他的問題，或問題的答案。「差在哪」「容量」「多少錢」三題，用的是同一張比較表上的數字，一段就回答得完，所以合成了第一個小標題。至於順序，就照還在挑的人比的順序：先看差在哪，再看倒起來的樣子、材質；比完還選不了，才需要怎麼選的方法；規格與購買是頁上原本就有的，也給一個小標題，放最後，決定了才用得到。而「能不能先試」，不另外給一個小標題，因為試握說明已經在第一個畫面的正下方；第四段講完怎麼選，再帶回那裡。</p><figure data-kind="示意"><figure data-kind="示意"><svg aria-label="溪線 700 商品頁改寫後的樣子，由上到下：主標題；第一個畫面是三款比較表和顧客心得，正下方是試握說明和預約按鈕；往下五個小標題：三把壺差在哪、倒起來的樣子、不鏽鋼和銅、還不知道選哪一把、溪線 700 的規格與購買；每個小標題底下是回答它的內容。只看小標題，也知道這一頁有什麼" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 560" width="100%" xmlns="http://www.w3.org/2000/svg">
+</ol>
+<p>小標題直接寫他的問題，或問題的答案。「差在哪」「容量」「多少錢」三題，用的是同一張比較表上的數字，一段就回答得完，所以合成了第一個小標題。至於順序，就照還在挑的人比的順序：先看差在哪，再看倒起來的樣子、材質；比完還選不了，才需要怎麼選的方法；規格與購買是頁上原本就有的，也給一個小標題，放最後，決定了才用得到。而「能不能先試」，不另外給一個小標題，因為試握說明已經在第一個畫面的正下方；第四段講完怎麼選，再帶回那裡。</p>
+<figure data-kind="示意"><svg aria-label="溪線 700 商品頁改寫後的樣子，由上到下：主標題；第一個畫面是三款比較表和顧客心得，正下方是試握說明和預約按鈕；往下五個小標題：三把壺差在哪、倒起來的樣子、不鏽鋼和銅、還不知道選哪一把、溪線 700 的規格與購買；每個小標題底下是回答它的內容。只看小標題，也知道這一頁有什麼" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 560" width="100%" xmlns="http://www.w3.org/2000/svg">
 <rect height="540" rx="18" style="fill:var(--card,#fff);stroke:var(--text,#2b2a27);stroke-width:1.5" width="330" x="20" y="10"></rect>
 <text font-size="15" font-weight="700" style="fill:var(--text,#2b2a27)" x="40" y="46">溪線 700 手沖壺：和杉影 600、</text>
 <text font-size="15" font-weight="700" style="fill:var(--text,#2b2a27)" x="40" y="68">稜峰 600 並排比一次</text>
@@ -643,13 +681,21 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <text font-size="12" style="fill:var(--text,#2b2a27)" x="364" y="270">只看小標題，</text>
 <text font-size="12" style="fill:var(--text,#2b2a27)" x="364" y="290">也知道這一頁有什麼</text>
 <line style="stroke:var(--accent,#8a6a2f);stroke-width:2" x1="356" x2="356" y1="227" y2="534"></line>
-</svg><figcaption>溪線 700 這一頁改寫後的樣子。主標題接結果頁上那一行，第一個畫面不動，往下每個小標題回答一個還在挑的人會問的問題。</figcaption></figure></figure><p><strong>第四步，每一段只用手上有的資料寫</strong>：</p><ul>
+</svg><figcaption>溪線 700 這一頁改寫後的樣子。主標題接結果頁上那一行，第一個畫面不動，往下每個小標題回答一個還在挑的人會問的問題。</figcaption></figure>
+<p><strong>第四步，每一段只用手上有的資料寫</strong>：</p>
+<ul>
 <li><strong>三把壺差在哪</strong>：把比較表上的數字說成差別：壺嘴口徑杉影約 8 mm、溪線約 6 mm、稜峰約 7 mm；裝 500 ml 水後，最輕的杉影約 950 公克，最重的稜峰約 1,250 公克，差 300 公克；溪線容量最大，700 ml。三把各有突出的地方：杉影最輕、最便宜，溪線水柱最細、容量最大，稜峰最重、最貴、要保養。旁邊放顧客照同樣幾個問題留的心得：壺嘴好不好控制、裝了水拿起來重不重，照實放，不只挑好聽的。</li>
 <li><strong>倒起來的樣子</strong>：溪線的出水影片；用文字補三把看得到的樣子：溪線慢倒時能維持一條細線，杉影倒快時水柱會變粗，稜峰介於兩者之間。寫明另外兩把目前沒有影片，連到「三款壺嘴的口徑與倒水的樣子」那一頁。</li>
 <li><strong>不鏽鋼和銅：重量、價格、保養差在哪</strong>：三把裡只有稜峰是銅。把比較表上和材質有關的，集中在這一段說：銅的稜峰裝水後約 1,250 公克，是最重的，比兩把不鏽鋼重 200 到 300 公克；價格 NT$3,280，最貴；表面會氧化變色，要定期擦拭，兩把不鏽鋼不用。銅和不鏽鋼倒起來、保溫上還有什麼差別，山徑沒有資料，就不寫；想知道拿起來的感覺，帶回試握。</li>
 <li><strong>還不知道選哪一把</strong>：不替三把排名次，給方法：一次沖幾杯看容量；想要多細的水柱看壺嘴；裝了水手拿得穩多重看重量；預算和願不願意保養看價格、材質。縮到一兩把，再預約試握，連回試握說明；也連到「升級手沖壺怎麼挑」。</li>
 <li><strong>溪線 700 的規格與購買</strong>：不鏽鋼、700 ml、NT$2,380 和基本規格；線上購買。</li>
-</ul><p>你看，每一段說的事，在比較表和山徑前面定下的資料裡，都找得到。「三把壺差在哪」那一段，就是 Google 說的「超出大家都知道的」：每一家都列得出容量和價格；可是在同一個水量下量重量、看水柱，再說出差多少，是山徑自己比過才有的。至於顧客心得，則是 Google 說的「真的用過」。而「我該選哪一把」那一題，山徑沒有資料說哪一把控流最好，所以那一段給的是方法，讓他自己對照，而不是答案；這其實也是核心訊息「先比較使用差異，再決定是否升級」。</p><p><strong>第五步，讀完，還要再搜一次嗎</strong>。拿第一步的六組問題，一題一題對：每一組，頁上都有一段回答。答得不完整的，有兩處。第一，杉影和稜峰倒起來的樣子，只有文字、沒有影片；頁上照實寫「目前只有溪線有出水影片」，不假裝三把都有；至於補不補拍，是另一件事，這一篇不排。第二，銅和不鏽鋼用起來還有什麼差別，山徑沒有資料；頁上不寫，交給試握。</p><p>還有一種再搜，是商品頁擋不住的。3-2-3 就看到：阿傑型做決定前，常常先看評測影片，再去比價；賣壺的人自己說的，他本來就會想找別人的說法，對一下。其實，這不是頁寫壞了。商品頁做得到的，是讓他對得起來：同樣的條件比過的數字、照實放的顧客心得，再加上可以自己拿起來試的試握。至於請評測者照實比較，是 4-5 的事。</p><p>也拿 5-4-1 的那一行，對一次：網頁標題說「並排比壺嘴、重量、不鏽鋼與銅」，第一、三段都兌現了；描述說「附溪線 700 的出水影片，比完可以預約到門市試握 20 分鐘」，第二段和試握說明都在。這樣看下來，結果頁上說的，頁上都找得到。</p><p><strong>第六步，判斷結構化資料</strong>，就照前面的四句來問：</p><table>
+</ul>
+<p>你看，每一段說的事，在比較表和山徑前面定下的資料裡，都找得到。「三把壺差在哪」那一段，就是 Google 說的「超出大家都知道的」：每一家都列得出容量和價格；可是在同一個水量下量重量、看水柱，再說出差多少，是山徑自己比過才有的。至於顧客心得，則是 Google 說的「真的用過」。而「我該選哪一把」那一題，山徑沒有資料說哪一把控流最好，所以那一段給的是方法，讓他自己對照，而不是答案；這其實也是核心訊息「先比較使用差異，再決定是否升級」。</p>
+<p><strong>第五步，讀完，還要再搜一次嗎</strong>。拿第一步的六組問題，一題一題對：每一組，頁上都有一段回答。答得不完整的，有兩處。第一，杉影和稜峰倒起來的樣子，只有文字、沒有影片；頁上照實寫「目前只有溪線有出水影片」，不假裝三把都有；至於補不補拍，是另一件事，這一篇不排。第二，銅和不鏽鋼用起來還有什麼差別，山徑沒有資料；頁上不寫，交給試握。</p>
+<p>還有一種再搜，是商品頁擋不住的。3-2-3 就看到：阿傑型做決定前，常常先看評測影片，再去比價；賣壺的人自己說的，他本來就會想找別人的說法，對一下。其實，這不是頁寫壞了。商品頁做得到的，是讓他對得起來：同樣的條件比過的數字、照實放的顧客心得，再加上可以自己拿起來試的試握。至於請評測者照實比較，是 4-5 的事。</p>
+<p>也拿 5-4-1 的那一行，對一次：網頁標題說「並排比壺嘴、重量、不鏽鋼與銅」，第一、三段都兌現了；描述說「附溪線 700 的出水影片，比完可以預約到門市試握 20 分鐘」，第二段和試握說明都在。這樣看下來，結果頁上說的，頁上都找得到。</p>
+<p><strong>第六步，判斷結構化資料</strong>，就照前面的四句來問：</p>
+<table>
 <thead><tr><th>問</th><th>溪線 700 這一頁</th></tr></thead>
 <tbody>
 <tr><td>介紹商品、能直接買嗎？</td><td>是溪線 700 的商品頁，可以線上購買，所以是商家資訊</td></tr>
@@ -657,7 +703,11 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>是為了不顯示的種類嗎？</td><td>不是；也不為了常見問答加，它已經不出現</td></tr>
 <tr><td>系統有沒有自動產生、誰來加？</td><td>山徑的電商系統現在有沒有產生，資料沒寫，待確認，先問專案負責人；如果沒有，要加可能就要動到電商系統，這個月不改電商系統，記下來</td></tr>
 </tbody>
-</table><p>結論是：這一頁適合商家資訊；先確認電商系統有沒有產生，這個月不為它改系統。而改寫內容，不用等它；內容，是這個月三頁裡就能做的。</p><p>常見的錯</p><h2>四種讓人讀完還要再搜的寫法</h2><table>
+</table>
+<p>結論是：這一頁適合商家資訊；先確認電商系統有沒有產生，這個月不為它改系統。而改寫內容，不用等它；內容，是這個月三頁裡就能做的。</p>
+<p data-kind="眉標">常見的錯</p>
+<h2>四種讓人讀完還要再搜的寫法</h2>
+<table>
 <thead><tr><th>寫法</th><th>山徑如果這樣寫</th><th>為什麼不行</th></tr></thead>
 <tbody>
 <tr><td>小標題看不出內容</td><td>產品特色、更多資訊</td><td>滑過去的人看不出底下有沒有他的答案</td></tr>
@@ -665,12 +715,24 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>塞一段想排名的字</td><td>台北手沖壺、新北手沖壺、桃園手沖壺、手沖壺推薦……</td><td>Google 舉成濫填關鍵字的例子；讀的人也看不懂</td></tr>
 <tr><td>為了已經不顯示的種類加結構化資料</td><td>加常見問答，想讓結果頁多幾題</td><td>2026 年 5 月起已經不出現；力氣花在內容上</td></tr>
 </tbody>
-</table><p>另外還有一種，是以為寫得越長越好，就把三把壺的歷史、品牌故事都放進來。可是 Google 說，它沒有偏好的字數；而還在挑的人要的是比較，比較以外的段落，只會讓他更難找到答案。</p><p>換一個產品</p><h2>學英文的 App：「開會英文怎麼練」點進來之後</h2><p>5-4-1 替學英文 App 的支柱頁「開會英文怎麼練」，寫了那一行：先練最常用的開場句，每天 5 分鐘。這一頁，是新做的。5-1-2 看過 App 網站上另一篇講開會英文的文章：有人點進去讀完，就離開了，因為文章裡沒說每天 5 分鐘練開會的那幾句，可以先試一課；新做的這一頁，就不要再少這一句。這一段的小標題，是舉例用的。</p><p>點進來的人會問：開會最常卡在哪？先練哪幾句？每天要練多久？怎麼開始？排成小標題：</p><ol>
+</table>
+<p>另外還有一種，是以為寫得越長越好，就把三把壺的歷史、品牌故事都放進來。可是 Google 說，它沒有偏好的字數；而還在挑的人要的是比較，比較以外的段落，只會讓他更難找到答案。</p>
+<p data-kind="眉標">換一個產品</p>
+<h2>學英文的 App：「開會英文怎麼練」點進來之後</h2>
+<p>5-4-1 替學英文 App 的支柱頁「開會英文怎麼練」，寫了那一行：先練最常用的開場句，每天 5 分鐘。這一頁，是新做的。5-1-2 看過 App 網站上另一篇講開會英文的文章：有人點進去讀完，就離開了，因為文章裡沒說每天 5 分鐘練開會的那幾句，可以先試一課；新做的這一頁，就不要再少這一句。這一段的小標題，是舉例用的。</p>
+<p>點進來的人會問：開會最常卡在哪？先練哪幾句？每天要練多久？怎麼開始？排成小標題：</p>
+<ol>
 <li>開會最常卡住的三個時候：開場、被問到、聽不懂</li>
 <li>先練開場：最常用的幾句（連到「開會常用的開場句」）</li>
 <li>每天 5 分鐘，怎麼練</li>
 <li>先免費試上第一課</li>
-</ol><p>第一段提到聽不懂；可是聽不懂那一群，App 排到下個月才做專門的頁，所以這一段只說「聽不懂也是常卡住的時候」，不寫怎麼辦，等那一頁做好，再連過去。至於第四段，就是 5-1-2 那篇文章少的那一句。3-3-2 也看過：想免費試上第一課，得先填一長串資料；那是表單的問題，另外處理，頁上先把「可以先試」說清楚。</p><p>至於結構化資料，這一頁是教怎麼練的文章，不是在介紹商品，商品的兩種都不用；常見問答，也已經不出現。所以，這一頁先不加，力氣就放在內容。</p><p>換你們組</p><h2>改寫上一篇那一頁的內容</h2><p>現在，拿出 5-4-1 你們寫的那一行，改寫同一頁點進來之後的內容。你們的產品是模擬的，頁上的事實，就照前面各篇的設定寫。就照下面的順序做，一步一個動作：</p><ol>
+</ol>
+<p>第一段提到聽不懂；可是聽不懂那一群，App 排到下個月才做專門的頁，所以這一段只說「聽不懂也是常卡住的時候」，不寫怎麼辦，等那一頁做好，再連過去。至於第四段，就是 5-1-2 那篇文章少的那一句。3-3-2 也看過：想免費試上第一課，得先填一長串資料；那是表單的問題，另外處理，頁上先把「可以先試」說清楚。</p>
+<p>至於結構化資料，這一頁是教怎麼練的文章，不是在介紹商品，商品的兩種都不用；常見問答，也已經不出現。所以，這一頁先不加，力氣就放在內容。</p>
+<p data-kind="眉標">換你們組</p>
+<h2>改寫上一篇那一頁的內容</h2>
+<p>現在，拿出 5-4-1 你們寫的那一行，改寫同一頁點進來之後的內容。你們的產品是模擬的，頁上的事實，就照前面各篇的設定寫。就照下面的順序做，一步一個動作：</p>
+<ol>
 <li>拿出 5-4-1 寫好的網頁標題、描述、主標題。</li>
 <li>抄下這一頁接的那一群查詢。</li>
 <li>每個查詢，改寫成一句他點進來會問的問題。</li>
@@ -690,7 +752,8 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <li>判斷結構化資料：如果是介紹商品、能直接買的頁，就寫「商家資訊」；如果是介紹商品、不能直接買的比較或評測，就寫「產品摘要」；都不是，就寫「不加」。</li>
 <li>如果第 17 步寫了要加，就寫下要標記的東西頁上看不看得到。</li>
 <li>如果第 17 步寫了要加，再寫下要問誰、誰來加，標明「設定」。</li>
-</ol><pre data-kind="複製">我們改寫的頁：［……］
+</ol>
+<pre data-kind="複製">我們改寫的頁：［……］
 5-4-1 的那一行：
 網頁標題：［……］
 描述：［……］
@@ -714,7 +777,12 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 
 結構化資料：［商家資訊／產品摘要／不加］
 理由：［……］
-要問誰、誰來加（設定）：［……］</pre><p>這一張，再加上 5-4-1 的改寫前後，就是 5-4 要交的：一頁的改寫前後、每一段對得上資料、結構化資料的判斷。</p><p>寫完之後，讓 AI 陪練</p><h2>請 AI 扮成點進來的人</h2><p>先自己寫完，再交給 AI。這一次，請 AI 扮成搜尋那個查詢、點進這一頁的人：只看你們的小標題和每一段要放的事實，說他讀完，還會不會再搜。它不替你們寫內容。</p><pre data-kind="複製">我們在練習改寫一個模擬產品的網頁內容：照搜尋的人點進來會問的問題排小標題，每一段只用我們手上的事實。請你扮成在 Google 搜尋下面這個查詢、點進這一頁的人，你還不認識我們的品牌。不要替我們寫內容，也不要給我們新的小標題。
+要問誰、誰來加（設定）：［……］</pre>
+<p>這一張，再加上 5-4-1 的改寫前後，就是 5-4 要交的：一頁的改寫前後、每一段對得上資料、結構化資料的判斷。</p>
+<p data-kind="眉標">寫完之後，讓 AI 陪練</p>
+<h2>請 AI 扮成點進來的人</h2>
+<p>先自己寫完，再交給 AI。這一次，請 AI 扮成搜尋那個查詢、點進這一頁的人：只看你們的小標題和每一段要放的事實，說他讀完，還會不會再搜。它不替你們寫內容。</p>
+<pre data-kind="複製">我們在練習改寫一個模擬產品的網頁內容：照搜尋的人點進來會問的問題排小標題，每一段只用我們手上的事實。請你扮成在 Google 搜尋下面這個查詢、點進這一頁的人，你還不認識我們的品牌。不要替我們寫內容，也不要給我們新的小標題。
 
 請照順序回答：
 1. 只看小標題，你覺得這一頁回答了哪些問題？
@@ -726,230 +794,18 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 
 【查詢】
 【網頁標題與主標題】
-【小標題與每一段要放的事實】（貼上）</pre><p>拿到回覆之後，小組一起看一件事：AI 說它還會再搜的那個字，是你們頁上沒寫，還是你們沒有資料？如果是沒寫，就補一段；如果是沒有資料，就留在「缺的資料」，不硬寫。至於要怎麼改，由你們決定。</p><p><strong>讀完之後，用自己的話試著回答：</strong></p><p>第一，兩篇講換護照的文章，差在哪？第二，Google 說小標題的順序和數量，對搜尋有沒有影響？那為什麼還要好好排？第三，「讀完不用再搜一次」，可以拿哪幾個問題檢查？第四，結構化資料加了，為什麼不保證出現？商家資訊和產品摘要怎麼分？第五，溪線 700 的「我該選哪一把」，為什麼給方法，不給答案？杉影和稜峰沒有影片，頁上怎麼寫？第六，學英文的 App 那一頁，為什麼不加結構化資料？</p><p>答不出來的那一題，回到對應的段落再讀一次就好。5-4 到這裡結束：你們組手上有一頁改寫前後，從結果頁上那一行，到點進來之後的每一段。下一課是 5-5 技術 SEO：頁寫好了，要確認 Google 讀得到。</p><p>山徑咖啡，以及文中三款手沖壺的資料、溪線 700 商品頁的內容與小標題、試握不收費的設定、Search Console 的查詢、電商系統的現況，都是課程模擬資料，不是真實品牌的成效。換護照的經驗、學英文的 App 的小標題是舉例用的情境。Pinterest 的經驗、Google 引用的 Rotten Tomatoes 與 Nestlé 成果是業者公布的真實案例；Google 對小標題、有用內容、濫填關鍵字與結構化資料的說明，MDN 對標題層級的建議，是真實資料。英文的中文是講義的翻譯。</p><p>參考來源：Google Search Central〈搜尋引擎最佳化 (SEO) 入門指南〉（英文版 2025-12-10）、〈影響搜尋結果中的標題連結〉（英文版 2025-12-10）、〈建立實用、可靠且以使用者為優先的內容〉（英文版 2026-10-05）、〈Google 網頁搜尋的垃圾內容政策〉（英文版 2026-11-23）、〈Google 搜尋中的結構化資料標記簡介〉（英文版 2025-12-10）、〈General structured data guidelines〉（英文版 2026-07-10）、〈Product 結構化資料簡介〉（英文版 2025-12-10）、〈Latest documentation updates〉（讀到 2026-11-24 版）；MDN〈h1–h6: HTML section heading elements〉（2026-08-26）；Pinterest Engineering 部落格談 SEO 實驗的文章（2015-01-27）。</p></main>
+【小標題與每一段要放的事實】（貼上）</pre>
+<p>拿到回覆之後，小組一起看一件事：AI 說它還會再搜的那個字，是你們頁上沒寫，還是你們沒有資料？如果是沒寫，就補一段；如果是沒有資料，就留在「缺的資料」，不硬寫。至於要怎麼改，由你們決定。</p>
+<section data-kind="讀完之後">
+<p><strong>讀完之後，用自己的話試著回答：</strong></p>
+<p>第一，兩篇講換護照的文章，差在哪？第二，Google 說小標題的順序和數量，對搜尋有沒有影響？那為什麼還要好好排？第三，「讀完不用再搜一次」，可以拿哪幾個問題檢查？第四，結構化資料加了，為什麼不保證出現？商家資訊和產品摘要怎麼分？第五，溪線 700 的「我該選哪一把」，為什麼給方法，不給答案？杉影和稜峰沒有影片，頁上怎麼寫？第六，學英文的 App 那一頁，為什麼不加結構化資料？</p>
+<p>答不出來的那一題，回到對應的段落再讀一次就好。5-4 到這裡結束：你們組手上有一頁改寫前後，從結果頁上那一行，到點進來之後的每一段。下一課是 5-5 技術 SEO：頁寫好了，要確認 Google 讀得到。</p>
+</section>
+<p data-kind="註">山徑咖啡，以及文中三款手沖壺的資料、溪線 700 商品頁的內容與小標題、試握不收費的設定、Search Console 的查詢、電商系統的現況，都是課程模擬資料，不是真實品牌的成效。換護照的經驗、學英文的 App 的小標題是舉例用的情境。Pinterest 的經驗、Google 引用的 Rotten Tomatoes 與 Nestlé 成果是業者公布的真實案例；Google 對小標題、有用內容、濫填關鍵字與結構化資料的說明，MDN 對標題層級的建議，是真實資料。英文的中文是講義的翻譯。</p>
+<p data-kind="註">參考來源：Google Search Central〈搜尋引擎最佳化 (SEO) 入門指南〉（英文版 2025-12-10）、〈影響搜尋結果中的標題連結〉（英文版 2025-12-10）、〈建立實用、可靠且以使用者為優先的內容〉（英文版 2026-10-05）、〈Google 網頁搜尋的垃圾內容政策〉（英文版 2026-11-23）、〈Google 搜尋中的結構化資料標記簡介〉（英文版 2025-12-10）、〈General structured data guidelines〉（英文版 2026-07-10）、〈Product 結構化資料簡介〉（英文版 2025-12-10）、〈Latest documentation updates〉（讀到 2026-11-24 版）；MDN〈h1–h6: HTML section heading elements〉（2026-08-26）；Pinterest Engineering 部落格談 SEO 實驗的文章（2015-01-27）。</p>
+</main>
 <nav class="nav" aria-label="上一節與下一節"><a href="m5-4-1.html">← 上一節：搜尋的人只看到一行，怎麼讓他知道點進來有他要的？</a><a class="primary" href="m5-5-1.html">下一節：頁寫好了，Google 找得到、收得進嗎？ →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 數位行銷 人才培訓</span></footer>
-<div hidden aria-hidden="true" class="legacy-stubs"><div class="back-bar"></div><div class="nav-footer"></div><div class="progress-strip"></div><div id="prog"></div></div>
-<script>
-(function(){
-  'use strict';
-  var main=document.getElementById('main');
-
-  // 簡報感版面：英雄區、章節區塊、路線圖、淡入、註腳
-  (function buildHero(){
-    var pos=main.querySelector('p[data-kind="位置"]');
-    var h1=main.querySelector('h1');
-    if(!pos||!h1)return;
-    var hero=document.createElement('div');hero.className='hero-zone';
-    var items=[pos,h1];
-    var sib=h1.nextElementSibling;
-    while(sib&&!(sib.tagName==='P'&&sib.dataset.kind==='眉標')){items.push(sib);sib=sib.nextElementSibling}
-    pos.parentNode.insertBefore(hero,pos);
-    items.forEach(function(el){if(el.tagName==='P'&&!el.dataset.kind&&el!==pos)el.classList.add('lead');hero.appendChild(el)});
-  })();
-  (function buildSections(){
-    var eyebrows=main.querySelectorAll('p[data-kind="眉標"]');
-    eyebrows.forEach(function(eb){
-      var block=document.createElement('div');block.className='section-block';
-      var items=[eb];var sib=eb.nextElementSibling;
-      while(sib){
-        if(sib.tagName==='P'&&sib.dataset.kind==='眉標')break;
-        if(sib.tagName==='SECTION'&&sib.dataset.kind==='讀完之後')break;
-        if(sib.tagName==='P'&&sib.dataset.kind==='註')break;
-        items.push(sib);sib=sib.nextElementSibling;
-      }
-      eb.parentNode.insertBefore(block,eb);
-      items.forEach(function(el,i){
-        if(i>1&&el.tagName==='P'&&!el.dataset.kind){var prev=items[i-1];if(prev&&prev.tagName==='H2')el.classList.add('section-lead')}
-        block.appendChild(el);
-      });
-    });
-  })();
-  (function upgradeTable(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    var last=blocks[blocks.length-1];
-    var t=last.querySelector('table');
-    if(t)t.classList.add('roadmap-table');
-  })();
-  (function animateSections(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('visible')});return}
-    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.05,rootMargin:'0px 0px -60px 0px'});
-    blocks.forEach(function(b){obs.observe(b)});
-  })();
-  (function buildFootnotes(){
-    var sec=main.querySelector('section[data-kind="讀完之後"]');
-    if(!sec)return;
-    var notes=[];var sib=sec.nextElementSibling;
-    while(sib&&sib.tagName==='P'&&sib.dataset.kind==='註'){notes.push(sib);sib=sib.nextElementSibling}
-    if(!notes.length)return;
-    var zone=document.createElement('div');zone.className='footnotes-zone';
-    notes[0].parentNode.insertBefore(zone,notes[0]);
-    notes.forEach(function(n){zone.appendChild(n)});
-  })();
-
-  // 導覽：依上線檔名查表。查不到（例如工作區預覽的中文檔名）就不顯示。
-  var NAV_ORDER=[
-    {file:'module3.html',label:'模組 3 市場洞察與策略定位'},
-    {file:'m3-1-1.html',label:'3-1 環境分析（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-2.html',label:'3-1 環境分析（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-3.html',label:'3-1 環境分析（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-1.html',label:'3-2 受眾研究（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-2.html',label:'3-2 受眾研究（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-3.html',label:'3-2 受眾研究（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-1.html',label:'3-3 消費者旅程（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-2.html',label:'3-3 消費者旅程（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-1.html',label:'3-4 品牌定位（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-2.html',label:'3-4 品牌定位（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-3.html',label:'3-4 品牌定位（三）模組作業',module:'module3.html',back:'返回模組 3'},
-    {file:'module4.html',label:'模組 4 社群行銷'},
-    {file:'m4-1-1.html',label:'4-1 注意力（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-2.html',label:'4-1 注意力（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-3.html',label:'4-1 注意力（三）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-1.html',label:'4-2 平台策略（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-2.html',label:'4-2 平台策略（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-1.html',label:'4-3 短影音腳本（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-2.html',label:'4-3 短影音腳本（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-1.html',label:'4-4 社群經營（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-2.html',label:'4-4 社群經營（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-1.html',label:'4-5 KOL／KOC（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-2.html',label:'4-5 KOL／KOC（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-homework.html',label:'模組 4 作業',module:'module4.html',back:'返回模組 4'},
-    {file:'module5.html',label:'模組 5 SEO'},
-    {file:'m5-1-1.html',label:'5-1 搜尋生態（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-1-2.html',label:'5-1 搜尋生態（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-1.html',label:'5-2 搜尋意圖（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-2.html',label:'5-2 搜尋意圖（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-1.html',label:'5-3 關鍵字研究（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-2.html',label:'5-3 關鍵字研究（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-1.html',label:'5-4 內容 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-2.html',label:'5-4 內容 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-1.html',label:'5-5 技術 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-2.html',label:'5-5 技術 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-1.html',label:'5-6 站外信任（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-2.html',label:'5-6 站外信任（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-homework.html',label:'模組 5 作業',module:'module5.html',back:'返回模組 5'},
-    {file:'module6.html',label:'模組 6 GA4 數據分析'},
-    {file:'m6-1-1.html',label:'6-1 GA4 怎麼組成（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-1-2.html',label:'6-1 GA4 怎麼組成（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-1.html',label:'6-2 流量從哪裡來（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-2.html',label:'6-2 流量從哪裡來（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-1.html',label:'6-3 誰來了、做了什麼（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-2.html',label:'6-3 誰來了、做了什麼（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-1.html',label:'6-4 探索報表（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-2.html',label:'6-4 探索報表（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-1.html',label:'6-5 從數據到決策（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-2.html',label:'6-5 從數據到決策（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-homework.html',label:'模組 6 作業',module:'module6.html',back:'返回模組 6'},
-    {file:'module7.html',label:'模組 7 GTM 數據追蹤工程'}
-  ];
-  function arrow(ch){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=ch;return s}
-  function buildNav(){
-    var name='';
-    try{name=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){return}
-    if(name&&!/\.html?$/.test(name))name+='.html';
-    var idx=-1;
-    for(var i=0;i<NAV_ORDER.length;i++){if(NAV_ORDER[i].file===name&&NAV_ORDER[i].module){idx=i;break}}
-    if(idx<0)return;
-    var cur=NAV_ORDER[idx],prev=NAV_ORDER[idx-1],next=NAV_ORDER[idx+1];
-    var bar=document.querySelector('.back-bar');
-    if(bar){
-      var b=document.createElement('a');b.href=cur.module;b.className='back-link';
-      b.appendChild(arrow('←'));b.appendChild(document.createTextNode(' '+cur.back));
-      bar.appendChild(b);bar.hidden=false;
-    }
-    var nav=document.querySelector('.nav-footer');
-    if(nav&&(prev||next)){
-      if(prev){
-        var a=document.createElement('a');a.href=prev.file;a.className='nav-btn nav-prev';
-        a.setAttribute('aria-label','上一單元：'+prev.label);a.setAttribute('data-nav-role','prev');
-        a.appendChild(arrow('←'));a.appendChild(document.createTextNode(' '+prev.label));nav.appendChild(a);
-      }
-      if(next){
-        var n=document.createElement('a');n.href=next.file;n.className='nav-btn primary nav-next';
-        n.setAttribute('aria-label','下一單元：'+next.label);n.setAttribute('data-nav-role','next');
-        n.appendChild(document.createTextNode(next.label+' '));n.appendChild(arrow('→'));nav.appendChild(n);
-      }
-      nav.hidden=false;
-    }
-  }
-  try{buildNav()}catch(e){}
-
-  // 閱讀進度
-  var strip=document.querySelector('.progress-strip'),prog=document.getElementById('prog');
-  function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    var pct=max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0;
-    prog.style.width=pct+'%';strip.setAttribute('aria-valuenow',String(Math.round(pct)));
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // 表格：包一層可橫向捲動的外層，窄螢幕只在表格內捲動（路線圖卡片除外）
-  main.querySelectorAll('table:not(.roadmap-table)').forEach(function(t){
-    if(t.parentNode.classList&&t.parentNode.classList.contains('table-scroll'))return;
-    var w=document.createElement('div');
-    w.className='table-scroll';w.setAttribute('role','region');w.setAttribute('tabindex','0');
-    w.setAttribute('aria-label','資料表，可水平捲動');
-    t.parentNode.insertBefore(w,t);w.appendChild(t);
-  });
-
-  // 長條：依 data-value 畫相對長度。數字只從定稿讀，模板不寫任何數字。
-  main.querySelectorAll('figure[data-kind="長條"]').forEach(function(fig){
-    var items=[].slice.call(fig.querySelectorAll('li[data-value]'));
-    var max=Math.max.apply(null,items.map(function(li){return +li.dataset.value||0}));
-    if(!(max>0))return;
-    items.forEach(function(li){var v=+li.dataset.value||0;li.style.setProperty('--w',Math.max(v/max*100,1.5)+'%')});
-  });
-
-  // 複製框：按鈕加在框的上方，複製框內原文（不動正文）
-  var LABEL='複製',DONE='已複製',FAIL='複製失敗';
-  function fallbackCopy(text){
-    var f=document.createElement('textarea');
-    f.value=text;f.setAttribute('readonly','');f.style.position='fixed';f.style.left='-9999px';f.style.top='0';
-    document.body.appendChild(f);f.select();f.setSelectionRange(0,f.value.length);
-    var ok=document.execCommand('copy');f.remove();
-    if(!ok)throw new Error('copy failed');
-  }
-  function copyText(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)});
-    }
-    return new Promise(function(resolve){fallbackCopy(text);resolve()});
-  }
-  function setState(btn,status,state){
-    clearTimeout(btn._t);
-    btn.textContent=state==='copied'?DONE:FAIL;
-    btn.classList.toggle('is-copied',state==='copied');
-    btn.classList.toggle('is-error',state==='error');
-    status.textContent=state==='copied'?'已複製到剪貼簿':'複製失敗，請手動選取文字';
-    btn._t=setTimeout(function(){btn.textContent=LABEL;btn.classList.remove('is-copied','is-error');status.textContent=''},1800);
-  }
-  main.querySelectorAll('pre[data-kind="複製"]').forEach(function(pre,i){
-    var bar=document.createElement('div');bar.className='copy-toolbar';
-    var btn=document.createElement('button');btn.type='button';btn.className='copy-button';btn.textContent=LABEL;
-    btn.setAttribute('aria-label','複製這段文字');
-    var status=document.createElement('span');status.className='copy-status';status.id='copy-status-'+i;
-    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    btn.setAttribute('aria-describedby',status.id);
-    btn.addEventListener('click',function(){
-      var text=pre.textContent.replace(/\r\n?/g,'\n').replace(/^\n+|\s+$/g,'');
-      if(!text){setState(btn,status,'error');return}
-      copyText(text).then(function(){setState(btn,status,'copied')},function(){setState(btn,status,'error')});
-    });
-    bar.appendChild(btn);bar.appendChild(status);
-    pre.parentNode.insertBefore(bar,pre);
-  });
-  // 單行複製字：點一下複製
-  main.querySelectorAll('code[data-kind="複製"]').forEach(function(c){
-    c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('title','點一下複製');
-    function go(){copyText(c.textContent).then(function(){c.setAttribute('title','已複製')},function(){c.setAttribute('title','複製失敗')})}
-    c.addEventListener('click',go);
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-  });
-})();
-</script>
 <script src="assets/course-shell/map.js"></script>
 <script>window.__COURSE_SHELL=Object.assign({"course": "digital-marketing-70h", "storeKey": "digital-marketing-70h_progress_v1", "prefKey": "digital-marketing-70h_prefs_v1", "page": {"type": "lesson", "key": "m5-4-2.html", "rel": "", "ch": 5, "les": 8, "label": "第五章 5-8：他點進來了，這一頁要怎麼兌現那一行？"}},{map:window.__COURSE_MAP});</script>
 <script src="assets/course-shell/course-shell.js" defer></script>

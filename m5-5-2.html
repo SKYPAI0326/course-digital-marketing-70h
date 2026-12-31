@@ -573,31 +573,70 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第五章 · 5-10</span></header>
-<main data-正文="" id="main"><p>數位行銷人才培訓｜模組 5 SEO｜5-5 技術 SEO（二）</p><h1>收進去了，搜尋的人用手機點進來，好用嗎？</h1><p>上一篇，山徑用網址檢查工具查了這個月的三頁：支柱頁和溪線 700，都在 Google 的索引裡；壺嘴那一頁，則取消了 noindex、送出要求建立索引，一兩天後再查。可是，收進去只是第一步；很多人是用手機點進來的，要是頁面半天出不來，或者正要按預約，按鈕卻跳走了，那麼 5-4 寫得再清楚，他也走了。</p><p>這一篇，要做健檢的最後兩項，再把要找工程師的那一件，寫成工單。<strong>讀完這一篇，你會學會：讀懂手機上那三個數字，分清楚實際使用者和模擬測試的差別；判斷問題有多重要、誰來修；把要工程師做的事，寫成他看得懂、做完驗得了的工單。</strong>順序是這樣的：先講 Google 看手機版的頁、三個數字和 PageSpeed Insights、這些數字有多重要、工單怎麼寫；再用溪線 700 示範，接著看學英文的 App，最後換你們組。你現在讀的是 5-5 的第二篇，有練習，大約 45 分鐘。</p><p>先想一個經驗</p><h2>正要點文章，整頁往下一跳</h2><p>先來想一下，你在捷運上用手機看新聞：看到一則標題，手指正要點下去，上面突然冒出一塊廣告，整頁往下一跳，你點到的是廣告。你按返回，再找一次那則新聞；要是又跳一次，你可能就關掉了。</p><p>或者，你點進一家店的網頁，畫面白白的，轉了好幾秒，才出現東西。你等不及，就回到結果頁，點了下一家。又或者，你按了「加入購物車」，畫面好像沒反應；你再按一次，結果放了兩件。</p><p>仔細想想，這幾種都不是內容的問題，內容可能寫得很好；問題，出在手機上用起來的感覺。而 Google，把這種感覺量成了三個數字。</p><p>撐起這一篇的觀念</p><h2>Google 看的是手機版的頁</h2><p>Google 是用網站的手機版內容，來收錄和排名的，這叫做<strong>行動版內容優先索引</strong>。2023 年 10 月，Google 宣布轉換完成；2024 年 7 月之後，最後一批網站也改用手機版的自動程式來抓。Google 也說，手機上完全打不開的內容，就沒辦法被收錄。所以，手機版的頁，要和電腦版有一樣的內容，不能為了手機，就把比較表拿掉。</p><p>以前，Google 有一個「行動裝置相容性測試」，可以查手機好不好用，2023 年 12 月 1 日已經停用了；Google 同時說，這不代表手機好用不重要。現在要查，用的則是 Google 的免費測速工具 PageSpeed Insights，選行動裝置；怎麼看，下面會講。</p><h2>三個數字：多快出現、點了多快有反應、會不會亂跳</h2><p>Google 用三個數字，來量實際使用者在一頁上的體驗，合起來就叫做<strong>網站體驗核心指標</strong>，英文是 Core Web Vitals；PageSpeed Insights 的中文畫面，用的就是這個名字：</p><ul>
+<main data-正文="" id="main">
+<p data-kind="位置">數位行銷人才培訓｜模組 5 SEO｜5-5 技術 SEO（二）</p>
+<h1>收進去了，搜尋的人用手機點進來，好用嗎？</h1>
+<p>上一篇，山徑用網址檢查工具查了這個月的三頁：支柱頁和溪線 700，都在 Google 的索引裡；壺嘴那一頁，則取消了 noindex、送出要求建立索引，一兩天後再查。可是，收進去只是第一步；很多人是用手機點進來的，要是頁面半天出不來，或者正要按預約，按鈕卻跳走了，那麼 5-4 寫得再清楚，他也走了。</p>
+<p>這一篇，要做健檢的最後兩項，再把要找工程師的那一件，寫成工單。<strong>讀完這一篇，你會學會：讀懂手機上那三個數字，分清楚實際使用者和模擬測試的差別；判斷問題有多重要、誰來修；把要工程師做的事，寫成他看得懂、做完驗得了的工單。</strong>順序是這樣的：先講 Google 看手機版的頁、三個數字和 PageSpeed Insights、這些數字有多重要、工單怎麼寫；再用溪線 700 示範，接著看學英文的 App，最後換你們組。你現在讀的是 5-5 的第二篇，有練習，大約 45 分鐘。</p>
+<p data-kind="眉標">先想一個經驗</p>
+<h2>正要點文章，整頁往下一跳</h2>
+<p>先來想一下，你在捷運上用手機看新聞：看到一則標題，手指正要點下去，上面突然冒出一塊廣告，整頁往下一跳，你點到的是廣告。你按返回，再找一次那則新聞；要是又跳一次，你可能就關掉了。</p>
+<p>或者，你點進一家店的網頁，畫面白白的，轉了好幾秒，才出現東西。你等不及，就回到結果頁，點了下一家。又或者，你按了「加入購物車」，畫面好像沒反應；你再按一次，結果放了兩件。</p>
+<p>仔細想想，這幾種都不是內容的問題，內容可能寫得很好；問題，出在手機上用起來的感覺。而 Google，把這種感覺量成了三個數字。</p>
+<p data-kind="眉標">撐起這一篇的觀念</p>
+<h2>Google 看的是手機版的頁</h2>
+<p>Google 是用網站的手機版內容，來收錄和排名的，這叫做<strong>行動版內容優先索引</strong>。2023 年 10 月，Google 宣布轉換完成；2024 年 7 月之後，最後一批網站也改用手機版的自動程式來抓。Google 也說，手機上完全打不開的內容，就沒辦法被收錄。所以，手機版的頁，要和電腦版有一樣的內容，不能為了手機，就把比較表拿掉。</p>
+<p>以前，Google 有一個「行動裝置相容性測試」，可以查手機好不好用，2023 年 12 月 1 日已經停用了；Google 同時說，這不代表手機好用不重要。現在要查，用的則是 Google 的免費測速工具 PageSpeed Insights，選行動裝置；怎麼看，下面會講。</p>
+<h2>三個數字：多快出現、點了多快有反應、會不會亂跳</h2>
+<p>Google 用三個數字，來量實際使用者在一頁上的體驗，合起來就叫做<strong>網站體驗核心指標</strong>，英文是 Core Web Vitals；PageSpeed Insights 的中文畫面，用的就是這個名字：</p>
+<ul>
 <li><strong>LCP，主要內容多快出現</strong>：畫面上最大的那張圖片、那段文字或影片，畫出來花了多久。</li>
 <li><strong>INP，點下去多快有反應</strong>：在這一頁上的每一次點擊、輕觸、打字，到畫面有反應的時間，取最慢的那一次，太特別的不算。</li>
 <li><strong>CLS，版面會不會亂跳</strong>：沒有預期到的位移有多少。Google 說，這種跳動會讓人讀到一半跟丟，或點錯連結、按錯按鈕。</li>
-</ul><p>每個數字分三級，名稱照 Search Console 的說明：</p><ul>
+</ul>
+<p>每個數字分三級，名稱照 Search Console 的說明：</p>
+<ul>
 <li><strong>LCP</strong>：2.5 秒以內是良好，4 秒以內是需要改善，超過 4 秒是不良。</li>
 <li><strong>INP</strong>：200 毫秒以內是良好，500 毫秒以內是需要改善，超過 500 毫秒是不良。</li>
 <li><strong>CLS</strong>：0.1 以內是良好，0.25 以內是需要改善，超過 0.25 是不良。</li>
-</ul><p>看的不是平均，而是<strong>第 75 百分位</strong>：把 100 次造訪從好排到差，看第 75 次的那個數字。也就是說，四次裡有三次，至少要這麼好，才算數；這門課的理解是：這樣看的，是大部分人的體驗，少數網路特別快的人，拉不高它。另外，手機和電腦是分開算的。</p><h2>PageSpeed Insights：實際使用者，和模擬測試</h2><p>PageSpeed Insights 是 Google 的免費工具：貼上一個網址，選行動裝置，它就會給你兩塊結果，各自看的是不同的東西：</p><ul>
+</ul>
+<p>看的不是平均，而是<strong>第 75 百分位</strong>：把 100 次造訪從好排到差，看第 75 次的那個數字。也就是說，四次裡有三次，至少要這麼好，才算數；這門課的理解是：這樣看的，是大部分人的體驗，少數網路特別快的人，拉不高它。另外，手機和電腦是分開算的。</p>
+<h2>PageSpeed Insights：實際使用者，和模擬測試</h2>
+<p>PageSpeed Insights 是 Google 的免費工具：貼上一個網址，選行動裝置，它就會給你兩塊結果，各自看的是不同的東西：</p>
+<ul>
 <li><strong>「瞭解實際使用者體驗」</strong>：真的用 Chrome 瀏覽器打開過這一頁的人，最近 28 天的體驗。三個數字的第 75 百分位都在良好，「網站體驗核心指標評估」才算通過。這一頁的人太少、資料不夠，它會改顯示整個網站的資料，Google 叫「來源」；整個網站也不夠，就不顯示。這一塊上方可以切換「這個網址」和整個網站，看清楚現在顯示的是哪一個。</li>
 <li><strong>「診斷效能問題」</strong>：工具當下用模擬的手機、慢速的網路跑一次，畫面上寫著「此為預估值，可能與實際情況有所不同」。它適合拿來找問題，可是抓不到真實世界每個人的手機和網路。</li>
-</ul><p>所以，兩塊的數字常常不一樣。例如某一天拿一個網站跑一次，實際使用者那一塊的 LCP 是 3.1 秒，模擬測試則是 2.6 秒；這種數字，每天都會變。要判斷顧客的體驗，就看實際使用者；要找原因，就看模擬測試底下的診斷：例如「LCP 細目」會指出主要內容是哪一塊，「版面配置位移主因」會指出是誰在推動版面，「提升圖片傳送效能」則會列出太大的圖片。</p><h2>這些數字有多重要</h2><p>Google 的說法，其實有兩面。一面是：它的排名系統會用到網站體驗核心指標。另一面是：報表或工具的成績好，<strong>不保證排在最前面</strong>；Google 一律先給最相關的內容，就算那一頁的體驗不夠好。2020 年，Google 宣布這件事的時候就說，好的網頁體驗，不會蓋過優質、相關的內容；很多頁的內容都差不多有用時，網頁體驗才變得重要。Google 也說，只為了 SEO 去追滿分，不見得值得花時間。</p><p>所以，修手機體驗，主要不是為了排名，而是為了讓點進來的人留得下、按得到下一步。電信公司 Vodafone 在義大利做過一個測試：從廣告點進來的那一頁，叫登陸頁；他們把同一個登陸頁做兩個版本，外觀和功能一樣，只差有沒有把速度調好；流量來自付費廣告。調好的那一版，LCP 好了 31%，銷售多了 8%。這是 Vodafone 發表在 Google 的 web.dev 網站上的個案；它量的是銷售，不是搜尋排名。再看台灣的食譜平台愛料理（iCook），它也出現在 web.dev 整理的一行裡：它先替廣告留好固定大小的位置，不讓廣告載入時推動版面，CLS 改善 15%，廣告收益多了 10%。這一行沒有寫日期，也沒寫怎麼量。</p><h2>工單：讓工程師看得懂、做完驗得了</h2><p>手機上的問題，有些自己就能改，有些就得找工程師。要找工程師的，就寫成一張<strong>工單</strong>，說穿了，就是一張問題回報。這就像報修冷氣：師傅最怕聽到「冷氣壞了」；他要知道的是，哪一台、怎麼壞的、什麼時候會這樣，修完要怎麼試，才算好。瀏覽器 Firefox 的開發團隊 Mozilla，和 Chrome 的開發專案 Chromium，都公開了寫問題回報的指南；把共同的欄位整理起來，是這幾欄：</p><ul>
+</ul>
+<p>所以，兩塊的數字常常不一樣。例如某一天拿一個網站跑一次，實際使用者那一塊的 LCP 是 3.1 秒，模擬測試則是 2.6 秒；這種數字，每天都會變。要判斷顧客的體驗，就看實際使用者；要找原因，就看模擬測試底下的診斷：例如「LCP 細目」會指出主要內容是哪一塊，「版面配置位移主因」會指出是誰在推動版面，「提升圖片傳送效能」則會列出太大的圖片。</p>
+<h2>這些數字有多重要</h2>
+<p>Google 的說法，其實有兩面。一面是：它的排名系統會用到網站體驗核心指標。另一面是：報表或工具的成績好，<strong>不保證排在最前面</strong>；Google 一律先給最相關的內容，就算那一頁的體驗不夠好。2020 年，Google 宣布這件事的時候就說，好的網頁體驗，不會蓋過優質、相關的內容；很多頁的內容都差不多有用時，網頁體驗才變得重要。Google 也說，只為了 SEO 去追滿分，不見得值得花時間。</p>
+<p>所以，修手機體驗，主要不是為了排名，而是為了讓點進來的人留得下、按得到下一步。電信公司 Vodafone 在義大利做過一個測試：從廣告點進來的那一頁，叫登陸頁；他們把同一個登陸頁做兩個版本，外觀和功能一樣，只差有沒有把速度調好；流量來自付費廣告。調好的那一版，LCP 好了 31%，銷售多了 8%。這是 Vodafone 發表在 Google 的 web.dev 網站上的個案；它量的是銷售，不是搜尋排名。再看台灣的食譜平台愛料理（iCook），它也出現在 web.dev 整理的一行裡：它先替廣告留好固定大小的位置，不讓廣告載入時推動版面，CLS 改善 15%，廣告收益多了 10%。這一行沒有寫日期，也沒寫怎麼量。</p>
+<h2>工單：讓工程師看得懂、做完驗得了</h2>
+<p>手機上的問題，有些自己就能改，有些就得找工程師。要找工程師的，就寫成一張<strong>工單</strong>，說穿了，就是一張問題回報。這就像報修冷氣：師傅最怕聽到「冷氣壞了」；他要知道的是，哪一台、怎麼壞的、什麼時候會這樣，修完要怎麼試，才算好。瀏覽器 Firefox 的開發團隊 Mozilla，和 Chrome 的開發專案 Chromium，都公開了寫問題回報的指南；把共同的欄位整理起來，是這幾欄：</p>
+<ul>
 <li><strong>一句話說問題</strong>：Mozilla 建議大約十個英文單字，換成中文，就是一句短短的話；說問題，不說你建議的解法。</li>
 <li><strong>哪一頁</strong>：網址。</li>
 <li><strong>怎麼重現</strong>：用什麼裝置、做了哪些步驟，問題就會出現。Mozilla 說這是最重要的一欄。</li>
 <li><strong>實際看到的、希望變成的</strong>：分開寫。</li>
 <li><strong>附件</strong>：截圖、PageSpeed Insights 的結果。</li>
-</ul><p>Mozilla 還有兩個提醒：看到的事實，和自己的推測，要分開寫，所以推測另放一欄；一個問題，開一張。轉到行銷人寫給外包工程師的情況，這門課再加兩欄：<strong>多急</strong>，說它影響的是哪一個下一步；<strong>怎麼驗收</strong>，改完要看到什麼，才算修好。</p><p>山徑示範</p><h2>溪線 700，用手機查一次</h2><p>照五步做。</p><p><strong>第一步，跑 PageSpeed Insights</strong>。貼上溪線 700 商品頁的網址，選行動裝置。「瞭解實際使用者體驗」那一塊，這一頁自己的資料不夠，工具就改顯示整個網站的：</p><table>
+</ul>
+<p>Mozilla 還有兩個提醒：看到的事實，和自己的推測，要分開寫，所以推測另放一欄；一個問題，開一張。轉到行銷人寫給外包工程師的情況，這門課再加兩欄：<strong>多急</strong>，說它影響的是哪一個下一步；<strong>怎麼驗收</strong>，改完要看到什麼，才算修好。</p>
+<p data-kind="眉標">山徑示範</p>
+<h2>溪線 700，用手機查一次</h2>
+<p>照五步做。</p>
+<p><strong>第一步，跑 PageSpeed Insights</strong>。貼上溪線 700 商品頁的網址，選行動裝置。「瞭解實際使用者體驗」那一塊，這一頁自己的資料不夠，工具就改顯示整個網站的：</p>
+<table>
 <thead><tr><th>數字</th><th>山徑整個網站</th><th>等級</th></tr></thead>
 <tbody>
 <tr><td>LCP</td><td>約 3.4 秒</td><td>需要改善</td></tr>
 <tr><td>INP</td><td>約 180 毫秒</td><td>良好</td></tr>
 <tr><td>CLS</td><td>0.16</td><td>需要改善</td></tr>
 </tbody>
-</table><p>有兩個需要改善，網站體驗核心指標評估沒有通過。至於「診斷效能問題」那一塊，模擬測試的 LCP 約 5.2 秒，比整個網站的實際使用者數字還慢；這是預估值，是拿來找原因的。</p><p><strong>第二步，看診斷，找原因</strong>。「LCP 細目」指出，主要內容是比較表最上面那一列的一張商品照片；「提升圖片傳送效能」則列出了那一列的三張照片：原圖沒有壓縮，一張約 2.8 MB。Google 的圖片說明也提醒：圖片常常是一頁裡最大的部分，會讓頁變慢。至於「版面配置位移主因」指出的，則是顧客心得那一塊：心得是用別家公司做的評論小工具載入的，這種外加在網站上的小工具，叫做外掛；它載得比較晚。</p><p><strong>第三步，用手機自己看一次</strong>。內容負責人用手機打開溪線 700：比較表、心得、試握說明、預約按鈕，最後都在；可是等了一下，心得就插了進來，把下面的試握說明和預約按鈕往下推。這時候，正要點預約的人，點到的卻是心得。</p><figure data-kind="示意"><figure data-kind="示意"><svg aria-label="版面跳動的樣子：左邊是溪線 700 頁剛載入，比較表下面就是試握說明和預約按鈕，手指正要點預約；右邊是顧客心得晚一點載入之後，心得插進比較表下面，把預約按鈕往下推，手指點到的變成心得區塊" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+</table>
+<p>有兩個需要改善，網站體驗核心指標評估沒有通過。至於「診斷效能問題」那一塊，模擬測試的 LCP 約 5.2 秒，比整個網站的實際使用者數字還慢；這是預估值，是拿來找原因的。</p>
+<p><strong>第二步，看診斷，找原因</strong>。「LCP 細目」指出，主要內容是比較表最上面那一列的一張商品照片；「提升圖片傳送效能」則列出了那一列的三張照片：原圖沒有壓縮，一張約 2.8 MB。Google 的圖片說明也提醒：圖片常常是一頁裡最大的部分，會讓頁變慢。至於「版面配置位移主因」指出的，則是顧客心得那一塊：心得是用別家公司做的評論小工具載入的，這種外加在網站上的小工具，叫做外掛；它載得比較晚。</p>
+<p><strong>第三步，用手機自己看一次</strong>。內容負責人用手機打開溪線 700：比較表、心得、試握說明、預約按鈕，最後都在；可是等了一下，心得就插了進來，把下面的試握說明和預約按鈕往下推。這時候，正要點預約的人，點到的卻是心得。</p>
+<figure data-kind="示意"><svg aria-label="版面跳動的樣子：左邊是溪線 700 頁剛載入，比較表下面就是試握說明和預約按鈕，手指正要點預約；右邊是顧客心得晚一點載入之後，心得插進比較表下面，把預約按鈕往下推，手指點到的變成心得區塊" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 430" width="100%" xmlns="http://www.w3.org/2000/svg">
 <text font-size="14" font-weight="700" style="fill:var(--accent,#8a6a2f)" text-anchor="middle" x="135" y="22">剛載入</text>
 <rect height="384" rx="22" style="fill:var(--card,#fff);stroke:var(--text,#2b2a27);stroke-width:1.5" width="210" x="30" y="34"></rect>
 <rect height="96" rx="6" style="fill:var(--soft,#f1eadb);stroke:none" width="182" x="44" y="56"></rect>
@@ -622,7 +661,10 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <polygon points="473,300 487,300 480,312" style="fill:var(--accent,#8a6a2f)"></polygon>
 <text font-size="12" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="405" y="372">按鈕被推下去，</text>
 <text font-size="12" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="405" y="390">手指點到的是心得</text>
-</svg><figcaption>版面跳動的樣子。比較表下面的心得晚一點才載入，把試握說明和預約按鈕往下推；正要點預約的人，點到了別的地方。</figcaption></figure></figure><p><strong>第四步，分工</strong>。照上一篇的判準，後台改得到的，就自己改：照片的部分，由內容負責人在後台換成壓縮過的圖，順便替每張照片寫上替代文字；替代文字，就是寫給看不到圖片的人和 Google 的一句說明，例如「溪線 700 手沖壺側面」，具體寫畫面，不塞關鍵字。換完，再跑一次 PageSpeed Insights，看看 LCP：web.dev 提醒，圖片下載的時間，對很多網站不是最卡的那一段，只縮短這一段，時間可能挪到下一段，所以換完要回來看，不要以為一定會好。評論外掛就不同了：它是程式，後台改不到，得找工程師；內容負責人寫好工單，交給專案負責人發給外包的網站工程師。這不是改結帳流程或商品資料的格式，不在「這個月不改電商系統」的範圍裡。</p><p><strong>第五步，寫進健檢清單，寫工單</strong>。到這裡，六項健檢收齊了：</p><table>
+</svg><figcaption>版面跳動的樣子。比較表下面的心得晚一點才載入，把試握說明和預約按鈕往下推；正要點預約的人，點到了別的地方。</figcaption></figure>
+<p><strong>第四步，分工</strong>。照上一篇的判準，後台改得到的，就自己改：照片的部分，由內容負責人在後台換成壓縮過的圖，順便替每張照片寫上替代文字；替代文字，就是寫給看不到圖片的人和 Google 的一句說明，例如「溪線 700 手沖壺側面」，具體寫畫面，不塞關鍵字。換完，再跑一次 PageSpeed Insights，看看 LCP：web.dev 提醒，圖片下載的時間，對很多網站不是最卡的那一段，只縮短這一段，時間可能挪到下一段，所以換完要回來看，不要以為一定會好。評論外掛就不同了：它是程式，後台改不到，得找工程師；內容負責人寫好工單，交給專案負責人發給外包的網站工程師。這不是改結帳流程或商品資料的格式，不在「這個月不改電商系統」的範圍裡。</p>
+<p><strong>第五步，寫進健檢清單，寫工單</strong>。到這裡，六項健檢收齊了：</p>
+<table>
 <thead><tr><th>項目</th><th>山徑這次看到的</th><th>要不要處理、誰處理</th></tr></thead>
 <tbody>
 <tr><td>1 進得來嗎</td><td>三頁都沒有被 robots.txt 擋</td><td>不用</td></tr>
@@ -632,7 +674,9 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>5 手機上看得到、點得到嗎</td><td>內容都在，可是預約按鈕會被推走</td><td>併在第 6 項處理</td></tr>
 <tr><td>6 三個數字與圖片</td><td>LCP 約 3.4 秒、CLS 0.16 需要改善；照片太大、評論外掛推動版面</td><td>照片：內容負責人換；外掛：工單給工程師</td></tr>
 </tbody>
-</table><p>第 5 項：字太小要放大、按鈕太擠、跳出的視窗擋住內容，這門課也歸在這一項。要找工程師的，只有一件，就寫一張工單。照片的事不寫進來，一個問題一張：</p><ul>
+</table>
+<p>第 5 項：字太小要放大、按鈕太擠、跳出的視窗擋住內容，這門課也歸在這一項。要找工程師的，只有一件，就寫一張工單。照片的事不寫進來，一個問題一張：</p>
+<ul>
 <li><strong>一句話說問題</strong>：手機上，顧客心得晚載入，把預約按鈕往下推</li>
 <li><strong>哪一頁</strong>：溪線 700 商品頁（附網址）</li>
 <li><strong>怎麼重現</strong>：用手機的瀏覽器打開這一頁（附上手機型號和瀏覽器），停在比較表；等顧客心得出現，比較表下方的試握說明和預約按鈕會往下移</li>
@@ -642,7 +686,11 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <li><strong>附件</strong>：手機錄影一段、PageSpeed Insights 的結果截圖</li>
 <li><strong>多急</strong>：預約按鈕是這一頁的下一步，被推走就預約不到；請這個月處理</li>
 <li><strong>怎麼驗收</strong>：改完，內容負責人用同一支手機重看，按鈕不再移動；PageSpeed Insights 模擬測試的「版面配置位移主因」不再列出評論外掛。整個網站的 CLS 是最近 28 天的數字，幾週後再看，不當成這張工單的驗收</li>
-</ul><p>你看，「我們的推測」和「實際看到的」分開寫，工程師才知道，哪些是量到的、哪些是你猜的。至於「怎麼驗收」那一欄，是寫給雙方的：做到什麼程度算修好，改完就不用再吵。</p><p>常見的錯</p><h2>五種讓工程師做白工、或讓自己白忙的做法</h2><table>
+</ul>
+<p>你看，「我們的推測」和「實際看到的」分開寫，工程師才知道，哪些是量到的、哪些是你猜的。至於「怎麼驗收」那一欄，是寫給雙方的：做到什麼程度算修好，改完就不用再吵。</p>
+<p data-kind="眉標">常見的錯</p>
+<h2>五種讓工程師做白工、或讓自己白忙的做法</h2>
+<table>
 <thead><tr><th>做法</th><th>為什麼不行</th></tr></thead>
 <tbody>
 <tr><td>只看模擬分數，追到 100 分</td><td>那是預估值；Google 也說為了 SEO 追滿分不見得值得，先看實際使用者</td></tr>
@@ -651,7 +699,16 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>一張工單塞好幾件事</td><td>一件修好、一件沒修，這張算不算完成？一個問題一張</td></tr>
 <tr><td>改完不再測</td><td>只改一段，時間可能挪到下一段；改完要回來看</td></tr>
 </tbody>
-</table><p>換一個產品</p><h2>學英文的 App：資料不夠，先不開工單</h2><p>學英文 App 的支柱頁「開會英文怎麼練」上線一個多月。三人團隊裡負責網站的那一位，用 PageSpeed Insights 查，選的是行動裝置。先說清楚，這一段的結果是舉例。</p><p>「瞭解實際使用者體驗」那一塊，沒有顯示數字：不管是這一頁，還是整個網站，來的人都還太少，資料不夠。他只看得到「診斷效能問題」的模擬測試：LCP 約 2.1 秒，版面跳動很小。</p><p>這時候，其實不用急著開工單。模擬測試是預估值，只能拿來找問題，而它沒有找到明顯的問題；至於實際使用者的數字，要等來的人多了，才會有。他做了兩件事：用自己和同事的兩支手機，各打開一次，點一次「先免費試上第一課」，看按鈕有沒有跳、反應快不快；把這次的結果記下來，下個月再查一次。健檢的第 6 項，他寫的是「實際使用者資料不足，模擬測試沒有明顯問題，下個月再查」。</p><p>換你們組</p><h2>做完健檢的後兩項，寫一張工單</h2><p>先用一個真實、同類型網站的頁，練一次讀 PageSpeed Insights，看看真的數字長什麼樣子；只練讀數字，不當成你們的。再照設定，寫你們自己那一頁的手機現況、健檢後兩項，還有工單。照下面的順序做，一步一個動作：</p><ol>
+</table>
+<p data-kind="眉標">換一個產品</p>
+<h2>學英文的 App：資料不夠，先不開工單</h2>
+<p>學英文 App 的支柱頁「開會英文怎麼練」上線一個多月。三人團隊裡負責網站的那一位，用 PageSpeed Insights 查，選的是行動裝置。先說清楚，這一段的結果是舉例。</p>
+<p>「瞭解實際使用者體驗」那一塊，沒有顯示數字：不管是這一頁，還是整個網站，來的人都還太少，資料不夠。他只看得到「診斷效能問題」的模擬測試：LCP 約 2.1 秒，版面跳動很小。</p>
+<p>這時候，其實不用急著開工單。模擬測試是預估值，只能拿來找問題，而它沒有找到明顯的問題；至於實際使用者的數字，要等來的人多了，才會有。他做了兩件事：用自己和同事的兩支手機，各打開一次，點一次「先免費試上第一課」，看按鈕有沒有跳、反應快不快；把這次的結果記下來，下個月再查一次。健檢的第 6 項，他寫的是「實際使用者資料不足，模擬測試沒有明顯問題，下個月再查」。</p>
+<p data-kind="眉標">換你們組</p>
+<h2>做完健檢的後兩項，寫一張工單</h2>
+<p>先用一個真實、同類型網站的頁，練一次讀 PageSpeed Insights，看看真的數字長什麼樣子；只練讀數字，不當成你們的。再照設定，寫你們自己那一頁的手機現況、健檢後兩項，還有工單。照下面的順序做，一步一個動作：</p>
+<ol>
 <li>找一個真實、同類型網站的商品頁或服務頁，複製它的網址。</li>
 <li>打開 PageSpeed Insights，貼上網址，選行動裝置。</li>
 <li>看「瞭解實際使用者體驗」上方，記下現在顯示的是這個網址、整個網站，還是沒有資料。</li>
@@ -668,7 +725,8 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <li>照工單的欄位，一欄一欄寫。</li>
 <li>把「我們的推測」和「實際看到的」分開，各放一欄。</li>
 <li>寫「怎麼驗收」：改完要看到什麼，才算修好。</li>
-</ol><pre data-kind="複製">真實網站練習
+</ol>
+<pre data-kind="複製">真實網站練習
 網址：［……］
 實際使用者資料：［這個網址／整個網站／沒有資料］
 三個數字與等級：［……］　評估：［通過／沒通過／沒有資料］
@@ -691,7 +749,12 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 我們的推測（還沒確認）：［……］
 附件：［截圖、錄影、PageSpeed Insights 結果］
 多急：［影響哪一個下一步］
-怎麼驗收：［……］</pre><p>這一張健檢清單，和這一張工單，就是 5-5 要交的東西。</p><p>寫完之後，讓 AI 陪練</p><h2>請 AI 扮成接到工單的工程師</h2><p>先自己寫完，再交給 AI。這一次，請 AI 扮成外包的網站工程師：只看你們的工單，說說他看不看得懂、還要問什麼。它不替你們修，也不替你們改工單。</p><pre data-kind="複製">我們在練習替一個模擬產品的網站寫工單，交給外包的網站工程師。請你扮成這位工程師，你沒有看過我們的網站。不要替我們改寫工單，也不要給解法。
+怎麼驗收：［……］</pre>
+<p>這一張健檢清單，和這一張工單，就是 5-5 要交的東西。</p>
+<p data-kind="眉標">寫完之後，讓 AI 陪練</p>
+<h2>請 AI 扮成接到工單的工程師</h2>
+<p>先自己寫完，再交給 AI。這一次，請 AI 扮成外包的網站工程師：只看你們的工單，說說他看不看得懂、還要問什麼。它不替你們修，也不替你們改工單。</p>
+<pre data-kind="複製">我們在練習替一個模擬產品的網站寫工單，交給外包的網站工程師。請你扮成這位工程師，你沒有看過我們的網站。不要替我們改寫工單，也不要給解法。
 
 請照順序回答：
 1. 只看「一句話說問題」，你知道是什麼問題嗎？
@@ -701,230 +764,18 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 
 最後，照我們寫的資料，指出一個「把推測寫成事實」的地方；沒有就說沒有。我們沒寫到的，請說「這一點你們沒寫」。
 
-【工單】（貼上）</pre><p>拿到回覆之後，小組一起來看一件事：AI 動手前還要問的那兩個問題，答案能不能直接補進工單？能補，就補；補不了的，就是你們還沒查清楚的事，先去查。要怎麼改，由你們決定。</p><p><strong>讀完之後，用自己的話試著回答：</strong></p><p>第一，手機上點錯廣告、等不及白畫面，和網站體驗核心指標有什麼關係？第二，LCP、INP、CLS 各量什麼？良好的門檻是多少？為什麼看第 75 百分位？第三，PageSpeed Insights 的兩塊結果，各看什麼？為什麼數字常常不一樣？第四，這些數字好了，排名就會上去嗎？那為什麼還要修？第五，山徑的照片和評論外掛，為什麼一個自己換、一個寫工單？工單裡為什麼要把推測和看到的分開？第六，學英文的 App 為什麼先不開工單？</p><p>答不出來的那一題，回到對應的段落再讀一次就好。5-5 到這裡結束：你們組手上有一張六項健檢清單，和一張工單。下一課是 5-6 站外信任：頁好了、收進去了、手機好用了，別人怎麼說你，也會影響搜尋的人信不信。</p><p>山徑咖啡，以及文中溪線 700 的 PageSpeed Insights 數字、照片大小、評論外掛、誰改什麼、工單內容，都是課程模擬資料，不是真實品牌的情況。手機看新聞的經驗、學英文的 App 的測試結果是舉例用的情境。查證時跑的那一次 PageSpeed Insights 數字是真實的一次測試，每天會變。Vodafone 與愛料理（iCook）的成果是品牌在 web.dev 發表、由 Google 整理的真實案例；Google 對行動版內容優先索引、網站體驗核心指標、網頁體驗、PageSpeed Insights、圖片的說明，web.dev 對 LCP 與版面跳動的說明，Mozilla 與 Chromium 的問題回報指南，是真實資料。英文的中文是講義的翻譯。</p><p>參考來源：Google Search Central〈行動版網站和行動版內容優先索引系統的最佳做法〉、部落格〈Mobile-first indexing has landed〉（2023-10-31）、John Mueller 部落格文章（2024-06-03）、〈The role of page experience in creating helpful content〉（2023-04-19）、〈瞭解 Core Web Vitals 和 Google 搜尋結果〉、〈瞭解 Google 搜尋結果中的網頁體驗〉（英文版 2026-09-22）、〈Evaluating page experience for a better web〉（2020-05-28）、〈圖片搜尋引擎最佳化 (SEO) 最佳做法〉；Search Console 說明〈Core Web Vitals report〉；〈About PageSpeed Insights〉；web.dev〈Web Vitals〉、〈Largest Contentful Paint〉、〈Interaction to Next Paint〉、〈Cumulative Layout Shift〉、〈Optimize Largest Contentful Paint〉、〈Optimize Cumulative Layout Shift〉、Vodafone 個案（2021-03-17）、〈The business impact of Core Web Vitals〉；數位時代報導愛料理（2022-09-13）；Mozilla〈Bug Writing Guidelines〉；Chromium〈Bug Life Cycle and Reporting Guidelines〉。</p></main>
+【工單】（貼上）</pre>
+<p>拿到回覆之後，小組一起來看一件事：AI 動手前還要問的那兩個問題，答案能不能直接補進工單？能補，就補；補不了的，就是你們還沒查清楚的事，先去查。要怎麼改，由你們決定。</p>
+<section data-kind="讀完之後">
+<p><strong>讀完之後，用自己的話試著回答：</strong></p>
+<p>第一，手機上點錯廣告、等不及白畫面，和網站體驗核心指標有什麼關係？第二，LCP、INP、CLS 各量什麼？良好的門檻是多少？為什麼看第 75 百分位？第三，PageSpeed Insights 的兩塊結果，各看什麼？為什麼數字常常不一樣？第四，這些數字好了，排名就會上去嗎？那為什麼還要修？第五，山徑的照片和評論外掛，為什麼一個自己換、一個寫工單？工單裡為什麼要把推測和看到的分開？第六，學英文的 App 為什麼先不開工單？</p>
+<p>答不出來的那一題，回到對應的段落再讀一次就好。5-5 到這裡結束：你們組手上有一張六項健檢清單，和一張工單。下一課是 5-6 站外信任：頁好了、收進去了、手機好用了，別人怎麼說你，也會影響搜尋的人信不信。</p>
+</section>
+<p data-kind="註">山徑咖啡，以及文中溪線 700 的 PageSpeed Insights 數字、照片大小、評論外掛、誰改什麼、工單內容，都是課程模擬資料，不是真實品牌的情況。手機看新聞的經驗、學英文的 App 的測試結果是舉例用的情境。查證時跑的那一次 PageSpeed Insights 數字是真實的一次測試，每天會變。Vodafone 與愛料理（iCook）的成果是品牌在 web.dev 發表、由 Google 整理的真實案例；Google 對行動版內容優先索引、網站體驗核心指標、網頁體驗、PageSpeed Insights、圖片的說明，web.dev 對 LCP 與版面跳動的說明，Mozilla 與 Chromium 的問題回報指南，是真實資料。英文的中文是講義的翻譯。</p>
+<p data-kind="註">參考來源：Google Search Central〈行動版網站和行動版內容優先索引系統的最佳做法〉、部落格〈Mobile-first indexing has landed〉（2023-10-31）、John Mueller 部落格文章（2024-06-03）、〈The role of page experience in creating helpful content〉（2023-04-19）、〈瞭解 Core Web Vitals 和 Google 搜尋結果〉、〈瞭解 Google 搜尋結果中的網頁體驗〉（英文版 2026-09-22）、〈Evaluating page experience for a better web〉（2020-05-28）、〈圖片搜尋引擎最佳化 (SEO) 最佳做法〉；Search Console 說明〈Core Web Vitals report〉；〈About PageSpeed Insights〉；web.dev〈Web Vitals〉、〈Largest Contentful Paint〉、〈Interaction to Next Paint〉、〈Cumulative Layout Shift〉、〈Optimize Largest Contentful Paint〉、〈Optimize Cumulative Layout Shift〉、Vodafone 個案（2021-03-17）、〈The business impact of Core Web Vitals〉；數位時代報導愛料理（2022-09-13）；Mozilla〈Bug Writing Guidelines〉；Chromium〈Bug Life Cycle and Reporting Guidelines〉。</p>
+</main>
 <nav class="nav" aria-label="上一節與下一節"><a href="m5-5-1.html">← 上一節：頁寫好了，Google 找得到、收得進嗎？</a><a class="primary" href="m5-6-1.html">下一節：別人怎麼說你，搜尋的人信不信你？ →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 數位行銷 人才培訓</span></footer>
-<div hidden aria-hidden="true" class="legacy-stubs"><div class="back-bar"></div><div class="nav-footer"></div><div class="progress-strip"></div><div id="prog"></div></div>
-<script>
-(function(){
-  'use strict';
-  var main=document.getElementById('main');
-
-  // 簡報感版面：英雄區、章節區塊、路線圖、淡入、註腳
-  (function buildHero(){
-    var pos=main.querySelector('p[data-kind="位置"]');
-    var h1=main.querySelector('h1');
-    if(!pos||!h1)return;
-    var hero=document.createElement('div');hero.className='hero-zone';
-    var items=[pos,h1];
-    var sib=h1.nextElementSibling;
-    while(sib&&!(sib.tagName==='P'&&sib.dataset.kind==='眉標')){items.push(sib);sib=sib.nextElementSibling}
-    pos.parentNode.insertBefore(hero,pos);
-    items.forEach(function(el){if(el.tagName==='P'&&!el.dataset.kind&&el!==pos)el.classList.add('lead');hero.appendChild(el)});
-  })();
-  (function buildSections(){
-    var eyebrows=main.querySelectorAll('p[data-kind="眉標"]');
-    eyebrows.forEach(function(eb){
-      var block=document.createElement('div');block.className='section-block';
-      var items=[eb];var sib=eb.nextElementSibling;
-      while(sib){
-        if(sib.tagName==='P'&&sib.dataset.kind==='眉標')break;
-        if(sib.tagName==='SECTION'&&sib.dataset.kind==='讀完之後')break;
-        if(sib.tagName==='P'&&sib.dataset.kind==='註')break;
-        items.push(sib);sib=sib.nextElementSibling;
-      }
-      eb.parentNode.insertBefore(block,eb);
-      items.forEach(function(el,i){
-        if(i>1&&el.tagName==='P'&&!el.dataset.kind){var prev=items[i-1];if(prev&&prev.tagName==='H2')el.classList.add('section-lead')}
-        block.appendChild(el);
-      });
-    });
-  })();
-  (function upgradeTable(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    var last=blocks[blocks.length-1];
-    var t=last.querySelector('table');
-    if(t)t.classList.add('roadmap-table');
-  })();
-  (function animateSections(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('visible')});return}
-    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.05,rootMargin:'0px 0px -60px 0px'});
-    blocks.forEach(function(b){obs.observe(b)});
-  })();
-  (function buildFootnotes(){
-    var sec=main.querySelector('section[data-kind="讀完之後"]');
-    if(!sec)return;
-    var notes=[];var sib=sec.nextElementSibling;
-    while(sib&&sib.tagName==='P'&&sib.dataset.kind==='註'){notes.push(sib);sib=sib.nextElementSibling}
-    if(!notes.length)return;
-    var zone=document.createElement('div');zone.className='footnotes-zone';
-    notes[0].parentNode.insertBefore(zone,notes[0]);
-    notes.forEach(function(n){zone.appendChild(n)});
-  })();
-
-  // 導覽：依上線檔名查表。查不到（例如工作區預覽的中文檔名）就不顯示。
-  var NAV_ORDER=[
-    {file:'module3.html',label:'模組 3 市場洞察與策略定位'},
-    {file:'m3-1-1.html',label:'3-1 環境分析（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-2.html',label:'3-1 環境分析（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-3.html',label:'3-1 環境分析（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-1.html',label:'3-2 受眾研究（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-2.html',label:'3-2 受眾研究（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-3.html',label:'3-2 受眾研究（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-1.html',label:'3-3 消費者旅程（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-2.html',label:'3-3 消費者旅程（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-1.html',label:'3-4 品牌定位（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-2.html',label:'3-4 品牌定位（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-3.html',label:'3-4 品牌定位（三）模組作業',module:'module3.html',back:'返回模組 3'},
-    {file:'module4.html',label:'模組 4 社群行銷'},
-    {file:'m4-1-1.html',label:'4-1 注意力（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-2.html',label:'4-1 注意力（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-3.html',label:'4-1 注意力（三）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-1.html',label:'4-2 平台策略（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-2.html',label:'4-2 平台策略（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-1.html',label:'4-3 短影音腳本（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-2.html',label:'4-3 短影音腳本（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-1.html',label:'4-4 社群經營（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-2.html',label:'4-4 社群經營（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-1.html',label:'4-5 KOL／KOC（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-2.html',label:'4-5 KOL／KOC（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-homework.html',label:'模組 4 作業',module:'module4.html',back:'返回模組 4'},
-    {file:'module5.html',label:'模組 5 SEO'},
-    {file:'m5-1-1.html',label:'5-1 搜尋生態（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-1-2.html',label:'5-1 搜尋生態（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-1.html',label:'5-2 搜尋意圖（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-2.html',label:'5-2 搜尋意圖（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-1.html',label:'5-3 關鍵字研究（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-2.html',label:'5-3 關鍵字研究（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-1.html',label:'5-4 內容 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-2.html',label:'5-4 內容 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-1.html',label:'5-5 技術 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-2.html',label:'5-5 技術 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-1.html',label:'5-6 站外信任（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-2.html',label:'5-6 站外信任（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-homework.html',label:'模組 5 作業',module:'module5.html',back:'返回模組 5'},
-    {file:'module6.html',label:'模組 6 GA4 數據分析'},
-    {file:'m6-1-1.html',label:'6-1 GA4 怎麼組成（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-1-2.html',label:'6-1 GA4 怎麼組成（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-1.html',label:'6-2 流量從哪裡來（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-2.html',label:'6-2 流量從哪裡來（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-1.html',label:'6-3 誰來了、做了什麼（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-2.html',label:'6-3 誰來了、做了什麼（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-1.html',label:'6-4 探索報表（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-2.html',label:'6-4 探索報表（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-1.html',label:'6-5 從數據到決策（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-2.html',label:'6-5 從數據到決策（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-homework.html',label:'模組 6 作業',module:'module6.html',back:'返回模組 6'},
-    {file:'module7.html',label:'模組 7 GTM 數據追蹤工程'}
-  ];
-  function arrow(ch){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=ch;return s}
-  function buildNav(){
-    var name='';
-    try{name=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){return}
-    if(name&&!/\.html?$/.test(name))name+='.html';
-    var idx=-1;
-    for(var i=0;i<NAV_ORDER.length;i++){if(NAV_ORDER[i].file===name&&NAV_ORDER[i].module){idx=i;break}}
-    if(idx<0)return;
-    var cur=NAV_ORDER[idx],prev=NAV_ORDER[idx-1],next=NAV_ORDER[idx+1];
-    var bar=document.querySelector('.back-bar');
-    if(bar){
-      var b=document.createElement('a');b.href=cur.module;b.className='back-link';
-      b.appendChild(arrow('←'));b.appendChild(document.createTextNode(' '+cur.back));
-      bar.appendChild(b);bar.hidden=false;
-    }
-    var nav=document.querySelector('.nav-footer');
-    if(nav&&(prev||next)){
-      if(prev){
-        var a=document.createElement('a');a.href=prev.file;a.className='nav-btn nav-prev';
-        a.setAttribute('aria-label','上一單元：'+prev.label);a.setAttribute('data-nav-role','prev');
-        a.appendChild(arrow('←'));a.appendChild(document.createTextNode(' '+prev.label));nav.appendChild(a);
-      }
-      if(next){
-        var n=document.createElement('a');n.href=next.file;n.className='nav-btn primary nav-next';
-        n.setAttribute('aria-label','下一單元：'+next.label);n.setAttribute('data-nav-role','next');
-        n.appendChild(document.createTextNode(next.label+' '));n.appendChild(arrow('→'));nav.appendChild(n);
-      }
-      nav.hidden=false;
-    }
-  }
-  try{buildNav()}catch(e){}
-
-  // 閱讀進度
-  var strip=document.querySelector('.progress-strip'),prog=document.getElementById('prog');
-  function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    var pct=max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0;
-    prog.style.width=pct+'%';strip.setAttribute('aria-valuenow',String(Math.round(pct)));
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // 表格：包一層可橫向捲動的外層，窄螢幕只在表格內捲動（路線圖卡片除外）
-  main.querySelectorAll('table:not(.roadmap-table)').forEach(function(t){
-    if(t.parentNode.classList&&t.parentNode.classList.contains('table-scroll'))return;
-    var w=document.createElement('div');
-    w.className='table-scroll';w.setAttribute('role','region');w.setAttribute('tabindex','0');
-    w.setAttribute('aria-label','資料表，可水平捲動');
-    t.parentNode.insertBefore(w,t);w.appendChild(t);
-  });
-
-  // 長條：依 data-value 畫相對長度。數字只從定稿讀，模板不寫任何數字。
-  main.querySelectorAll('figure[data-kind="長條"]').forEach(function(fig){
-    var items=[].slice.call(fig.querySelectorAll('li[data-value]'));
-    var max=Math.max.apply(null,items.map(function(li){return +li.dataset.value||0}));
-    if(!(max>0))return;
-    items.forEach(function(li){var v=+li.dataset.value||0;li.style.setProperty('--w',Math.max(v/max*100,1.5)+'%')});
-  });
-
-  // 複製框：按鈕加在框的上方，複製框內原文（不動正文）
-  var LABEL='複製',DONE='已複製',FAIL='複製失敗';
-  function fallbackCopy(text){
-    var f=document.createElement('textarea');
-    f.value=text;f.setAttribute('readonly','');f.style.position='fixed';f.style.left='-9999px';f.style.top='0';
-    document.body.appendChild(f);f.select();f.setSelectionRange(0,f.value.length);
-    var ok=document.execCommand('copy');f.remove();
-    if(!ok)throw new Error('copy failed');
-  }
-  function copyText(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)});
-    }
-    return new Promise(function(resolve){fallbackCopy(text);resolve()});
-  }
-  function setState(btn,status,state){
-    clearTimeout(btn._t);
-    btn.textContent=state==='copied'?DONE:FAIL;
-    btn.classList.toggle('is-copied',state==='copied');
-    btn.classList.toggle('is-error',state==='error');
-    status.textContent=state==='copied'?'已複製到剪貼簿':'複製失敗，請手動選取文字';
-    btn._t=setTimeout(function(){btn.textContent=LABEL;btn.classList.remove('is-copied','is-error');status.textContent=''},1800);
-  }
-  main.querySelectorAll('pre[data-kind="複製"]').forEach(function(pre,i){
-    var bar=document.createElement('div');bar.className='copy-toolbar';
-    var btn=document.createElement('button');btn.type='button';btn.className='copy-button';btn.textContent=LABEL;
-    btn.setAttribute('aria-label','複製這段文字');
-    var status=document.createElement('span');status.className='copy-status';status.id='copy-status-'+i;
-    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    btn.setAttribute('aria-describedby',status.id);
-    btn.addEventListener('click',function(){
-      var text=pre.textContent.replace(/\r\n?/g,'\n').replace(/^\n+|\s+$/g,'');
-      if(!text){setState(btn,status,'error');return}
-      copyText(text).then(function(){setState(btn,status,'copied')},function(){setState(btn,status,'error')});
-    });
-    bar.appendChild(btn);bar.appendChild(status);
-    pre.parentNode.insertBefore(bar,pre);
-  });
-  // 單行複製字：點一下複製
-  main.querySelectorAll('code[data-kind="複製"]').forEach(function(c){
-    c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('title','點一下複製');
-    function go(){copyText(c.textContent).then(function(){c.setAttribute('title','已複製')},function(){c.setAttribute('title','複製失敗')})}
-    c.addEventListener('click',go);
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-  });
-})();
-</script>
 <script src="assets/course-shell/map.js"></script>
 <script>window.__COURSE_SHELL=Object.assign({"course": "digital-marketing-70h", "storeKey": "digital-marketing-70h_progress_v1", "prefKey": "digital-marketing-70h_prefs_v1", "page": {"type": "lesson", "key": "m5-5-2.html", "rel": "", "ch": 5, "les": 10, "label": "第五章 5-10：收進去了，搜尋的人用手機點進來，好用嗎？"}},{map:window.__COURSE_MAP});</script>
 <script src="assets/course-shell/course-shell.js" defer></script>

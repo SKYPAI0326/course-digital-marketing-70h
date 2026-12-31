@@ -573,7 +573,31 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第六章 · 6-5</span></header>
-<main data-正文="" id="main"><p>數位行銷人才培訓｜模組 6 GA4 數據分析與決策｜6-3 誰來了、做了什麼（一）</p><h1>來的是誰？點進來之後做了什麼？</h1><p>6-2 讀的是人從哪裡來。這一課，就往下看兩件事：來的是誰，點進來之後又做了什麼。</p><p>1-1-3 留過這樣一句話：「顧客在首頁停留多久，要看網站後台的數字，那是模組 6 才會教的。」這一篇，就會回答它。</p><p>6-3「誰來了、做了什麼」，分成兩篇。這一篇看來的是誰，以及他在一趟來訪裡做了什麼。至於下一篇，看的是他之後還會不會再來。</p><p><strong>讀完這一篇，你會學會三件事：說得出 GA4 看得到來的人哪些事、看不到哪些事；讀得出一頁被打開幾次、平均參與時間多久、有沒有捲到快底；把一個數字寫成撐得住的一句觀察，推論另外寫。</strong>你現在讀的是第一篇，有練習，大約 40 分鐘。</p><p>從你自己的經驗說起</p><h2>在架子前站了很久的你</h2><p>先來想一下：你上次在一家店的架子前，站了很久。也許是選物店的手沖壺架，也許是書店、藥妝店。</p><p>店員看了你一眼，心裡可能會想：「他很有興趣，等一下應該會買。」</p><p>可是，你自己知道，原因不一定是這樣。你可能是在等朋友。可能在回訊息，剛好就停在那裡。可能是看了價錢，拿不定主意。也可能，你一直找不到價錢標籤。</p><p>你看，同樣是「站了很久」，原因完全不一樣。店員看得到的，只有你站了多久。你幾歲、住在哪裡，他也看不到，除非你自己說出來。</p><p>網站上的數字，其實也是這樣。GA4 看得到一些事；也有很多事，它看不到。1-1-2 說過：看得到的事實，和自己的判斷要分開。這一篇，就把這件事用在數字上。</p><p>先讀懂報表</p><h2>來的是誰：先看有多少看不到</h2><p>模組 3，決定了要對誰說。來的人是不是那群人，GA4 可以回答一部分。在報表目錄的「User」底下，有兩組報表：「使用者屬性」看的是國家、語言、年齡，「科技」看的是裝置。</p><p>不過，很多人的資料，是空的。以 Google 的示範帳戶為例：2026 年 12 月 1 日打開時，過去 28 天，大約有 10 萬個活躍使用者。</p><p>在「使用者屬性」的「客層詳情」裡，十個人裡有八個，年齡寫的是「unknown」，意思是資訊不足。年齡，只有一部分登入 Google 帳號的人，GA4 才知道。</p><p>國家也有快四成，寫的是「(not set)」，意思是 GA4 沒收到這一項的值。</p><p>所以，讀使用者屬性時，先看「unknown」和「(not set)」占了多少。占得多，剩下那幾列，就只能說「看得到的人裡」怎樣，不能說「來的人」怎樣。至於看得到的那幾列，再拿去對照模組 3 選的對象。</p><p>裝置，就齊得多了。在「科技」的「技術詳情」裡，用手機來的，大約六成；用電腦的，大約四成。</p><h2>做了什麼：被打開幾次、停在畫面上多久、捲到哪裡</h2><p>知道了來的是誰，接著就看他做了什麼。在報表目錄「Life cycle」底下的「參與」裡，有一張「網頁和畫面」。它是一頁一列；這一篇，會用到四欄：</p><table>
+<main data-正文="" id="main">
+<p data-kind="位置">數位行銷人才培訓｜模組 6 GA4 數據分析與決策｜6-3 誰來了、做了什麼（一）</p>
+<h1>來的是誰？點進來之後做了什麼？</h1>
+<p>6-2 讀的是人從哪裡來。這一課，就往下看兩件事：來的是誰，點進來之後又做了什麼。</p>
+<p>1-1-3 留過這樣一句話：「顧客在首頁停留多久，要看網站後台的數字，那是模組 6 才會教的。」這一篇，就會回答它。</p>
+<p>6-3「誰來了、做了什麼」，分成兩篇。這一篇看來的是誰，以及他在一趟來訪裡做了什麼。至於下一篇，看的是他之後還會不會再來。</p>
+<p><strong>讀完這一篇，你會學會三件事：說得出 GA4 看得到來的人哪些事、看不到哪些事；讀得出一頁被打開幾次、平均參與時間多久、有沒有捲到快底；把一個數字寫成撐得住的一句觀察，推論另外寫。</strong>你現在讀的是第一篇，有練習，大約 40 分鐘。</p>
+<p data-kind="眉標">從你自己的經驗說起</p>
+<h2>在架子前站了很久的你</h2>
+<p>先來想一下：你上次在一家店的架子前，站了很久。也許是選物店的手沖壺架，也許是書店、藥妝店。</p>
+<p>店員看了你一眼，心裡可能會想：「他很有興趣，等一下應該會買。」</p>
+<p>可是，你自己知道，原因不一定是這樣。你可能是在等朋友。可能在回訊息，剛好就停在那裡。可能是看了價錢，拿不定主意。也可能，你一直找不到價錢標籤。</p>
+<p>你看，同樣是「站了很久」，原因完全不一樣。店員看得到的，只有你站了多久。你幾歲、住在哪裡，他也看不到，除非你自己說出來。</p>
+<p>網站上的數字，其實也是這樣。GA4 看得到一些事；也有很多事，它看不到。1-1-2 說過：看得到的事實，和自己的判斷要分開。這一篇，就把這件事用在數字上。</p>
+<p data-kind="眉標">先讀懂報表</p>
+<h2>來的是誰：先看有多少看不到</h2>
+<p>模組 3，決定了要對誰說。來的人是不是那群人，GA4 可以回答一部分。在報表目錄的「User」底下，有兩組報表：「使用者屬性」看的是國家、語言、年齡，「科技」看的是裝置。</p>
+<p>不過，很多人的資料，是空的。以 Google 的示範帳戶為例：2026 年 12 月 1 日打開時，過去 28 天，大約有 10 萬個活躍使用者。</p>
+<p>在「使用者屬性」的「客層詳情」裡，十個人裡有八個，年齡寫的是「unknown」，意思是資訊不足。年齡，只有一部分登入 Google 帳號的人，GA4 才知道。</p>
+<p>國家也有快四成，寫的是「(not set)」，意思是 GA4 沒收到這一項的值。</p>
+<p>所以，讀使用者屬性時，先看「unknown」和「(not set)」占了多少。占得多，剩下那幾列，就只能說「看得到的人裡」怎樣，不能說「來的人」怎樣。至於看得到的那幾列，再拿去對照模組 3 選的對象。</p>
+<p>裝置，就齊得多了。在「科技」的「技術詳情」裡，用手機來的，大約六成；用電腦的，大約四成。</p>
+<h2>做了什麼：被打開幾次、停在畫面上多久、捲到哪裡</h2>
+<p>知道了來的是誰，接著就看他做了什麼。在報表目錄「Life cycle」底下的「參與」裡，有一張「網頁和畫面」。它是一頁一列；這一篇，會用到四欄：</p>
+<table>
 <thead><tr><th>欄位</th><th>意思</th></tr></thead>
 <tbody>
 <tr><td>瀏覽</td><td>這一頁被打開幾次</td></tr>
@@ -581,7 +605,12 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>線上活躍使用者平均參與時間</td><td>每個人平均，這一頁停在畫面最前面多久</td></tr>
 <tr><td>事件計數</td><td>只算 scroll 這件事時：這一頁被捲到快底幾次</td></tr>
 </tbody>
-</table><p>參與時間，只算這一頁停在畫面最前面、你正在用它的時候。Google 的說明是：網頁是使用者瀏覽的焦點時，才算參與時間。你把分頁開著、切去別的分頁，那段時間就不算。</p><p>而且，它也只知道網頁在最前面，不知道你有沒有在讀。網頁開在最前面、人跑去倒水，它分不出來。</p><p>至於平均參與時間，是把所有人的參與時間加起來，除以活躍使用者。它是每個人的平均，不是每個人都待了這麼久。</p><p>而且，平均還會被少數人拉動。比方說，十個人裡，九個人各看 10 秒，一個人看了 10 分鐘，平均就變成 1 分 9 秒。只看平均，你分不出是大家都看了一分鐘，還是大部分人很快就走了。</p><figure data-kind="示意"><figure data-kind="示意"><svg aria-label="十個人的參與時間長條圖：九個人各 10 秒，長條很矮；一個人 10 分鐘，長條很高；一條虛線標出平均 1 分 9 秒，比九個人都高很多" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+</table>
+<p>參與時間，只算這一頁停在畫面最前面、你正在用它的時候。Google 的說明是：網頁是使用者瀏覽的焦點時，才算參與時間。你把分頁開著、切去別的分頁，那段時間就不算。</p>
+<p>而且，它也只知道網頁在最前面，不知道你有沒有在讀。網頁開在最前面、人跑去倒水，它分不出來。</p>
+<p>至於平均參與時間，是把所有人的參與時間加起來，除以活躍使用者。它是每個人的平均，不是每個人都待了這麼久。</p>
+<p>而且，平均還會被少數人拉動。比方說，十個人裡，九個人各看 10 秒，一個人看了 10 分鐘，平均就變成 1 分 9 秒。只看平均，你分不出是大家都看了一分鐘，還是大部分人很快就走了。</p>
+<figure data-kind="示意"><svg aria-label="十個人的參與時間長條圖：九個人各 10 秒，長條很矮；一個人 10 分鐘，長條很高；一條虛線標出平均 1 分 9 秒，比九個人都高很多" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 300" width="100%" xmlns="http://www.w3.org/2000/svg">
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" x="20" y="24">十個人，各自的參與時間</text>
 <line style="stroke:var(--text,#2b2a27);stroke-width:1.5" x1="50" x2="510" y1="250" y2="250"></line>
 <rect height="4" style="fill:var(--accent,#8a6a2f)" width="30" x="60" y="246"></rect>
@@ -607,14 +636,26 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <line style="stroke:var(--text,#2b2a27);stroke-width:1.5;stroke-dasharray:6 4" x1="50" x2="510" y1="227" y2="227"></line>
 <text font-size="12" font-weight="700" style="fill:var(--text,#2b2a27)" x="56" y="219">平均 1 分 9 秒：十個人裡，沒有一個人的參與時間是 1 分 9 秒</text>
 <text font-size="11" style="fill:var(--text,#2b2a27)" x="20" y="292">九個人各 10 秒，一個人 10 分鐘：（9 × 10 秒 ＋ 600 秒）÷ 10 ＝ 69 秒</text>
-</svg><figcaption>平均數會被少數人拉動。報表上只有平均那一條線，看不到底下是哪一種分布。這張是示意。</figcaption></figure></figure><p>捲動，要看事件。GA4 會自動記一件事，叫做 <code>scroll</code>：每打開一次網頁，第一次捲到大約九成深的地方，就記一次。</p><p>所以，一頁的 scroll 次數，就是這一頁被打開之後，捲到快底幾次。它說得出有沒有捲到下面，卻說不出捲下去之後有沒有讀。</p><p>想知道捲到一半的有多少，得另外設定；那是模組 7 的事。</p><p>示範帳戶的首頁，就是一個讀法的例子。同一天打開，數字是這樣：</p><p>首頁 /｜瀏覽 112,453｜活躍使用者 80,296｜平均參與時間 9 秒｜scroll 24,259<br/>每一百次打開捲到快底：24,259 ÷ 112,453 × 100，大約 22 次</p><p>首頁，什麼人都會經過；有人一進來，就點去別頁。這組數字撐得住的，是「首頁的平均參與時間是 9 秒，每一百次打開大約 22 次捲到快底」。撐不住的，是「首頁做得不好」：9 秒很短，也可能只是大家很快找到要去的那一頁。這種分法，下一段會講清楚。</p><p>撐起這一篇的觀念</p><h2>一個數字，撐得住哪一句話</h2><p>這一篇最重要的，就是這一段。同一個數字，可以寫成好幾種句子：有的撐得住，有的撐不住。以山徑的溪線 700 商品頁為例：它的平均參與時間是 1 分 12 秒，每一百次打開，有 43 次捲到快底。</p><table>
+</svg><figcaption>平均數會被少數人拉動。報表上只有平均那一條線，看不到底下是哪一種分布。這張是示意。</figcaption></figure>
+<p>捲動，要看事件。GA4 會自動記一件事，叫做 <code>scroll</code>：每打開一次網頁，第一次捲到大約九成深的地方，就記一次。</p>
+<p>所以，一頁的 scroll 次數，就是這一頁被打開之後，捲到快底幾次。它說得出有沒有捲到下面，卻說不出捲下去之後有沒有讀。</p>
+<p>想知道捲到一半的有多少，得另外設定；那是模組 7 的事。</p>
+<p>示範帳戶的首頁，就是一個讀法的例子。同一天打開，數字是這樣：</p>
+<p data-kind="範例">首頁 /｜瀏覽 112,453｜活躍使用者 80,296｜平均參與時間 9 秒｜scroll 24,259<br/>每一百次打開捲到快底：24,259 ÷ 112,453 × 100，大約 22 次</p>
+<p>首頁，什麼人都會經過；有人一進來，就點去別頁。這組數字撐得住的，是「首頁的平均參與時間是 9 秒，每一百次打開大約 22 次捲到快底」。撐不住的，是「首頁做得不好」：9 秒很短，也可能只是大家很快找到要去的那一頁。這種分法，下一段會講清楚。</p>
+<p data-kind="眉標">撐起這一篇的觀念</p>
+<h2>一個數字，撐得住哪一句話</h2>
+<p>這一篇最重要的，就是這一段。同一個數字，可以寫成好幾種句子：有的撐得住，有的撐不住。以山徑的溪線 700 商品頁為例：它的平均參與時間是 1 分 12 秒，每一百次打開，有 43 次捲到快底。</p>
+<table>
 <thead><tr><th>數字</th><th>撐得住的句子</th><th>撐不住的句子</th></tr></thead>
 <tbody>
 <tr><td>平均參與時間 1 分 12 秒</td><td>這一頁，每個人平均的參與時間是 1 分多鐘</td><td>大家看了 1 分多鐘；大家對它很有興趣；大家看懂了</td></tr>
 <tr><td>每一百次打開，43 次捲到快底</td><td>不到一半的瀏覽捲到快底</td><td>不到一半的人讀完了</td></tr>
 <tr><td>瀏覽比另一頁多</td><td>這一頁被打開的次數比較多</td><td>這一頁比較受歡迎；比較多人想買</td></tr>
 </tbody>
-</table><p>其實，撐不住的那一欄，不是不能想。要寫成推論，並在旁邊寫上要看什麼才能確認。比方說「大家對它有興趣」，就要看有沒有人從這一頁往下一步走；那是 6-4 漏斗要看的事。</p><figure data-kind="示意"><figure data-kind="示意"><svg aria-label="從數字到句子的三層：最上面是報表上的數字；中間是撐得住的觀察，只說數字本身和比較；最下面是推論，要標明推論並寫出要看什麼數字才能確認" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+</table>
+<p>其實，撐不住的那一欄，不是不能想。要寫成推論，並在旁邊寫上要看什麼才能確認。比方說「大家對它有興趣」，就要看有沒有人從這一頁往下一步走；那是 6-4 漏斗要看的事。</p>
+<figure data-kind="示意"><svg aria-label="從數字到句子的三層：最上面是報表上的數字；中間是撐得住的觀察，只說數字本身和比較；最下面是推論，要標明推論並寫出要看什麼數字才能確認" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 250" width="100%" xmlns="http://www.w3.org/2000/svg">
 <rect height="56" rx="10" style="fill:var(--card,#fff);stroke:var(--text,#2b2a27);stroke-width:1.5" width="500" x="20" y="14"></rect>
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" x="36" y="38">數字</text>
 <text font-size="12" style="fill:var(--text,#2b2a27)" x="36" y="58">平均參與時間 1 分 12 秒；每一百次打開，43 次捲到快底</text>
@@ -627,7 +668,13 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" x="36" y="190">推論：數字撐不住，標明「推論」</text>
 <text font-size="12" style="fill:var(--text,#2b2a27)" x="36" y="210">大家對它有興趣</text>
 <text font-size="12" style="fill:var(--accent,#8a6a2f)" x="36" y="228">要確認，得看：有沒有人從這一頁往下一步走（6-4）</text>
-</svg><figcaption>同一個數字，往下寫一層，就要多一份確認。觀察可以直接寫；推論要標明，並寫出要看什麼。這張是示意。</figcaption></figure></figure><p>來的是誰，也一樣要分開來寫。在示範帳戶的技術詳情裡，用手機來的人，在整個網站上的平均參與時間是 20 秒；用電腦的，則是 2 分 18 秒。撐得住的，是「用手機來的人，平均參與時間短很多」。</p><p>至於「手機版不好用」，就是推論了。也有可能，是手機上的人多半只是隨手點進來看看。要確認，就得看用手機的人有沒有走到下一步；到了 6-4，會教怎麼把漏斗依裝置切開來看。</p><p>回到山徑咖啡</p><h2>山徑的首頁，人停留多久？</h2><p>和前兩課一樣，這是山徑把比較表放上商品頁之前的 30 天。這一段，只看山徑的人做了什麼。網頁和畫面報表裡的幾列：</p><table>
+</svg><figcaption>同一個數字，往下寫一層，就要多一份確認。觀察可以直接寫；推論要標明，並寫出要看什麼。這張是示意。</figcaption></figure>
+<p>來的是誰，也一樣要分開來寫。在示範帳戶的技術詳情裡，用手機來的人，在整個網站上的平均參與時間是 20 秒；用電腦的，則是 2 分 18 秒。撐得住的，是「用手機來的人，平均參與時間短很多」。</p>
+<p>至於「手機版不好用」，就是推論了。也有可能，是手機上的人多半只是隨手點進來看看。要確認，就得看用手機的人有沒有走到下一步；到了 6-4，會教怎麼把漏斗依裝置切開來看。</p>
+<p data-kind="眉標">回到山徑咖啡</p>
+<h2>山徑的首頁，人停留多久？</h2>
+<p>和前兩課一樣，這是山徑把比較表放上商品頁之前的 30 天。這一段，只看山徑的人做了什麼。網頁和畫面報表裡的幾列：</p>
+<table>
 <thead><tr><th>網頁</th><th>瀏覽</th><th>活躍使用者</th><th>平均參與時間</th><th>scroll 次數</th><th>每一百次打開，捲到快底</th></tr></thead>
 <tbody>
 <tr><td>首頁</td><td>1,760</td><td>1,080</td><td>42 秒</td><td>510</td><td>29</td></tr>
@@ -636,14 +683,37 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>稜峰 600 商品頁</td><td>630</td><td>430</td><td>56 秒</td><td>250</td><td>40</td></tr>
 <tr><td>門市體驗頁</td><td>460</td><td>320</td><td>1 分 25 秒</td><td>230</td><td>50</td></tr>
 </tbody>
-</table><p>先來回答 1-1-3 那一題。山徑的首頁，每個人平均的參與時間是 42 秒。這是平均：有人可能幾秒就點去商品頁，也有人可能停了很久。撐得住的，是「首頁平均 42 秒」；撐不住的，是「大家在首頁都待了 42 秒」。</p><p>再來看三款商品頁。照數字，可以寫出這樣一句觀察：</p><p>比較表上線前的 30 天，溪線 700 商品頁的平均參與時間是 1 分 12 秒，三款最長；杉影 600 被打開最多次，平均參與時間是 38 秒，三款最短。</p><p>這一句，每個字都對得上表上的數字，撐得住。</p><p>接著，才寫推論。5-4-2 說過：三款商品頁裡，只有溪線 700 有出水影片。所以，推論是：溪線 700 的時間比較長，可能是有人在看出水影片。</p><p>這一句要標成推論，是因為報表上看不到有沒有人按下播放。要確認，就得記下影片有沒有被播放；山徑現在沒有記這件事。</p><p>至於杉影的 38 秒，現在的數字分不出原因。可能是大家很快就找到了要的資訊，也可能是看了，覺得不適合就走了。分不出來，就照實寫「還分不出來」，不要替它補一個理由。</p><p>捲動，也是一樣。門市體驗頁每一百次打開，有 50 次捲到快底，是表上最高的；首頁則只有 29 次。這撐得住「門市體驗頁比較常被捲到快底」，卻撐不住「大家都把門市體驗頁讀完了」。</p><p>這些觀察，有一個共同的用處：等比較表放上商品頁之後，再拿同一張表來比。三款的時間、捲動有沒有變，是改版後要看的數字之一；至於要看哪幾個、怎樣算有效，模組 6 最後會決定。</p><p>換你們組</p><h2>在示範帳戶上，寫一句頁面觀察</h2><p>這一段，在示範帳戶上做；讀的是 Google 商品網路商店真的網頁數字。欄位，就照前面那張表。打開之前，先知道這四件事。</p><p>第一件，「參與」底下還有一份「到達網頁」報表，它也有平均參與時間；可是它算的是每一趟平均，數字會不一樣。這一篇，只用網頁和畫面。</p><p>第二件，報表上方有時會出現一張標著 BETA 的卡片，那是 Google 的 AI 寫的觀察，有時候還是簡體中文。把它當成線索，不要當成結論。</p><p>第三件，這張報表的一列，就是一個網址路徑。第一列的 <code>/</code> 是首頁；6-1-2 在「熱門網頁/畫面」看到的 Home，就是它。前面已經讀過了，挑頁的時候，就避開它。</p><p>第四件，把事件計數改成只算 scroll 之後，欄名還是「事件計數」，標題下面那一行，則會變成 scroll。</p><p>筆記，就照下面的格式寫：</p><pre data-kind="複製">示範帳戶的頁面觀察
+</table>
+<p>先來回答 1-1-3 那一題。山徑的首頁，每個人平均的參與時間是 42 秒。這是平均：有人可能幾秒就點去商品頁，也有人可能停了很久。撐得住的，是「首頁平均 42 秒」；撐不住的，是「大家在首頁都待了 42 秒」。</p>
+<p>再來看三款商品頁。照數字，可以寫出這樣一句觀察：</p>
+<p data-kind="範例">比較表上線前的 30 天，溪線 700 商品頁的平均參與時間是 1 分 12 秒，三款最長；杉影 600 被打開最多次，平均參與時間是 38 秒，三款最短。</p>
+<p>這一句，每個字都對得上表上的數字，撐得住。</p>
+<p>接著，才寫推論。5-4-2 說過：三款商品頁裡，只有溪線 700 有出水影片。所以，推論是：溪線 700 的時間比較長，可能是有人在看出水影片。</p>
+<p>這一句要標成推論，是因為報表上看不到有沒有人按下播放。要確認，就得記下影片有沒有被播放；山徑現在沒有記這件事。</p>
+<p>至於杉影的 38 秒，現在的數字分不出原因。可能是大家很快就找到了要的資訊，也可能是看了，覺得不適合就走了。分不出來，就照實寫「還分不出來」，不要替它補一個理由。</p>
+<p>捲動，也是一樣。門市體驗頁每一百次打開，有 50 次捲到快底，是表上最高的；首頁則只有 29 次。這撐得住「門市體驗頁比較常被捲到快底」，卻撐不住「大家都把門市體驗頁讀完了」。</p>
+<p>這些觀察，有一個共同的用處：等比較表放上商品頁之後，再拿同一張表來比。三款的時間、捲動有沒有變，是改版後要看的數字之一；至於要看哪幾個、怎樣算有效，模組 6 最後會決定。</p>
+<p data-kind="眉標">換你們組</p>
+<h2>在示範帳戶上，寫一句頁面觀察</h2>
+<p>這一段，在示範帳戶上做；讀的是 Google 商品網路商店真的網頁數字。欄位，就照前面那張表。打開之前，先知道這四件事。</p>
+<p>第一件，「參與」底下還有一份「到達網頁」報表，它也有平均參與時間；可是它算的是每一趟平均，數字會不一樣。這一篇，只用網頁和畫面。</p>
+<p>第二件，報表上方有時會出現一張標著 BETA 的卡片，那是 Google 的 AI 寫的觀察，有時候還是簡體中文。把它當成線索，不要當成結論。</p>
+<p>第三件，這張報表的一列，就是一個網址路徑。第一列的 <code>/</code> 是首頁；6-1-2 在「熱門網頁/畫面」看到的 Home，就是它。前面已經讀過了，挑頁的時候，就避開它。</p>
+<p>第四件，把事件計數改成只算 scroll 之後，欄名還是「事件計數」，標題下面那一行，則會變成 scroll。</p>
+<p>筆記，就照下面的格式寫：</p>
+<pre data-kind="複製">示範帳戶的頁面觀察
 日期範圍：［……］
 哪一頁：［……］
 瀏覽［……］｜活躍使用者［……］｜平均參與時間［……］｜scroll［……］｜每一百次打開捲到快底［……］
 
 觀察：［期間］，［哪一頁］［數字一］、［數字二］，［撐得住的那一句］。
 推論：［你猜為什麼］。
-要確認，得看：［什麼數字或事件］。</pre><p>先來看山徑的溪線 700，照格式寫好的樣子：</p><p>日期範圍：比較表上線前的 30 天<br/>哪一頁：溪線 700 商品頁<br/>瀏覽 790｜活躍使用者 560｜平均參與時間 1 分 12 秒｜scroll 340｜每一百次打開捲到快底 43<br/>觀察：比較表上線前的 30 天，溪線 700 商品頁的平均參與時間是 1 分 12 秒，每一百次打開有 43 次捲到快底：每個人平均參與時間 1 分多鐘，不到一半的瀏覽捲到快底。<br/>推論：可能是有人在看出水影片。<br/>要確認，得看：影片有沒有被按下播放；山徑現在沒有記這件事。</p><p>觀察那一句，是這樣組起來的：先寫期間和哪一頁，再抄兩個數字，最後用白話說出這兩個數字撐得住什麼。數字裡沒有的字，不放進去。</p><p>組裡由一個人打開，其他人一起看。照下面的順序來做，一步一個動作：</p><ol>
+要確認，得看：［什麼數字或事件］。</pre>
+<p>先來看山徑的溪線 700，照格式寫好的樣子：</p>
+<p data-kind="範例">日期範圍：比較表上線前的 30 天<br/>哪一頁：溪線 700 商品頁<br/>瀏覽 790｜活躍使用者 560｜平均參與時間 1 分 12 秒｜scroll 340｜每一百次打開捲到快底 43<br/>觀察：比較表上線前的 30 天，溪線 700 商品頁的平均參與時間是 1 分 12 秒，每一百次打開有 43 次捲到快底：每個人平均參與時間 1 分多鐘，不到一半的瀏覽捲到快底。<br/>推論：可能是有人在看出水影片。<br/>要確認，得看：影片有沒有被按下播放；山徑現在沒有記這件事。</p>
+<p>觀察那一句，是這樣組起來的：先寫期間和哪一頁，再抄兩個數字，最後用白話說出這兩個數字撐得住什麼。數字裡沒有的字，不放進去。</p>
+<p>組裡由一個人打開，其他人一起看。照下面的順序來做，一步一個動作：</p>
+<ol>
 <li>把上面的格式複製到你們組共用的文件。</li>
 <li>打開示範帳戶的 GA4 - Google Merch Shop。</li>
 <li>點左邊的「報表」。</li>
@@ -661,7 +731,12 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <li>寫一句推論：你猜為什麼會這樣，句子開頭寫「推論：」。</li>
 <li>在推論後面寫：要看什麼數字才能確認。</li>
 <li>把觀察那一句再讀一次；如果裡面有「喜歡」「有興趣」「看懂」「受歡迎」這類看不到的字，就移到推論去。</li>
-</ol><p>這一句，是這一課要交的兩句觀察的第一句；第二句，是留存的觀察，下一篇接著寫。</p><p>寫完之後，讓 AI 陪練</p><h2>請 AI 當急著下結論的同事</h2><p>先自己寫完，再交給 AI。這一次，請 AI 扮成一位看到數字就急著下結論的同事。它會把你們的觀察說得更滿。你們要說得出，數字撐得住到哪裡。它不替你們讀表。</p><pre data-kind="複製">我們在練習讀 GA4 的網頁和畫面報表，把數字寫成觀察，並和推論分開。下面是我們從 Google 商品網路商店示範帳戶抄下的一頁數字、觀察和推論。請你扮成一位看到數字就急著下結論的同事，不要替我們讀表，也不要給我們答案。
+</ol>
+<p>這一句，是這一課要交的兩句觀察的第一句；第二句，是留存的觀察，下一篇接著寫。</p>
+<p data-kind="眉標">寫完之後，讓 AI 陪練</p>
+<h2>請 AI 當急著下結論的同事</h2>
+<p>先自己寫完，再交給 AI。這一次，請 AI 扮成一位看到數字就急著下結論的同事。它會把你們的觀察說得更滿。你們要說得出，數字撐得住到哪裡。它不替你們讀表。</p>
+<pre data-kind="複製">我們在練習讀 GA4 的網頁和畫面報表，把數字寫成觀察，並和推論分開。下面是我們從 Google 商品網路商店示範帳戶抄下的一頁數字、觀察和推論。請你扮成一位看到數字就急著下結論的同事，不要替我們讀表，也不要給我們答案。
 
 請照順序做：
 1. 把我們的觀察，改寫成一句說得更滿的結論（例如加上「大家很喜歡」「效果很好」），問我們：這樣說可以嗎？
@@ -670,230 +745,18 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 
 最後，照我們寫的內容，指出我們的推論裡，最需要先確認的那一件；沒有推論就說沒有。我們沒寫到的，請說「這一點你們沒寫」。
 
-【我們的頁面觀察】（貼上）</pre><p>拿到回覆之後，小組一起看一件事：同事改寫的那一句結論，你們說不說得出，它哪裡超過了數字？說得出來，就代表你們分得清楚觀察和推論。要不要改句子，由你們決定。</p><p><strong>讀完之後，用自己的話試著回答：</strong></p><p>第一，GA4 看得到來的人哪些事？年齡為什麼很多人是 unknown？第二，報表上「unknown」或「(not set)」占很多時，剩下那幾列要怎麼說？第三，參與時間什麼時候算、什麼時候不算？平均參與時間為什麼可能騙人？第四，scroll 記的是什麼？每一百次打開有 43 次捲到快底，能不能說不到一半的人讀完了？第五，山徑溪線 700 的時間比較長，哪一句是觀察、哪一句是推論？要怎麼確認？</p><p>答不出來的那一題，回到對應的段落再讀一次就好。下一篇是 6-3 的第二篇：他之後還會再來嗎？</p><p>山徑咖啡，以及文中山徑的網頁瀏覽、使用者、參與時間與捲動數字，都是課程模擬資料，不是真實品牌的成效。選物店的經驗是舉例。Google Analytics 說明中心的說明、Google 商品網路商店示範帳戶是真實資料；示範帳戶的數字是 2026 年 12 月 1 日打開時、過去 28 天（11 月 3 日至 30 日）的報表，你打開時會不一樣。英文的中文是講義的翻譯。</p><p>參考來源：Google Analytics 說明中心〈[GA4] 使用者參與度〉〈Analytics 維度和指標〉〈加強型評估事件〉〈[GA4]「網頁和畫面」報表〉〈[GA4] 到達網頁報表〉〈客層詳情報表〉〈「技術詳情」報表〉〈報表中 (not set) 值代表的意義〉；Google Analytics 示範帳戶「GA4 - Google Merch Shop」（2026-12-01 讀取）。</p></main>
+【我們的頁面觀察】（貼上）</pre>
+<p>拿到回覆之後，小組一起看一件事：同事改寫的那一句結論，你們說不說得出，它哪裡超過了數字？說得出來，就代表你們分得清楚觀察和推論。要不要改句子，由你們決定。</p>
+<section data-kind="讀完之後">
+<p><strong>讀完之後，用自己的話試著回答：</strong></p>
+<p>第一，GA4 看得到來的人哪些事？年齡為什麼很多人是 unknown？第二，報表上「unknown」或「(not set)」占很多時，剩下那幾列要怎麼說？第三，參與時間什麼時候算、什麼時候不算？平均參與時間為什麼可能騙人？第四，scroll 記的是什麼？每一百次打開有 43 次捲到快底，能不能說不到一半的人讀完了？第五，山徑溪線 700 的時間比較長，哪一句是觀察、哪一句是推論？要怎麼確認？</p>
+<p>答不出來的那一題，回到對應的段落再讀一次就好。下一篇是 6-3 的第二篇：他之後還會再來嗎？</p>
+</section>
+<p data-kind="註">山徑咖啡，以及文中山徑的網頁瀏覽、使用者、參與時間與捲動數字，都是課程模擬資料，不是真實品牌的成效。選物店的經驗是舉例。Google Analytics 說明中心的說明、Google 商品網路商店示範帳戶是真實資料；示範帳戶的數字是 2026 年 12 月 1 日打開時、過去 28 天（11 月 3 日至 30 日）的報表，你打開時會不一樣。英文的中文是講義的翻譯。</p>
+<p data-kind="註">參考來源：Google Analytics 說明中心〈[GA4] 使用者參與度〉〈Analytics 維度和指標〉〈加強型評估事件〉〈[GA4]「網頁和畫面」報表〉〈[GA4] 到達網頁報表〉〈客層詳情報表〉〈「技術詳情」報表〉〈報表中 (not set) 值代表的意義〉；Google Analytics 示範帳戶「GA4 - Google Merch Shop」（2026-12-01 讀取）。</p>
+</main>
 <nav class="nav" aria-label="上一節與下一節"><a href="m6-2-2.html">← 上一節：自己放出去的連結，怎麼讓 GA4 認得它從哪裡來？</a><a class="primary" href="m6-3-2.html">下一節：他來過一次之後，還會再來嗎？ →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 數位行銷 人才培訓</span></footer>
-<div hidden aria-hidden="true" class="legacy-stubs"><div class="back-bar"></div><div class="nav-footer"></div><div class="progress-strip"></div><div id="prog"></div></div>
-<script>
-(function(){
-  'use strict';
-  var main=document.getElementById('main');
-
-  // 簡報感版面：英雄區、章節區塊、路線圖、淡入、註腳
-  (function buildHero(){
-    var pos=main.querySelector('p[data-kind="位置"]');
-    var h1=main.querySelector('h1');
-    if(!pos||!h1)return;
-    var hero=document.createElement('div');hero.className='hero-zone';
-    var items=[pos,h1];
-    var sib=h1.nextElementSibling;
-    while(sib&&!(sib.tagName==='P'&&sib.dataset.kind==='眉標')){items.push(sib);sib=sib.nextElementSibling}
-    pos.parentNode.insertBefore(hero,pos);
-    items.forEach(function(el){if(el.tagName==='P'&&!el.dataset.kind&&el!==pos)el.classList.add('lead');hero.appendChild(el)});
-  })();
-  (function buildSections(){
-    var eyebrows=main.querySelectorAll('p[data-kind="眉標"]');
-    eyebrows.forEach(function(eb){
-      var block=document.createElement('div');block.className='section-block';
-      var items=[eb];var sib=eb.nextElementSibling;
-      while(sib){
-        if(sib.tagName==='P'&&sib.dataset.kind==='眉標')break;
-        if(sib.tagName==='SECTION'&&sib.dataset.kind==='讀完之後')break;
-        if(sib.tagName==='P'&&sib.dataset.kind==='註')break;
-        items.push(sib);sib=sib.nextElementSibling;
-      }
-      eb.parentNode.insertBefore(block,eb);
-      items.forEach(function(el,i){
-        if(i>1&&el.tagName==='P'&&!el.dataset.kind){var prev=items[i-1];if(prev&&prev.tagName==='H2')el.classList.add('section-lead')}
-        block.appendChild(el);
-      });
-    });
-  })();
-  (function upgradeTable(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    var last=blocks[blocks.length-1];
-    var t=last.querySelector('table');
-    if(t)t.classList.add('roadmap-table');
-  })();
-  (function animateSections(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('visible')});return}
-    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.05,rootMargin:'0px 0px -60px 0px'});
-    blocks.forEach(function(b){obs.observe(b)});
-  })();
-  (function buildFootnotes(){
-    var sec=main.querySelector('section[data-kind="讀完之後"]');
-    if(!sec)return;
-    var notes=[];var sib=sec.nextElementSibling;
-    while(sib&&sib.tagName==='P'&&sib.dataset.kind==='註'){notes.push(sib);sib=sib.nextElementSibling}
-    if(!notes.length)return;
-    var zone=document.createElement('div');zone.className='footnotes-zone';
-    notes[0].parentNode.insertBefore(zone,notes[0]);
-    notes.forEach(function(n){zone.appendChild(n)});
-  })();
-
-  // 導覽：依上線檔名查表。查不到（例如工作區預覽的中文檔名）就不顯示。
-  var NAV_ORDER=[
-    {file:'module3.html',label:'模組 3 市場洞察與策略定位'},
-    {file:'m3-1-1.html',label:'3-1 環境分析（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-2.html',label:'3-1 環境分析（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-3.html',label:'3-1 環境分析（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-1.html',label:'3-2 受眾研究（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-2.html',label:'3-2 受眾研究（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-3.html',label:'3-2 受眾研究（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-1.html',label:'3-3 消費者旅程（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-2.html',label:'3-3 消費者旅程（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-1.html',label:'3-4 品牌定位（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-2.html',label:'3-4 品牌定位（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-3.html',label:'3-4 品牌定位（三）模組作業',module:'module3.html',back:'返回模組 3'},
-    {file:'module4.html',label:'模組 4 社群行銷'},
-    {file:'m4-1-1.html',label:'4-1 注意力（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-2.html',label:'4-1 注意力（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-3.html',label:'4-1 注意力（三）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-1.html',label:'4-2 平台策略（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-2.html',label:'4-2 平台策略（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-1.html',label:'4-3 短影音腳本（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-2.html',label:'4-3 短影音腳本（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-1.html',label:'4-4 社群經營（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-2.html',label:'4-4 社群經營（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-1.html',label:'4-5 KOL／KOC（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-2.html',label:'4-5 KOL／KOC（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-homework.html',label:'模組 4 作業',module:'module4.html',back:'返回模組 4'},
-    {file:'module5.html',label:'模組 5 SEO'},
-    {file:'m5-1-1.html',label:'5-1 搜尋生態（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-1-2.html',label:'5-1 搜尋生態（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-1.html',label:'5-2 搜尋意圖（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-2.html',label:'5-2 搜尋意圖（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-1.html',label:'5-3 關鍵字研究（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-2.html',label:'5-3 關鍵字研究（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-1.html',label:'5-4 內容 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-2.html',label:'5-4 內容 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-1.html',label:'5-5 技術 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-2.html',label:'5-5 技術 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-1.html',label:'5-6 站外信任（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-2.html',label:'5-6 站外信任（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-homework.html',label:'模組 5 作業',module:'module5.html',back:'返回模組 5'},
-    {file:'module6.html',label:'模組 6 GA4 數據分析'},
-    {file:'m6-1-1.html',label:'6-1 GA4 怎麼組成（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-1-2.html',label:'6-1 GA4 怎麼組成（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-1.html',label:'6-2 流量從哪裡來（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-2.html',label:'6-2 流量從哪裡來（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-1.html',label:'6-3 誰來了、做了什麼（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-2.html',label:'6-3 誰來了、做了什麼（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-1.html',label:'6-4 探索報表（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-2.html',label:'6-4 探索報表（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-1.html',label:'6-5 從數據到決策（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-2.html',label:'6-5 從數據到決策（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-homework.html',label:'模組 6 作業',module:'module6.html',back:'返回模組 6'},
-    {file:'module7.html',label:'模組 7 GTM 數據追蹤工程'}
-  ];
-  function arrow(ch){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=ch;return s}
-  function buildNav(){
-    var name='';
-    try{name=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){return}
-    if(name&&!/\.html?$/.test(name))name+='.html';
-    var idx=-1;
-    for(var i=0;i<NAV_ORDER.length;i++){if(NAV_ORDER[i].file===name&&NAV_ORDER[i].module){idx=i;break}}
-    if(idx<0)return;
-    var cur=NAV_ORDER[idx],prev=NAV_ORDER[idx-1],next=NAV_ORDER[idx+1];
-    var bar=document.querySelector('.back-bar');
-    if(bar){
-      var b=document.createElement('a');b.href=cur.module;b.className='back-link';
-      b.appendChild(arrow('←'));b.appendChild(document.createTextNode(' '+cur.back));
-      bar.appendChild(b);bar.hidden=false;
-    }
-    var nav=document.querySelector('.nav-footer');
-    if(nav&&(prev||next)){
-      if(prev){
-        var a=document.createElement('a');a.href=prev.file;a.className='nav-btn nav-prev';
-        a.setAttribute('aria-label','上一單元：'+prev.label);a.setAttribute('data-nav-role','prev');
-        a.appendChild(arrow('←'));a.appendChild(document.createTextNode(' '+prev.label));nav.appendChild(a);
-      }
-      if(next){
-        var n=document.createElement('a');n.href=next.file;n.className='nav-btn primary nav-next';
-        n.setAttribute('aria-label','下一單元：'+next.label);n.setAttribute('data-nav-role','next');
-        n.appendChild(document.createTextNode(next.label+' '));n.appendChild(arrow('→'));nav.appendChild(n);
-      }
-      nav.hidden=false;
-    }
-  }
-  try{buildNav()}catch(e){}
-
-  // 閱讀進度
-  var strip=document.querySelector('.progress-strip'),prog=document.getElementById('prog');
-  function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    var pct=max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0;
-    prog.style.width=pct+'%';strip.setAttribute('aria-valuenow',String(Math.round(pct)));
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // 表格：包一層可橫向捲動的外層，窄螢幕只在表格內捲動（路線圖卡片除外）
-  main.querySelectorAll('table:not(.roadmap-table)').forEach(function(t){
-    if(t.parentNode.classList&&t.parentNode.classList.contains('table-scroll'))return;
-    var w=document.createElement('div');
-    w.className='table-scroll';w.setAttribute('role','region');w.setAttribute('tabindex','0');
-    w.setAttribute('aria-label','資料表，可水平捲動');
-    t.parentNode.insertBefore(w,t);w.appendChild(t);
-  });
-
-  // 長條：依 data-value 畫相對長度。數字只從定稿讀，模板不寫任何數字。
-  main.querySelectorAll('figure[data-kind="長條"]').forEach(function(fig){
-    var items=[].slice.call(fig.querySelectorAll('li[data-value]'));
-    var max=Math.max.apply(null,items.map(function(li){return +li.dataset.value||0}));
-    if(!(max>0))return;
-    items.forEach(function(li){var v=+li.dataset.value||0;li.style.setProperty('--w',Math.max(v/max*100,1.5)+'%')});
-  });
-
-  // 複製框：按鈕加在框的上方，複製框內原文（不動正文）
-  var LABEL='複製',DONE='已複製',FAIL='複製失敗';
-  function fallbackCopy(text){
-    var f=document.createElement('textarea');
-    f.value=text;f.setAttribute('readonly','');f.style.position='fixed';f.style.left='-9999px';f.style.top='0';
-    document.body.appendChild(f);f.select();f.setSelectionRange(0,f.value.length);
-    var ok=document.execCommand('copy');f.remove();
-    if(!ok)throw new Error('copy failed');
-  }
-  function copyText(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)});
-    }
-    return new Promise(function(resolve){fallbackCopy(text);resolve()});
-  }
-  function setState(btn,status,state){
-    clearTimeout(btn._t);
-    btn.textContent=state==='copied'?DONE:FAIL;
-    btn.classList.toggle('is-copied',state==='copied');
-    btn.classList.toggle('is-error',state==='error');
-    status.textContent=state==='copied'?'已複製到剪貼簿':'複製失敗，請手動選取文字';
-    btn._t=setTimeout(function(){btn.textContent=LABEL;btn.classList.remove('is-copied','is-error');status.textContent=''},1800);
-  }
-  main.querySelectorAll('pre[data-kind="複製"]').forEach(function(pre,i){
-    var bar=document.createElement('div');bar.className='copy-toolbar';
-    var btn=document.createElement('button');btn.type='button';btn.className='copy-button';btn.textContent=LABEL;
-    btn.setAttribute('aria-label','複製這段文字');
-    var status=document.createElement('span');status.className='copy-status';status.id='copy-status-'+i;
-    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    btn.setAttribute('aria-describedby',status.id);
-    btn.addEventListener('click',function(){
-      var text=pre.textContent.replace(/\r\n?/g,'\n').replace(/^\n+|\s+$/g,'');
-      if(!text){setState(btn,status,'error');return}
-      copyText(text).then(function(){setState(btn,status,'copied')},function(){setState(btn,status,'error')});
-    });
-    bar.appendChild(btn);bar.appendChild(status);
-    pre.parentNode.insertBefore(bar,pre);
-  });
-  // 單行複製字：點一下複製
-  main.querySelectorAll('code[data-kind="複製"]').forEach(function(c){
-    c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('title','點一下複製');
-    function go(){copyText(c.textContent).then(function(){c.setAttribute('title','已複製')},function(){c.setAttribute('title','複製失敗')})}
-    c.addEventListener('click',go);
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-  });
-})();
-</script>
 <script src="assets/course-shell/map.js"></script>
 <script>window.__COURSE_SHELL=Object.assign({"course": "digital-marketing-70h", "storeKey": "digital-marketing-70h_progress_v1", "prefKey": "digital-marketing-70h_prefs_v1", "page": {"type": "lesson", "key": "m6-3-1.html", "rel": "", "ch": 6, "les": 5, "label": "第六章 6-5：來的是誰？點進來之後做了什麼？"}},{map:window.__COURSE_MAP});</script>
 <script src="assets/course-shell/course-shell.js" defer></script>

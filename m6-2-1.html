@@ -573,7 +573,24 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第六章 · 6-3</span></header>
-<main data-正文="" id="main"><p>數位行銷人才培訓｜模組 6 GA4 數據分析與決策｜6-2 流量從哪裡來（一）</p><h1>從哪裡來的人，走得最多？</h1><p>6-1 已經看懂了 GA4 記的是什麼：一件一件的事件，可以數次數、數來訪、數人；而代表下一步的那幾件，要自己標成重要事件。模組 5 作業的最後，留了兩個問題；6-1 回答了前一半：「他真的走到了嗎」要怎麼數。這一課，要回答的是後一半：從哪裡來的人，走得最多？</p><p>模組 4 讓人在社群上停下來；模組 5，則讓人搜尋時找得到。兩條路，最後都帶到同一個下一步；可是，哪一條帶來的人比較多、走到下一步的又是哪一條，就要看網站記下的「他從哪裡來」。4-2-2 的 30 天測試，看的是 Instagram、Threads 自己的數字；至於網站那一邊怎麼看出人是從哪裡來的，就是這一課。</p><p>6-2 流量從哪裡來，分成兩篇：這一篇讀別人點進來時帶著的「從哪裡來」，以及 GA4 怎麼把它們分類；下一篇，再替你們自己帶出去的連結貼上標籤。<strong>讀完這一篇，你會學會：看到 GA4 的流量開發報表，說得出每一列代表人是怎麼來的，讀出哪一個管道帶來的人走到了下一步，也知道「直接」和「未指派」為什麼常常不是字面上的意思。</strong>現在讀的是第一篇，有練習，大約 35 分鐘。</p><p>從你自己的經驗說起</p><h2>你是怎麼知道這家店的？</h2><p>先來想一下：你最近一次去一家新開的餐廳。朋友問你：「你怎麼知道這家的？」你說：「IG 上看到的。」</p><p>可是，仔細想想，事情其實是這樣發生的：週一你在 Instagram 滑到這家餐廳的照片，覺得不錯，滑過去了，沒有點。週三同事在 LINE 群組丟了一個連結，說「這家好像不錯」，你點進去，看了菜單。週六你要訂位了，就自己在 Google 打了餐廳的名字，點進官網，訂了位。</p><p>「IG 上看到的」這句話沒有說錯：那是你第一次注意到它。可是，換到餐廳的網站那一邊來看，事情就完全不一樣了：週一那一次，你根本沒有點進網站，網站不知道；週三你從 LINE 點進來，網站可能只知道有人來了，卻不知道是從 LINE 來的；週六你從 Google 搜尋點進來，網站清楚知道。而最後訂位的那一趟，記在 Google 搜尋上。</p><p>所以，「客人從哪裡來」不是一個問題，而是至少兩個：網站到底看得到哪幾段？最後決定的那一趟，又是從哪裡來的？</p><p>撐起這一篇的觀念</p><h2>每一趟來訪，都帶著一張「從哪裡來」的小紙條</h2><p>有人點進網站的時候，瀏覽器通常會順便告訴網站：他是從哪一頁點過來的，這就叫做參照網址。GA4 拿這個，再加上連結本身帶著的標籤，替每一趟來訪寫下兩個值。標籤，是網站自己加在連結網址後面的一小段說明，寫著「這個連結放在哪裡、是哪一次活動」，下一篇會教怎麼加；大部分的連結，其實沒有它。</p><p>這兩個值，Google 的說明是這樣定義的：<strong>來源</strong>是流量從哪裡來，例如 Google、Bing，或某一個網站；<strong>媒介</strong>是他用什麼方式來，例如自然搜尋、付費點擊、電子郵件。報表上，常把這兩個寫在一起，叫做「來源/媒介」；例如 <code>google / organic</code>，意思就是從 Google 的自然搜尋結果點進來。</p><p>來源和媒介的組合太多了，所以，GA4 照一套固定的規則，把它們歸成二十個左右的大類，叫做「預設管道群組」。最常見的幾個，繁體中文介面上的管道名稱，顯示的是英文；Google 的中文說明，則另有中文名稱：</p><table>
+<main data-正文="" id="main">
+<p data-kind="位置">數位行銷人才培訓｜模組 6 GA4 數據分析與決策｜6-2 流量從哪裡來（一）</p>
+<h1>從哪裡來的人，走得最多？</h1>
+<p>6-1 已經看懂了 GA4 記的是什麼：一件一件的事件，可以數次數、數來訪、數人；而代表下一步的那幾件，要自己標成重要事件。模組 5 作業的最後，留了兩個問題；6-1 回答了前一半：「他真的走到了嗎」要怎麼數。這一課，要回答的是後一半：從哪裡來的人，走得最多？</p>
+<p>模組 4 讓人在社群上停下來；模組 5，則讓人搜尋時找得到。兩條路，最後都帶到同一個下一步；可是，哪一條帶來的人比較多、走到下一步的又是哪一條，就要看網站記下的「他從哪裡來」。4-2-2 的 30 天測試，看的是 Instagram、Threads 自己的數字；至於網站那一邊怎麼看出人是從哪裡來的，就是這一課。</p>
+<p>6-2 流量從哪裡來，分成兩篇：這一篇讀別人點進來時帶著的「從哪裡來」，以及 GA4 怎麼把它們分類；下一篇，再替你們自己帶出去的連結貼上標籤。<strong>讀完這一篇，你會學會：看到 GA4 的流量開發報表，說得出每一列代表人是怎麼來的，讀出哪一個管道帶來的人走到了下一步，也知道「直接」和「未指派」為什麼常常不是字面上的意思。</strong>現在讀的是第一篇，有練習，大約 35 分鐘。</p>
+<p data-kind="眉標">從你自己的經驗說起</p>
+<h2>你是怎麼知道這家店的？</h2>
+<p>先來想一下：你最近一次去一家新開的餐廳。朋友問你：「你怎麼知道這家的？」你說：「IG 上看到的。」</p>
+<p>可是，仔細想想，事情其實是這樣發生的：週一你在 Instagram 滑到這家餐廳的照片，覺得不錯，滑過去了，沒有點。週三同事在 LINE 群組丟了一個連結，說「這家好像不錯」，你點進去，看了菜單。週六你要訂位了，就自己在 Google 打了餐廳的名字，點進官網，訂了位。</p>
+<p>「IG 上看到的」這句話沒有說錯：那是你第一次注意到它。可是，換到餐廳的網站那一邊來看，事情就完全不一樣了：週一那一次，你根本沒有點進網站，網站不知道；週三你從 LINE 點進來，網站可能只知道有人來了，卻不知道是從 LINE 來的；週六你從 Google 搜尋點進來，網站清楚知道。而最後訂位的那一趟，記在 Google 搜尋上。</p>
+<p>所以，「客人從哪裡來」不是一個問題，而是至少兩個：網站到底看得到哪幾段？最後決定的那一趟，又是從哪裡來的？</p>
+<p data-kind="眉標">撐起這一篇的觀念</p>
+<h2>每一趟來訪，都帶著一張「從哪裡來」的小紙條</h2>
+<p>有人點進網站的時候，瀏覽器通常會順便告訴網站：他是從哪一頁點過來的，這就叫做參照網址。GA4 拿這個，再加上連結本身帶著的標籤，替每一趟來訪寫下兩個值。標籤，是網站自己加在連結網址後面的一小段說明，寫著「這個連結放在哪裡、是哪一次活動」，下一篇會教怎麼加；大部分的連結，其實沒有它。</p>
+<p>這兩個值，Google 的說明是這樣定義的：<strong>來源</strong>是流量從哪裡來，例如 Google、Bing，或某一個網站；<strong>媒介</strong>是他用什麼方式來，例如自然搜尋、付費點擊、電子郵件。報表上，常把這兩個寫在一起，叫做「來源/媒介」；例如 <code>google / organic</code>，意思就是從 Google 的自然搜尋結果點進來。</p>
+<p>來源和媒介的組合太多了，所以，GA4 照一套固定的規則，把它們歸成二十個左右的大類，叫做「預設管道群組」。最常見的幾個，繁體中文介面上的管道名稱，顯示的是英文；Google 的中文說明，則另有中文名稱：</p>
+<table>
 <thead><tr><th>畫面上寫</th><th>中文說明裡叫</th><th>多半是怎麼來的</th><th>GA4 憑什麼這樣歸</th></tr></thead>
 <tbody>
 <tr><td>Organic Search</td><td>自然搜尋</td><td>從搜尋結果的一般結果點進來；Google 的 AI 摘要、AI 模式也算這一類</td><td>來源在 Google 維護的搜尋引擎清單裡，或媒介是 organic</td></tr>
@@ -585,7 +602,9 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>Direct</td><td>直接</td><td>自己打網址、用書籤，或不知道從哪裡來</td><td>來源是 (direct)、媒介是 (none)：小紙條上什麼都沒寫</td></tr>
 <tr><td>Unassigned</td><td>未指派</td><td>小紙條上有寫，可是寫的東西沒有一條規則對得上</td><td>上面的規則都不符合</td></tr>
 </tbody>
-</table><p>這張表，要看懂的不是每一條規則，而是一件事：<strong>GA4 不知道人真正是怎麼來的，它只看那張小紙條，照規則放進格子裡。</strong>紙條上寫得清楚，就放對格子；紙條上什麼都沒有，就放進「直接」；紙條上寫了它認不得的字，就放進「未指派」。Google 自己也說，這套定義會隨著市場變化而調整，AI 助理這一類就是 2026 年 5 月 13 日才加上去的。</p><figure data-kind="示意"><figure data-kind="示意"><svg aria-label="GA4 怎麼把一趟來訪放進管道的示意：左邊是紙條上寫的來源和媒介，中間是預設管道群組的規則，右邊是放進的管道。google / organic 放進 Organic Search；google / cpc 放進 Paid Search；紙條上什麼都沒寫，放進 Direct；寫了自己取的、規則認不得的字，放進 Unassigned" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 330" width="100%" xmlns="http://www.w3.org/2000/svg">
+</table>
+<p>這張表，要看懂的不是每一條規則，而是一件事：<strong>GA4 不知道人真正是怎麼來的，它只看那張小紙條，照規則放進格子裡。</strong>紙條上寫得清楚，就放對格子；紙條上什麼都沒有，就放進「直接」；紙條上寫了它認不得的字，就放進「未指派」。Google 自己也說，這套定義會隨著市場變化而調整，AI 助理這一類就是 2026 年 5 月 13 日才加上去的。</p>
+<figure data-kind="示意"><svg aria-label="GA4 怎麼把一趟來訪放進管道的示意：左邊是紙條上寫的來源和媒介，中間是預設管道群組的規則，右邊是放進的管道。google / organic 放進 Organic Search；google / cpc 放進 Paid Search；紙條上什麼都沒寫，放進 Direct；寫了自己取的、規則認不得的字，放進 Unassigned" role="img" style="max-width:540px;display:block;margin:0 auto;font-family:inherit" viewbox="0 0 540 330" width="100%" xmlns="http://www.w3.org/2000/svg">
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="110" y="28">紙條上寫的（來源 / 媒介）</text>
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="270" y="28">GA4 照規則比對</text>
 <text font-size="13" font-weight="700" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="440" y="28">放進的管道</text>
@@ -620,12 +639,28 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <polygon points="338,275 346,280 338,285" style="fill:var(--accent,#8a6a2f)"></polygon>
 <rect height="48" rx="8" style="fill:var(--card,#fff);stroke:var(--text,#2b2a27);stroke-width:1.5" width="180" x="348" y="256"></rect>
 <text font-size="14" font-weight="700" style="fill:var(--text,#2b2a27)" text-anchor="middle" x="438" y="285">Unassigned</text>
-</svg><figcaption>GA4 只看紙條上寫了什麼，照規則放進管道：寫得清楚，放對格子；什麼都沒寫，進 Direct；寫了規則認不得的字，進 Unassigned。虛線框的兩種，都不是照字面讀的意思。這張是示意。</figcaption></figure></figure><p>這些值，在真的報表上是長這樣的。6-1-2 打開過的示範帳戶，在報表數據匯報裡，有一張「工作階段來源/媒介」，列出來的是 <code>(direct) / (none)</code>、<code>google / organic</code>、<code>google / cpc</code> 這類值。照上面的表來推：第一個，紙條上什麼都沒寫，進 Direct；第二個，是 Google 的自然搜尋，進 Organic Search；第三個，是 Google 的付費點擊，進 Paid Search。</p><h2>「直接」，常常不是真的直接</h2><p>照字面看，直接，是自己打網址進來的人；聽起來，像是很熟、專程來的老客人。可是，Google 在說明「直接」流量時，列出的原因不只這一種：</p><ul>
+</svg><figcaption>GA4 只看紙條上寫了什麼，照規則放進管道：寫得清楚，放對格子；什麼都沒寫，進 Direct；寫了規則認不得的字，進 Unassigned。虛線框的兩種，都不是照字面讀的意思。這張是示意。</figcaption></figure>
+<p>這些值，在真的報表上是長這樣的。6-1-2 打開過的示範帳戶，在報表數據匯報裡，有一張「工作階段來源/媒介」，列出來的是 <code>(direct) / (none)</code>、<code>google / organic</code>、<code>google / cpc</code> 這類值。照上面的表來推：第一個，紙條上什麼都沒寫，進 Direct；第二個，是 Google 的自然搜尋，進 Organic Search；第三個，是 Google 的付費點擊，進 Paid Search。</p>
+<h2>「直接」，常常不是真的直接</h2>
+<p>照字面看，直接，是自己打網址進來的人；聽起來，像是很熟、專程來的老客人。可是，Google 在說明「直接」流量時，列出的原因不只這一種：</p>
+<ul>
 <li>從 PDF、Word 這類文件裡的連結點進來；</li>
 <li>連結經過轉址或縮網址，原本帶著的資訊被拿掉了；</li>
 <li>瀏覽器裝了廣告攔截器；</li>
 <li>連結沒有加標籤，又沒有帶參照網址。</li>
-</ul><p>你看，這些人都不是自己打網址；可是紙條上什麼都沒寫，就全部算成了直接。</p><p>在真實世界裡，這件事很早就有人注意到了。2012 年，美國《大西洋》雜誌的記者 Alexis Madrigal 寫了一篇文章，把這種流量叫做「黑暗社群」（dark social）：大部分人分享連結，是透過電子郵件、即時通訊這類看不到來源的管道，Facebook、Twitter 上看得到的分享，只是冰山一角。他引用多家媒體網站的資料說，從社群來的流量裡，有 69% 來自這種看不到的分享，來自 Facebook 的是 20%。</p><p>台灣人很習慣在 LINE 群組裡傳連結。Google 沒有說從 LINE 點開的連結一定會算成直接，可是照上面的道理推，從 App 裡點開、沒帶參照網址的連結，很可能就落進直接。回到開頭那家餐廳，週三從同事的 LINE 點進來的那一趟，就可能是這樣。所以，報表上「直接」很多的時候，不要急著說「很多人專程來找我們」；它裡面，可能有一大塊，是你看不到的口耳相傳。</p><h2>「未指派」，是看不出從哪裡來</h2><p>「未指派」，則是另一種情況：紙條上有寫，可是寫的東西，沒有一條規則對得上。Google 說明常見的原因，是來源或媒介用了自己定的寫法，規則認不得；也有可能是這一趟少了「開始」的紀錄，GA4 連來源都沒記到。</p><p>不管是哪一種，在管道那一層，意思都一樣：GA4 沒辦法把這些人放進任何一個管道。自己寫錯的那一種，往下打開來源那一欄，還看得到寫了什麼；至於少了開始紀錄的那一種，就連來源都沒有。所以，讀到未指派的時候，不要說「未指派的人怎樣怎樣」，而要說「在管道那一層，有一群人看不出從哪裡來」；至於自己寫錯的那一種，下一篇會看到它是怎麼發生的、又要怎麼避免。</p><h2>這一課看的是每一趟從哪裡來</h2><p>GA4 記「從哪裡來」，有兩種範圍。一種，是每一趟各記各的，報表叫「流量開發」；另一種，記的是這個人第一次從哪裡來，記了就不變，報表叫「獲取新客」。這一課要回答的是「哪一條路帶來的人走到了下一步」，看的是走到的那一趟，所以，接下來都用流量開發報表：開頭那家餐廳，訂位那一趟是從 Google 搜尋來的，在這份報表裡，就是 Organic Search。至於第一次和最後一次各算多少功勞，這一課先不談。</p><p>回到山徑咖啡</p><h2>山徑的人，從哪裡來？</h2><p>和 6-1 一樣，這裡看的是山徑把比較表放上商品頁之前的 30 天。流量開發報表照管道排，再加上完成試握預約和線上購買兩個重要事件的次數；最後一欄，是把完成預約除以工作階段，換成每一百趟來訪有幾次預約。至於表裡的互動工作階段，是工作階段裡比較有在看的那些：照 Google 的定義，這一趟待超過 10 秒、看了兩頁以上，或做了重要事件，三個條件有一個就算。</p><table>
+</ul>
+<p>你看，這些人都不是自己打網址；可是紙條上什麼都沒寫，就全部算成了直接。</p>
+<p>在真實世界裡，這件事很早就有人注意到了。2012 年，美國《大西洋》雜誌的記者 Alexis Madrigal 寫了一篇文章，把這種流量叫做「黑暗社群」（dark social）：大部分人分享連結，是透過電子郵件、即時通訊這類看不到來源的管道，Facebook、Twitter 上看得到的分享，只是冰山一角。他引用多家媒體網站的資料說，從社群來的流量裡，有 69% 來自這種看不到的分享，來自 Facebook 的是 20%。</p>
+<p>台灣人很習慣在 LINE 群組裡傳連結。Google 沒有說從 LINE 點開的連結一定會算成直接，可是照上面的道理推，從 App 裡點開、沒帶參照網址的連結，很可能就落進直接。回到開頭那家餐廳，週三從同事的 LINE 點進來的那一趟，就可能是這樣。所以，報表上「直接」很多的時候，不要急著說「很多人專程來找我們」；它裡面，可能有一大塊，是你看不到的口耳相傳。</p>
+<h2>「未指派」，是看不出從哪裡來</h2>
+<p>「未指派」，則是另一種情況：紙條上有寫，可是寫的東西，沒有一條規則對得上。Google 說明常見的原因，是來源或媒介用了自己定的寫法，規則認不得；也有可能是這一趟少了「開始」的紀錄，GA4 連來源都沒記到。</p>
+<p>不管是哪一種，在管道那一層，意思都一樣：GA4 沒辦法把這些人放進任何一個管道。自己寫錯的那一種，往下打開來源那一欄，還看得到寫了什麼；至於少了開始紀錄的那一種，就連來源都沒有。所以，讀到未指派的時候，不要說「未指派的人怎樣怎樣」，而要說「在管道那一層，有一群人看不出從哪裡來」；至於自己寫錯的那一種，下一篇會看到它是怎麼發生的、又要怎麼避免。</p>
+<h2>這一課看的是每一趟從哪裡來</h2>
+<p>GA4 記「從哪裡來」，有兩種範圍。一種，是每一趟各記各的，報表叫「流量開發」；另一種，記的是這個人第一次從哪裡來，記了就不變，報表叫「獲取新客」。這一課要回答的是「哪一條路帶來的人走到了下一步」，看的是走到的那一趟，所以，接下來都用流量開發報表：開頭那家餐廳，訂位那一趟是從 Google 搜尋來的，在這份報表裡，就是 Organic Search。至於第一次和最後一次各算多少功勞，這一課先不談。</p>
+<p data-kind="眉標">回到山徑咖啡</p>
+<h2>山徑的人，從哪裡來？</h2>
+<p>和 6-1 一樣，這裡看的是山徑把比較表放上商品頁之前的 30 天。流量開發報表照管道排，再加上完成試握預約和線上購買兩個重要事件的次數；最後一欄，是把完成預約除以工作階段，換成每一百趟來訪有幾次預約。至於表裡的互動工作階段，是工作階段裡比較有在看的那些：照 Google 的定義，這一趟待超過 10 秒、看了兩頁以上，或做了重要事件，三個條件有一個就算。</p>
+<table>
 <thead><tr><th>管道</th><th>工作階段</th><th>互動工作階段</th><th>完成預約</th><th>線上購買</th><th>每一百趟預約</th></tr></thead>
 <tbody>
 <tr><td>Organic Search（自然搜尋）</td><td>1,350</td><td>840</td><td>21</td><td>14</td><td>1.6</td></tr>
@@ -636,7 +671,18 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>AI Assistant（AI 助理）</td><td>50</td><td>32</td><td>1</td><td>0</td><td>2.0</td></tr>
 <tr><td>合計</td><td>3,500</td><td>2,087</td><td>54</td><td>36</td><td>1.5</td></tr>
 </tbody>
-</table><p>完成預約合計 54，就是開場那個 54。先來回答模組 5 作業的問題：從哪裡來的人，走得最多？照完成預約的次數來看，是自然搜尋：21 次，占了快四成；接著，是直接 14 次、自然社群 9 次。模組 5 花了一整個模組在搜尋上；從這張表看，搜尋確實是山徑最大的一條路。</p><p>可是，「走得最多」和「比較會走到」，不是同一件事。看看表上的最後一欄：六個管道每一百趟的預約，都在 1.4 到 2.0 之間，差得很小。AI 助理看起來最高，可是 50 趟裡，只有 1 次預約；多一次、少一次，比例就整個變了。如果只看比例最高的，就把力氣都放到 AI 助理上，那就是被一次預約騙了。</p><p>這張表能說的是：不管從哪條路來，每一百趟來訪換到的預約，都差不多，也都不多。這和 3-3-2 找到的最大缺口，對得上：從比較到決定，中間斷掉了；人不管從哪條路來，可能都卡在同一段，比方說 9 個欄位的預約表單。</p><p>再來看直接那一列：900 趟，比自然社群還多。照上面說的，這裡面，可能有從 LINE 群組、私訊點進來的，也可能有在 Instagram 看到、之後自己打網址來的人。所以，自然社群的 630 趟，很可能低估了社群帶來的人。</p><p>把直接這一列，照後面小組練習的格式寫成判讀，是這樣：</p><p>Direct（直接）｜工作階段 900｜完成預約 14｜每一百趟 1.6 次<br/>多半是怎麼來的：自己打網址、用書籤來的人，也可能混了從 LINE 群組、私訊點進來，紙條上什麼都沒寫的人。<br/>最容易讀錯的地方：把 900 趟讀成「很多人專程來找我們」；裡面可能有社群帶來的人，自然社群的 630 趟因此可能被低估。</p><p>這一塊，有一部分救得回來：點了山徑自己放出去的連結進來的人，可以不再混進直接；山徑要替那些連結貼上標籤，這就是下一篇的事了。至於別人私下傳的連結，標籤管不到，那一塊還是會在直接裡。</p><p>換你們組</p><h2>在示範帳戶上，寫三列管道判讀</h2><p>你們的產品，沒有真的網站；這一段，就在 6-1-2 打開過的示範帳戶上做，讀的是 Google 商品網路商店真的流量。打開之前，先來對一下畫面上會看到的幾個名字：</p><table>
+</table>
+<p>完成預約合計 54，就是開場那個 54。先來回答模組 5 作業的問題：從哪裡來的人，走得最多？照完成預約的次數來看，是自然搜尋：21 次，占了快四成；接著，是直接 14 次、自然社群 9 次。模組 5 花了一整個模組在搜尋上；從這張表看，搜尋確實是山徑最大的一條路。</p>
+<p>可是，「走得最多」和「比較會走到」，不是同一件事。看看表上的最後一欄：六個管道每一百趟的預約，都在 1.4 到 2.0 之間，差得很小。AI 助理看起來最高，可是 50 趟裡，只有 1 次預約；多一次、少一次，比例就整個變了。如果只看比例最高的，就把力氣都放到 AI 助理上，那就是被一次預約騙了。</p>
+<p>這張表能說的是：不管從哪條路來，每一百趟來訪換到的預約，都差不多，也都不多。這和 3-3-2 找到的最大缺口，對得上：從比較到決定，中間斷掉了；人不管從哪條路來，可能都卡在同一段，比方說 9 個欄位的預約表單。</p>
+<p>再來看直接那一列：900 趟，比自然社群還多。照上面說的，這裡面，可能有從 LINE 群組、私訊點進來的，也可能有在 Instagram 看到、之後自己打網址來的人。所以，自然社群的 630 趟，很可能低估了社群帶來的人。</p>
+<p>把直接這一列，照後面小組練習的格式寫成判讀，是這樣：</p>
+<p data-kind="範例">Direct（直接）｜工作階段 900｜完成預約 14｜每一百趟 1.6 次<br/>多半是怎麼來的：自己打網址、用書籤來的人，也可能混了從 LINE 群組、私訊點進來，紙條上什麼都沒寫的人。<br/>最容易讀錯的地方：把 900 趟讀成「很多人專程來找我們」；裡面可能有社群帶來的人，自然社群的 630 趟因此可能被低估。</p>
+<p>這一塊，有一部分救得回來：點了山徑自己放出去的連結進來的人，可以不再混進直接；山徑要替那些連結貼上標籤，這就是下一篇的事了。至於別人私下傳的連結，標籤管不到，那一塊還是會在直接裡。</p>
+<p data-kind="眉標">換你們組</p>
+<h2>在示範帳戶上，寫三列管道判讀</h2>
+<p>你們的產品，沒有真的網站；這一段，就在 6-1-2 打開過的示範帳戶上做，讀的是 Google 商品網路商店真的流量。打開之前，先來對一下畫面上會看到的幾個名字：</p>
+<table>
 <thead><tr><th>在哪裡</th><th>畫面上寫</th><th>意思</th></tr></thead>
 <tbody>
 <tr><td>報表目錄</td><td>Traffic acquisition: Session...</td><td>流量開發報表；點進去之後，標題才是中文</td></tr>
@@ -645,7 +691,12 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <tr><td>多出來的列</td><td>Cross-network、Organic Shopping、Organic Video</td><td>Google 的中文說明叫跨聯播網、自然購物、自然影片，一樣是照紙條分的格子</td></tr>
 <tr><td>沒出現的列</td><td>AI Assistant</td><td>2026 年 11 月 29 日打開時，這段期間沒有這一列</td></tr>
 </tbody>
-</table><p>「重要活動」那一欄，要先改。6-1-2 看過，這個網站把加入購物車、看商品，也標成了重要事件；所以這一欄預設把它們全加在一起，不等於購買。要看購買，就得把這一欄改成只看 <code>purchase</code>。</p><p>旁邊那一欄「工作階段重要事件發生率」，預設也是把所有重要事件加在一起算的；標題下面，一樣可以改。這一段，統一用自己算的「每一百趟有幾次購買」，三列才比得起來；所以第 13 步自己算，不看這一欄。</p><p>如果你挑到 Unassigned，讀它的時候，就照前面說的寫：有一群買的人，在管道那一層看不出從哪裡來；不要寫成「未指派的人最會買」。</p><p>每一列的寫法，就照前面山徑 Direct 那一列。格式如下：</p><pre data-kind="複製">示範帳戶三列管道判讀
+</table>
+<p>「重要活動」那一欄，要先改。6-1-2 看過，這個網站把加入購物車、看商品，也標成了重要事件；所以這一欄預設把它們全加在一起，不等於購買。要看購買，就得把這一欄改成只看 <code>purchase</code>。</p>
+<p>旁邊那一欄「工作階段重要事件發生率」，預設也是把所有重要事件加在一起算的；標題下面，一樣可以改。這一段，統一用自己算的「每一百趟有幾次購買」，三列才比得起來；所以第 13 步自己算，不看這一欄。</p>
+<p>如果你挑到 Unassigned，讀它的時候，就照前面說的寫：有一群買的人，在管道那一層看不出從哪裡來；不要寫成「未指派的人最會買」。</p>
+<p>每一列的寫法，就照前面山徑 Direct 那一列。格式如下：</p>
+<pre data-kind="複製">示範帳戶三列管道判讀
 日期範圍：［……］｜重要活動選：purchase
 
 ［管道］｜工作階段［……］｜購買［……］｜每一百趟［……］次
@@ -654,7 +705,9 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 （三列都照這個格式）
 
 三列放在一起：工作階段最多的是［……］；每一百趟最高的是［……］；［是／不是］同一列
-走到購買最多的是［……］；比例［差得大／差不多］，依據是［哪幾個數字］</pre><p>組裡一個人打開，其他人一起看。照下面的順序來做，一步一個動作：</p><ol>
+走到購買最多的是［……］；比例［差得大／差不多］，依據是［哪幾個數字］</pre>
+<p>組裡一個人打開，其他人一起看。照下面的順序來做，一步一個動作：</p>
+<ol>
 <li>把上面的格式複製到你們組共用的文件。</li>
 <li>打開示範帳戶的 GA4 - Google Merch Shop。</li>
 <li>點左邊的「報表」。</li>
@@ -673,230 +726,18 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 <li>如果某一列的購買只有個位數，就在旁邊註明「次數太少，比例不穩」。</li>
 <li>三列放在一起，比一比：工作階段最多的那一列，和每一百趟最高的那一列，是不是同一列？</li>
 <li>寫一句：從哪裡來的人走到購買最多？比例差得大嗎？寫出你看的是哪幾個數字。</li>
-</ol><p>做的時候，不用替 Google 的網站找原因；這一段練的，是讀：讀出每一列的數字在說什麼、又不能說什麼。至於你們自己產品的連結要怎麼標，下一篇會接著做。</p><p><strong>讀完之後，用自己的話試著回答：</strong></p><p>第一，開頭那家餐廳，Instagram、LINE、Google 三次接觸，網站各看得到什麼？第二，來源和媒介是什麼？GA4 憑什麼把一趟來訪放進某一個管道？第三，「直接」裡面可能混了哪些人？黑暗社群說的是什麼？「未指派」又是什麼意思，讀的時候要怎麼說？第四，「獲取新客」和「流量開發」差在哪裡？這一課為什麼用流量開發？第五，山徑從哪裡來的人走到預約最多？為什麼不能說 AI 助理帶來的人最會預約？</p><p>答不出來的那一題，回到對應的段落再讀一次就好。下一篇是 6-2 的第二篇：替你們自己帶出去的連結貼上標籤，讓這些連結帶來的人，不再混進直接和未指派。</p><p>山徑咖啡，以及文中山徑的管道、工作階段與預約數字，都是課程模擬資料，不是真實品牌的成效。餐廳的經驗是舉例。Google Analytics 說明中心對來源、媒介、預設管道群組、直接流量、流量來源範圍的說明，Google 商品網路商店示範帳戶，Madrigal 的文章是真實資料；示範帳戶的數字每天在變，以你打開時為準。英文的中文是講義的翻譯。</p><p>參考來源：Google Analytics 說明中心〈流量來源維度、手動標記和自動標記〉〈預設管道群組〉〈[GA4] 瞭解「(直接)/(無)」流量〉〈流量來源維度的範圍〉〈「獲取新客」報表與「流量開發」報表的比較〉〈[GA4] 參與度和跳出率〉〈標記最佳做法：避免未指派、「(not set)」和直接流量問題〉〈Google Analytics 最新功能〉（2026-05-13 AI 助理）；Alexis C. Madrigal〈Dark Social: We Have the Whole History of the Web Wrong〉（The Atlantic，2012-10-12）。</p></main>
+</ol>
+<p>做的時候，不用替 Google 的網站找原因；這一段練的，是讀：讀出每一列的數字在說什麼、又不能說什麼。至於你們自己產品的連結要怎麼標，下一篇會接著做。</p>
+<section data-kind="讀完之後">
+<p><strong>讀完之後，用自己的話試著回答：</strong></p>
+<p>第一，開頭那家餐廳，Instagram、LINE、Google 三次接觸，網站各看得到什麼？第二，來源和媒介是什麼？GA4 憑什麼把一趟來訪放進某一個管道？第三，「直接」裡面可能混了哪些人？黑暗社群說的是什麼？「未指派」又是什麼意思，讀的時候要怎麼說？第四，「獲取新客」和「流量開發」差在哪裡？這一課為什麼用流量開發？第五，山徑從哪裡來的人走到預約最多？為什麼不能說 AI 助理帶來的人最會預約？</p>
+<p>答不出來的那一題，回到對應的段落再讀一次就好。下一篇是 6-2 的第二篇：替你們自己帶出去的連結貼上標籤，讓這些連結帶來的人，不再混進直接和未指派。</p>
+</section>
+<p data-kind="註">山徑咖啡，以及文中山徑的管道、工作階段與預約數字，都是課程模擬資料，不是真實品牌的成效。餐廳的經驗是舉例。Google Analytics 說明中心對來源、媒介、預設管道群組、直接流量、流量來源範圍的說明，Google 商品網路商店示範帳戶，Madrigal 的文章是真實資料；示範帳戶的數字每天在變，以你打開時為準。英文的中文是講義的翻譯。</p>
+<p data-kind="註">參考來源：Google Analytics 說明中心〈流量來源維度、手動標記和自動標記〉〈預設管道群組〉〈[GA4] 瞭解「(直接)/(無)」流量〉〈流量來源維度的範圍〉〈「獲取新客」報表與「流量開發」報表的比較〉〈[GA4] 參與度和跳出率〉〈標記最佳做法：避免未指派、「(not set)」和直接流量問題〉〈Google Analytics 最新功能〉（2026-05-13 AI 助理）；Alexis C. Madrigal〈Dark Social: We Have the Whole History of the Web Wrong〉（The Atlantic，2012-10-12）。</p>
+</main>
 <nav class="nav" aria-label="上一節與下一節"><a href="m6-1-2.html">← 上一節：打開一個真的網站的 GA4，它記了什麼？</a><a class="primary" href="m6-2-2.html">下一節：自己放出去的連結，怎麼讓 GA4 認得它從哪裡來？ →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 數位行銷 人才培訓</span></footer>
-<div hidden aria-hidden="true" class="legacy-stubs"><div class="back-bar"></div><div class="nav-footer"></div><div class="progress-strip"></div><div id="prog"></div></div>
-<script>
-(function(){
-  'use strict';
-  var main=document.getElementById('main');
-
-  // 簡報感版面：英雄區、章節區塊、路線圖、淡入、註腳
-  (function buildHero(){
-    var pos=main.querySelector('p[data-kind="位置"]');
-    var h1=main.querySelector('h1');
-    if(!pos||!h1)return;
-    var hero=document.createElement('div');hero.className='hero-zone';
-    var items=[pos,h1];
-    var sib=h1.nextElementSibling;
-    while(sib&&!(sib.tagName==='P'&&sib.dataset.kind==='眉標')){items.push(sib);sib=sib.nextElementSibling}
-    pos.parentNode.insertBefore(hero,pos);
-    items.forEach(function(el){if(el.tagName==='P'&&!el.dataset.kind&&el!==pos)el.classList.add('lead');hero.appendChild(el)});
-  })();
-  (function buildSections(){
-    var eyebrows=main.querySelectorAll('p[data-kind="眉標"]');
-    eyebrows.forEach(function(eb){
-      var block=document.createElement('div');block.className='section-block';
-      var items=[eb];var sib=eb.nextElementSibling;
-      while(sib){
-        if(sib.tagName==='P'&&sib.dataset.kind==='眉標')break;
-        if(sib.tagName==='SECTION'&&sib.dataset.kind==='讀完之後')break;
-        if(sib.tagName==='P'&&sib.dataset.kind==='註')break;
-        items.push(sib);sib=sib.nextElementSibling;
-      }
-      eb.parentNode.insertBefore(block,eb);
-      items.forEach(function(el,i){
-        if(i>1&&el.tagName==='P'&&!el.dataset.kind){var prev=items[i-1];if(prev&&prev.tagName==='H2')el.classList.add('section-lead')}
-        block.appendChild(el);
-      });
-    });
-  })();
-  (function upgradeTable(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    var last=blocks[blocks.length-1];
-    var t=last.querySelector('table');
-    if(t)t.classList.add('roadmap-table');
-  })();
-  (function animateSections(){
-    var blocks=main.querySelectorAll('.section-block');
-    if(!blocks.length)return;
-    if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('visible')});return}
-    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.05,rootMargin:'0px 0px -60px 0px'});
-    blocks.forEach(function(b){obs.observe(b)});
-  })();
-  (function buildFootnotes(){
-    var sec=main.querySelector('section[data-kind="讀完之後"]');
-    if(!sec)return;
-    var notes=[];var sib=sec.nextElementSibling;
-    while(sib&&sib.tagName==='P'&&sib.dataset.kind==='註'){notes.push(sib);sib=sib.nextElementSibling}
-    if(!notes.length)return;
-    var zone=document.createElement('div');zone.className='footnotes-zone';
-    notes[0].parentNode.insertBefore(zone,notes[0]);
-    notes.forEach(function(n){zone.appendChild(n)});
-  })();
-
-  // 導覽：依上線檔名查表。查不到（例如工作區預覽的中文檔名）就不顯示。
-  var NAV_ORDER=[
-    {file:'module3.html',label:'模組 3 市場洞察與策略定位'},
-    {file:'m3-1-1.html',label:'3-1 環境分析（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-2.html',label:'3-1 環境分析（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-1-3.html',label:'3-1 環境分析（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-1.html',label:'3-2 受眾研究（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-2.html',label:'3-2 受眾研究（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-2-3.html',label:'3-2 受眾研究（三）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-1.html',label:'3-3 消費者旅程（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-3-2.html',label:'3-3 消費者旅程（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-1.html',label:'3-4 品牌定位（一）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-2.html',label:'3-4 品牌定位（二）',module:'module3.html',back:'返回模組 3'},
-    {file:'m3-4-3.html',label:'3-4 品牌定位（三）模組作業',module:'module3.html',back:'返回模組 3'},
-    {file:'module4.html',label:'模組 4 社群行銷'},
-    {file:'m4-1-1.html',label:'4-1 注意力（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-2.html',label:'4-1 注意力（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-1-3.html',label:'4-1 注意力（三）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-1.html',label:'4-2 平台策略（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-2-2.html',label:'4-2 平台策略（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-1.html',label:'4-3 短影音腳本（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-3-2.html',label:'4-3 短影音腳本（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-1.html',label:'4-4 社群經營（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-4-2.html',label:'4-4 社群經營（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-1.html',label:'4-5 KOL／KOC（一）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-5-2.html',label:'4-5 KOL／KOC（二）',module:'module4.html',back:'返回模組 4'},
-    {file:'m4-homework.html',label:'模組 4 作業',module:'module4.html',back:'返回模組 4'},
-    {file:'module5.html',label:'模組 5 SEO'},
-    {file:'m5-1-1.html',label:'5-1 搜尋生態（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-1-2.html',label:'5-1 搜尋生態（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-1.html',label:'5-2 搜尋意圖（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-2-2.html',label:'5-2 搜尋意圖（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-1.html',label:'5-3 關鍵字研究（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-3-2.html',label:'5-3 關鍵字研究（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-1.html',label:'5-4 內容 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-4-2.html',label:'5-4 內容 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-1.html',label:'5-5 技術 SEO（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-5-2.html',label:'5-5 技術 SEO（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-1.html',label:'5-6 站外信任（一）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-6-2.html',label:'5-6 站外信任（二）',module:'module5.html',back:'返回模組 5'},
-    {file:'m5-homework.html',label:'模組 5 作業',module:'module5.html',back:'返回模組 5'},
-    {file:'module6.html',label:'模組 6 GA4 數據分析'},
-    {file:'m6-1-1.html',label:'6-1 GA4 怎麼組成（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-1-2.html',label:'6-1 GA4 怎麼組成（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-1.html',label:'6-2 流量從哪裡來（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-2-2.html',label:'6-2 流量從哪裡來（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-1.html',label:'6-3 誰來了、做了什麼（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-3-2.html',label:'6-3 誰來了、做了什麼（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-1.html',label:'6-4 探索報表（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-4-2.html',label:'6-4 探索報表（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-1.html',label:'6-5 從數據到決策（一）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-5-2.html',label:'6-5 從數據到決策（二）',module:'module6.html',back:'返回模組 6'},
-    {file:'m6-homework.html',label:'模組 6 作業',module:'module6.html',back:'返回模組 6'},
-    {file:'module7.html',label:'模組 7 GTM 數據追蹤工程'}
-  ];
-  function arrow(ch){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=ch;return s}
-  function buildNav(){
-    var name='';
-    try{name=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){return}
-    if(name&&!/\.html?$/.test(name))name+='.html';
-    var idx=-1;
-    for(var i=0;i<NAV_ORDER.length;i++){if(NAV_ORDER[i].file===name&&NAV_ORDER[i].module){idx=i;break}}
-    if(idx<0)return;
-    var cur=NAV_ORDER[idx],prev=NAV_ORDER[idx-1],next=NAV_ORDER[idx+1];
-    var bar=document.querySelector('.back-bar');
-    if(bar){
-      var b=document.createElement('a');b.href=cur.module;b.className='back-link';
-      b.appendChild(arrow('←'));b.appendChild(document.createTextNode(' '+cur.back));
-      bar.appendChild(b);bar.hidden=false;
-    }
-    var nav=document.querySelector('.nav-footer');
-    if(nav&&(prev||next)){
-      if(prev){
-        var a=document.createElement('a');a.href=prev.file;a.className='nav-btn nav-prev';
-        a.setAttribute('aria-label','上一單元：'+prev.label);a.setAttribute('data-nav-role','prev');
-        a.appendChild(arrow('←'));a.appendChild(document.createTextNode(' '+prev.label));nav.appendChild(a);
-      }
-      if(next){
-        var n=document.createElement('a');n.href=next.file;n.className='nav-btn primary nav-next';
-        n.setAttribute('aria-label','下一單元：'+next.label);n.setAttribute('data-nav-role','next');
-        n.appendChild(document.createTextNode(next.label+' '));n.appendChild(arrow('→'));nav.appendChild(n);
-      }
-      nav.hidden=false;
-    }
-  }
-  try{buildNav()}catch(e){}
-
-  // 閱讀進度
-  var strip=document.querySelector('.progress-strip'),prog=document.getElementById('prog');
-  function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    var pct=max>0?Math.min(100,Math.max(0,h.scrollTop/max*100)):0;
-    prog.style.width=pct+'%';strip.setAttribute('aria-valuenow',String(Math.round(pct)));
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  // 表格：包一層可橫向捲動的外層，窄螢幕只在表格內捲動（路線圖卡片除外）
-  main.querySelectorAll('table:not(.roadmap-table)').forEach(function(t){
-    if(t.parentNode.classList&&t.parentNode.classList.contains('table-scroll'))return;
-    var w=document.createElement('div');
-    w.className='table-scroll';w.setAttribute('role','region');w.setAttribute('tabindex','0');
-    w.setAttribute('aria-label','資料表，可水平捲動');
-    t.parentNode.insertBefore(w,t);w.appendChild(t);
-  });
-
-  // 長條：依 data-value 畫相對長度。數字只從定稿讀，模板不寫任何數字。
-  main.querySelectorAll('figure[data-kind="長條"]').forEach(function(fig){
-    var items=[].slice.call(fig.querySelectorAll('li[data-value]'));
-    var max=Math.max.apply(null,items.map(function(li){return +li.dataset.value||0}));
-    if(!(max>0))return;
-    items.forEach(function(li){var v=+li.dataset.value||0;li.style.setProperty('--w',Math.max(v/max*100,1.5)+'%')});
-  });
-
-  // 複製框：按鈕加在框的上方，複製框內原文（不動正文）
-  var LABEL='複製',DONE='已複製',FAIL='複製失敗';
-  function fallbackCopy(text){
-    var f=document.createElement('textarea');
-    f.value=text;f.setAttribute('readonly','');f.style.position='fixed';f.style.left='-9999px';f.style.top='0';
-    document.body.appendChild(f);f.select();f.setSelectionRange(0,f.value.length);
-    var ok=document.execCommand('copy');f.remove();
-    if(!ok)throw new Error('copy failed');
-  }
-  function copyText(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)});
-    }
-    return new Promise(function(resolve){fallbackCopy(text);resolve()});
-  }
-  function setState(btn,status,state){
-    clearTimeout(btn._t);
-    btn.textContent=state==='copied'?DONE:FAIL;
-    btn.classList.toggle('is-copied',state==='copied');
-    btn.classList.toggle('is-error',state==='error');
-    status.textContent=state==='copied'?'已複製到剪貼簿':'複製失敗，請手動選取文字';
-    btn._t=setTimeout(function(){btn.textContent=LABEL;btn.classList.remove('is-copied','is-error');status.textContent=''},1800);
-  }
-  main.querySelectorAll('pre[data-kind="複製"]').forEach(function(pre,i){
-    var bar=document.createElement('div');bar.className='copy-toolbar';
-    var btn=document.createElement('button');btn.type='button';btn.className='copy-button';btn.textContent=LABEL;
-    btn.setAttribute('aria-label','複製這段文字');
-    var status=document.createElement('span');status.className='copy-status';status.id='copy-status-'+i;
-    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-    btn.setAttribute('aria-describedby',status.id);
-    btn.addEventListener('click',function(){
-      var text=pre.textContent.replace(/\r\n?/g,'\n').replace(/^\n+|\s+$/g,'');
-      if(!text){setState(btn,status,'error');return}
-      copyText(text).then(function(){setState(btn,status,'copied')},function(){setState(btn,status,'error')});
-    });
-    bar.appendChild(btn);bar.appendChild(status);
-    pre.parentNode.insertBefore(bar,pre);
-  });
-  // 單行複製字：點一下複製
-  main.querySelectorAll('code[data-kind="複製"]').forEach(function(c){
-    c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('title','點一下複製');
-    function go(){copyText(c.textContent).then(function(){c.setAttribute('title','已複製')},function(){c.setAttribute('title','複製失敗')})}
-    c.addEventListener('click',go);
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-  });
-})();
-</script>
 <script src="assets/course-shell/map.js"></script>
 <script>window.__COURSE_SHELL=Object.assign({"course": "digital-marketing-70h", "storeKey": "digital-marketing-70h_progress_v1", "prefKey": "digital-marketing-70h_prefs_v1", "page": {"type": "lesson", "key": "m6-2-1.html", "rel": "", "ch": 6, "les": 3, "label": "第六章 6-3：從哪裡來的人，走得最多？"}},{map:window.__COURSE_MAP});</script>
 <script src="assets/course-shell/course-shell.js" defer></script>
