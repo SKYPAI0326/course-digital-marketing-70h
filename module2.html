@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -572,8 +574,10 @@ figure[data-kind="示意"] .submod-label,figure[data-kind="互動"] .submod-labe
 figure[data-kind="示意"] .submod-title,figure[data-kind="互動"] .submod-title{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
 figure[data-kind="示意"] .submod-desc,figure[data-kind="互動"] .submod-desc{font-size:.8rem;color:var(--c-muted);line-height:1.7}
 figure[data-kind="示意"] .submod-hrs,figure[data-kind="互動"] .submod-hrs{font-size:.73rem;color:var(--c-a2);margin-top:10px;font-weight:500}
+figure[data-kind="示意"] .flow-row,figure[data-kind="互動"] .flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0;padding:20px 22px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
 figure[data-kind="示意"] .flow-block,figure[data-kind="互動"] .flow-block{padding:8px 14px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);font-size:.8rem;font-weight:500;color:var(--c-text)}
 figure[data-kind="示意"] .flow-block.active,figure[data-kind="互動"] .flow-block.active{background:rgba(20,118,133,.1);border-color:var(--c-a2);color:var(--c-a2)}
+figure[data-kind="示意"] .flow-arr,figure[data-kind="互動"] .flow-arr{color:var(--c-muted);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
 @media(max-width:1024px){figure[data-kind="示意"] .submod-grid,figure[data-kind="互動"] .submod-grid{grid-template-columns:1fr}}
 @media(max-width:600px){figure[data-kind="示意"] .submod-grid,figure[data-kind="互動"] .submod-grid{grid-template-columns:1fr}}
@@ -642,11 +646,17 @@ figure[data-kind="示意"] a:not([class]):focus-visible,figure[data-kind="互動
 <div class="submod-desc">深度研究與查出處、自動化串接、把表格交給 AI 並驗算數字。</div>
 <div class="submod-hrs">3 小時 · 3 單元</div>
 </div>
-</div></figure><figure data-kind="示意"><div class="flow-block active">M2A 理解AI</div></figure><p>→
-</p><figure data-kind="示意"><div class="flow-block active">M2B 精準提問</div></figure><p>→
-</p><figure data-kind="示意"><div class="flow-block active">M2C 產製內容</div></figure><p>→
-</p><figure data-kind="示意"><div class="flow-block active">M2D 自動化系統</div></figure><p>→
-</p><figure data-kind="示意"><div class="flow-block">M3～M10 每模組 AI 接口</div></figure><p data-kind="眉標">M2A · AI 基礎素養 · 3 小時</p><h2>用之前，先<em>理解它的本質</em></h2><p>很多人對 AI 的誤解走向兩個極端：要麼過度相信（AI 說的都是對的），要麼全面排斥（AI 只會亂說）。建立正確的 AI 認知框架，才能在使用時做出好的判斷。</p><p><a href="m2a-1-llm.html">2A-1<br/>大型語言模型怎麼運作、為什麼會說錯<br/>完成物：自己實測的 AI 錯誤對照表（AI 原句、錯誤類型、原始來源、修正方式）</a></p><p><a href="m2a-2-tools.html">2A-2<br/>2026 年的 AI 工具<br/>完成物：我的工具選用表（任務 → 產品形態 → 工具 → 理由）</a></p><p><a href="m2a-3-limits.html">2A-3<br/>AI 的邊界<br/>完成物：個人 AI 使用守則（可以貼什麼、不貼或先處理什麼、產出能不能用、什麼時候要標示）</a></p><p data-kind="眉標">M2B · 寫好指令 · 3 小時</p><h2>精準提問是<em>最核心的 AI 技能</em></h2><p>同樣的 AI 工具，不同的 Prompt 能產出天差地別的結果。Prompt Engineering 是一套可學習、可複製的溝通框架，不是魔法咒語的收集。</p><p><a href="m2b-1-structure.html">2B-1<br/>提示詞五要素<br/>完成物：一組改寫前後的提示詞與差異紀錄</a></p><p><a href="m2b-2-advanced.html">2B-2<br/>進階技法<br/>完成物：一段三輪迭代紀錄</a></p><p><a href="m2b-3-library.html">2B-3<br/>建立自己的提示詞庫<br/>完成物：5 則通用工作提示詞（摘要、改寫、比較、整理成表、發想），每則存成完整一格</a></p><p data-kind="眉標">M2C · 用 AI 產出內容 · 3 小時</p><h2>文字、視覺、影片，<em>三條工作流</em></h2><p>內容產製常卡在起草、改版與跨渠道整理。AI 可以縮短部分初稿工序，但實際節省多少時間要以同一任務的人工版與 AI 協作版比較；事實查核、品牌判斷、權利確認與發布核准仍由人負責。</p><p><a href="m2c-1-text.html">2C-1<br/>用 AI 寫初稿<br/>完成物：一篇逐句對得上來源的貼文初稿（附來源對照與修訂紀錄）</a></p><p><a href="m2c-2-visual.html">2C-2<br/>用 AI 生圖<br/>完成物：品牌視覺提示詞卡與 2 張候選圖的比較紀錄（沒有生圖工具時，提示詞卡與比較規格完成、2 張圖標「待生成」）</a></p><p><a href="m2c-3-video.html">2C-3<br/>用 AI 處理影音<br/>完成物：一段口白素材的修正字幕、剪輯點與一則再利用內容</a></p><p data-kind="眉標">M2D · 研究、讀資料與自動化 · 3 小時</p><h2>從重複操作到<em>可運行的系統</em></h2><p> AI 效益不在於單次操作快了幾分鐘，而在於把重複性高的工作建成自動運行的工作流，讓你的時間能用在判斷與策略而非執行細節。</p><p><a href="m2d-1-research.html">2D-1<br/>深度研究<br/>完成物：一份附出處的研究摘要（主題：台灣手沖器具市場的公開資訊）</a></p><p><a href="m2d-2-workflow.html">2D-2<br/>自動化串接<br/>完成物：一張自動化流程設計圖（觸發 → 步驟 → 停止條件），附錯誤清單、核准點與重跑起點</a></p><p><a href="m2d-3-strategy.html">2D-3<br/>把表格交給 AI<br/>完成物：用 AI 讀山徑咖啡社群數據的三個觀察（數字用試算表驗算）</a></p><p data-kind="眉標">之後的模組</p><h2>學完這一章，<em>AI 是你的助手</em></h2><p>接下來的市場洞察、社群、SEO、GA4、GTM、廣告與 Email 模組，都先教行銷方法、讓你自己做一次，再用 AI 擴充選項、起草，或對照品牌資料找出沒有依據的地方。選定位、讀報表、決定預算、在平台上設定，由你和小組做決定。</p><p data-kind="眉標">模組作業</p><h2>分組作業：<em>小組 AI 工作守則與競品資料表</em></h2><ul>
+</div></figure><figure data-kind="示意"><div class="flow-row">
+<div class="flow-block active">M2A 理解AI</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div class="flow-block active">M2B 精準提問</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div class="flow-block active">M2C 產製內容</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div class="flow-block active">M2D 自動化系統</div>
+<span class="flow-arr"><span aria-hidden="true">→</span></span>
+<div class="flow-block">M3～M10 每模組 AI 接口</div>
+</div></figure><p data-kind="眉標">M2A · AI 基礎素養 · 3 小時</p><h2>用之前，先<em>理解它的本質</em></h2><p>很多人對 AI 的誤解走向兩個極端：要麼過度相信（AI 說的都是對的），要麼全面排斥（AI 只會亂說）。建立正確的 AI 認知框架，才能在使用時做出好的判斷。</p><p><a href="m2a-1-llm.html">2A-1<br/>大型語言模型怎麼運作、為什麼會說錯<br/>完成物：自己實測的 AI 錯誤對照表（AI 原句、錯誤類型、原始來源、修正方式）</a></p><p><a href="m2a-2-tools.html">2A-2<br/>2026 年的 AI 工具<br/>完成物：我的工具選用表（任務 → 產品形態 → 工具 → 理由）</a></p><p><a href="m2a-3-limits.html">2A-3<br/>AI 的邊界<br/>完成物：個人 AI 使用守則（可以貼什麼、不貼或先處理什麼、產出能不能用、什麼時候要標示）</a></p><p data-kind="眉標">M2B · 寫好指令 · 3 小時</p><h2>精準提問是<em>最核心的 AI 技能</em></h2><p>同樣的 AI 工具，不同的 Prompt 能產出天差地別的結果。Prompt Engineering 是一套可學習、可複製的溝通框架，不是魔法咒語的收集。</p><p><a href="m2b-1-structure.html">2B-1<br/>提示詞五要素<br/>完成物：一組改寫前後的提示詞與差異紀錄</a></p><p><a href="m2b-2-advanced.html">2B-2<br/>進階技法<br/>完成物：一段三輪迭代紀錄</a></p><p><a href="m2b-3-library.html">2B-3<br/>建立自己的提示詞庫<br/>完成物：5 則通用工作提示詞（摘要、改寫、比較、整理成表、發想），每則存成完整一格</a></p><p data-kind="眉標">M2C · 用 AI 產出內容 · 3 小時</p><h2>文字、視覺、影片，<em>三條工作流</em></h2><p>內容產製常卡在起草、改版與跨渠道整理。AI 可以縮短部分初稿工序，但實際節省多少時間要以同一任務的人工版與 AI 協作版比較；事實查核、品牌判斷、權利確認與發布核准仍由人負責。</p><p><a href="m2c-1-text.html">2C-1<br/>用 AI 寫初稿<br/>完成物：一篇逐句對得上來源的貼文初稿（附來源對照與修訂紀錄）</a></p><p><a href="m2c-2-visual.html">2C-2<br/>用 AI 生圖<br/>完成物：品牌視覺提示詞卡與 2 張候選圖的比較紀錄（沒有生圖工具時，提示詞卡與比較規格完成、2 張圖標「待生成」）</a></p><p><a href="m2c-3-video.html">2C-3<br/>用 AI 處理影音<br/>完成物：一段口白素材的修正字幕、剪輯點與一則再利用內容</a></p><p data-kind="眉標">M2D · 研究、讀資料與自動化 · 3 小時</p><h2>從重複操作到<em>可運行的系統</em></h2><p> AI 效益不在於單次操作快了幾分鐘，而在於把重複性高的工作建成自動運行的工作流，讓你的時間能用在判斷與策略而非執行細節。</p><p><a href="m2d-1-research.html">2D-1<br/>深度研究<br/>完成物：一份附出處的研究摘要（主題：台灣手沖器具市場的公開資訊）</a></p><p><a href="m2d-2-workflow.html">2D-2<br/>自動化串接<br/>完成物：一張自動化流程設計圖（觸發 → 步驟 → 停止條件），附錯誤清單、核准點與重跑起點</a></p><p><a href="m2d-3-strategy.html">2D-3<br/>把表格交給 AI<br/>完成物：用 AI 讀山徑咖啡社群數據的三個觀察（數字用試算表驗算）</a></p><p data-kind="眉標">之後的模組</p><h2>學完這一章，<em>AI 是你的助手</em></h2><p>接下來的市場洞察、社群、SEO、GA4、GTM、廣告與 Email 模組，都先教行銷方法、讓你自己做一次，再用 AI 擴充選項、起草，或對照品牌資料找出沒有依據的地方。選定位、讀報表、決定預算、在平台上設定，由你和小組做決定。</p><p data-kind="眉標">模組作業</p><h2>分組作業：<em>小組 AI 工作守則與競品資料表</em></h2><ul>
 <li>個人準備：每人用一種工具（聊天或深度研究），查自己組產品的競品與市場公開資訊。</li>
 <li>小組討論：比對誰的結果有出處、哪裡說錯，合成一份附出處的競品資料表，再訂一份小組 AI 使用守則。</li>
 <li>上台分享：一個「AI 說錯、被我們抓到」的例子，加上修正後的提示詞。</li>

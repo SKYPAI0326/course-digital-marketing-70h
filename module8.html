@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -562,6 +564,7 @@ figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
 figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-a2)}
+figure[data-kind="示意"] .meta-row,figure[data-kind="互動"] .meta-row{display:flex;gap:24px}
 figure[data-kind="示意"] .meta-item,figure[data-kind="互動"] .meta-item{font-size:.8rem;color:var(--c-muted)}
 figure[data-kind="示意"] .meta-item strong,figure[data-kind="互動"] .meta-item strong{color:var(--c-text);font-weight:600}
 figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-family:'Shippori Mincho',serif;font-style:italic;font-weight:500;color:inherit}
@@ -603,7 +606,11 @@ figure[data-kind="示意"] a:not([class]):focus-visible,figure[data-kind="互動
 (function(){const K='digimkt_auth',H='6d9278e29c0d1ab888cfabe6a73a06f54c124fb0a4bb3dfccd7720d3e80d9eb7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">數位行銷 人才培訓</a><span class="tag">第八章目錄</span></header>
-<main id="main"><p data-kind="眉標">MODULE 8 · 5 小時</p><h1>數位廣告：<em>付費流量策略</em></h1><p data-kind="導言">廣告花錢，但不是所有廣告都值得花。這個模組從預算策略出發，學習 Google Ads 搜尋廣告與 Meta Ads 受眾廣告的核心邏輯，掌握文案心理學與 A/B 測試方法，讓每一塊廣告預算都有清楚的回報依據。</p><figure data-kind="示意"><div class="meta-item">時數：<strong>5 小時</strong></div></figure><figure data-kind="示意"><div class="meta-item">單元：<strong>4 單元</strong></div></figure><figure data-kind="示意"><div class="meta-item">模組作業：<strong>先投哪裡、測什麼</strong></div></figure><p data-kind="眉標">UNITS · 單元導覽</p><h2>從策略到執行，<em>四個層次</em></h2><p><a href="m8-1-strategy.html">8-1<br/>該不該投、投哪種<br/>完成物：投放決策（投不投、活動類型、預算上限、停止條件）與一組廣告指標判讀</a></p><p><a href="m8-2-copywriting.html">8-2<br/>廣告文案心理學<br/>完成物：兩版只差一個變因的文案與測試假設</a></p><p><a href="m8-3-google-ads.html">8-3<br/>Google 搜尋廣告<br/>完成物：搜尋活動建置表，並在 Google Ads 建立草稿（測試帳戶或自己的帳戶，不啟動花費；畫面以實際為準）</a></p><p><a href="m8-4-meta-ads.html">8-4<br/>Meta 廣告<br/>完成物：Meta 活動設定表</a></p><p data-kind="眉標">模組作業</p><h2>分組作業：<em>先投哪裡、測什麼</em></h2><figure data-kind="示意"><div class="ai-interface">
+<main id="main"><p data-kind="眉標">MODULE 8 · 5 小時</p><h1>數位廣告：<em>付費流量策略</em></h1><p data-kind="導言">廣告花錢，但不是所有廣告都值得花。這個模組從預算策略出發，學習 Google Ads 搜尋廣告與 Meta Ads 受眾廣告的核心邏輯，掌握文案心理學與 A/B 測試方法，讓每一塊廣告預算都有清楚的回報依據。</p><figure data-kind="示意"><div class="meta-row">
+<div class="meta-item">時數：<strong>5 小時</strong></div>
+<div class="meta-item">單元：<strong>4 單元</strong></div>
+<div class="meta-item">模組作業：<strong>先投哪裡、測什麼</strong></div>
+</div></figure><p data-kind="眉標">UNITS · 單元導覽</p><h2>從策略到執行，<em>四個層次</em></h2><p><a href="m8-1-strategy.html">8-1<br/>該不該投、投哪種<br/>完成物：投放決策（投不投、活動類型、預算上限、停止條件）與一組廣告指標判讀</a></p><p><a href="m8-2-copywriting.html">8-2<br/>廣告文案心理學<br/>完成物：兩版只差一個變因的文案與測試假設</a></p><p><a href="m8-3-google-ads.html">8-3<br/>Google 搜尋廣告<br/>完成物：搜尋活動建置表，並在 Google Ads 建立草稿（測試帳戶或自己的帳戶，不啟動花費；畫面以實際為準）</a></p><p><a href="m8-4-meta-ads.html">8-4<br/>Meta 廣告<br/>完成物：Meta 活動設定表</a></p><p data-kind="眉標">模組作業</p><h2>分組作業：<em>先投哪裡、測什麼</em></h2><figure data-kind="示意"><div class="ai-interface">
 <div class="ai-label">各組用自己的主題產品完成，上台分享</div>
 <ul class="ai-list">
 <li>個人準備：帶企劃書第 2～5 段；每人寫一版廣告文案。</li>
